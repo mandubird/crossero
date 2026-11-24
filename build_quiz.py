@@ -246,6 +246,8 @@ def hub_page():
 </div>
 <section class="qz-info"><h2>성경 퀴즈, 이렇게 활용해 보세요</h2>
 <ul><li><b>혼자서</b> — 하루 10문제로 성경 상식을 가볍게 복습합니다.</li><li><b>가족·친구와</b> — 문제를 번갈아 읽고 O/X를 외치며 함께 풉니다.</li><li><b>교회학교·소그룹에서</b> — 수업 도입이나 마무리 활동으로 쓰고, <a href="/teachers/">교사 허브</a>의 자료와 함께 사용하세요.</li></ul>
+<h2>문제는 이렇게 만듭니다</h2>
+<p>문제와 해설은 운영자가 직접 썼고, 성경 본문에 분명히 적힌 사실만 묻습니다. 정답 해설에는 근거 구절의 장·절을 함께 적고, 개역한글 본문 자료에서 핵심 낱말이 실제로 들어 있는지 대조한 뒤에 싣습니다. 해석이 갈리는 질문은 출제하지 않습니다. 틀린 곳을 발견하시면 메일로 알려 주세요.</p>
 <h2>자주 묻는 질문</h2><div class="faq">{faq_html}</div></section>
 </main>"""
     return "\n".join([h, body, FOOTER, '<script src="/ga-events.js"></script><script src="/subscribe.js"></script>', "</body>\n</html>\n"])

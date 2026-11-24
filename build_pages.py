@@ -253,7 +253,7 @@ def partner():
 </ol>
 <p><a class="cta" href="{mail}" data-ga="partner_mail">✉️ 홍보·제휴 메일 보내기<small>mandubird@naver.com</small></a></p>
 
-<div class="note">현재 상시 배너 광고는 운영하지 않습니다. 단체의 로고와 홍보물은 사용 허락을 받은 경우에만 게재하며, 제휴나 후원 관계가 없는 단체가 있는 것처럼 보이게 하지 않습니다. 문의는 메일로만 받고 별도의 양식으로 개인 정보를 수집하지 않습니다.</div>
+<div class="note">현재 상시 배너 광고는 운영하지 않습니다. 개인 사역으로 시작했으나 일부 광고나 제휴 링크가 노출될 수 있으며, 그런 경우 '광고' 또는 '협찬' 표시를 붙입니다. 단체의 로고와 홍보물은 사용 허락을 받은 경우에만 게재하며, 제휴나 후원 관계가 없는 단체가 있는 것처럼 보이게 하지 않습니다. 문의는 메일로만 받고 별도의 양식으로 개인 정보를 수집하지 않습니다.</div>
 
 <div class="faq"><h2>자주 묻는 질문</h2>{"".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)}</div>
 <p class="note">사이트의 광고와 후원 운영 원칙은 <a href="/editorial-policy.html">콘텐츠 제작 원칙</a>에서 볼 수 있습니다.</p>

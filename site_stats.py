@@ -30,6 +30,8 @@ def count():
         (len(json.load(open(os.path.join(ROOT, "cards_plan.json"), encoding="utf-8"))), "말씀 카드 샘플", "/cards/"),
         (len(json.load(open(os.path.join(ROOT, "verse", "studio_photos.json"), encoding="utf-8"))["photos"]), "무료 라이선스 배경 사진", "/verse/"),
         (len(SCRIPTS), "성탄 성극·스킷 대본", "/christmas/"),
+        (len(__import__("build_quiz").OX) + len(__import__("build_quiz").PEOPLE), "성경 퀴즈 문제", "/quiz/"),
+        (len(__import__("build_meeting").KITS), "10분 모임 키트", "/meeting/"),
         (len(glob.glob(os.path.join(ROOT, "christmas", "activities", "*.pdf"))) - 1, "성탄 활동지(PDF)", "/christmas/activities.html"),
     ]
 
