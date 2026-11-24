@@ -91,7 +91,8 @@ def h1_list(s):
 patch("list.html", h1_list)
 
 # 3) JSON-LD (구조화 데이터가 없는 소개/정책 페이지) --------------------------
-ORG = {"@type": "Organization", "name": "십자가로세로", "url": BASE, "logo": BASE + "images/crossero-logo.png", "email": "mandubird@naver.com"}
+ORG = {"@type": "Organization", "name": "십자가로세로", "url": BASE, "logo": BASE + "images/crossero-logo.png", "email": "mandubird@naver.com",
+       "sameAs": ["https://www.youtube.com/@%EC%8B%AD%EC%9E%90%EA%B0%80%EB%A1%9C%EC%84%B8%EB%A1%9C", "https://blog.naver.com/mandubird/224489662051"]}
 LD_TYPE = {"about.html": "AboutPage", "list.html": "CollectionPage"}
 
 
