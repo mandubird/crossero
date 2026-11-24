@@ -860,15 +860,6 @@
   </url>
   <!-- CARDS-END -->
 
-  <!-- CARDMAKE-START -->
-  <url>
-    <loc>https://crossero.com/cards/make/</loc>
-    <lastmod>2026-11-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- CARDMAKE-END -->
-
   <!-- VERSE-START -->
   <url>
     <loc>https://crossero.com/verse/</loc>
@@ -898,15 +889,6 @@
     <priority>0.8</priority>
   </url>
   <!-- SEASON-END -->
-
-  <!-- NYGUIDE-START -->
-  <url>
-    <loc>https://crossero.com/verse/new-year/guide/</loc>
-    <lastmod>2026-11-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- NYGUIDE-END -->
 
   <!-- QUIET-START -->
   <url>
@@ -967,6 +949,27 @@
     <priority>0.6</priority>
   </url>
   <!-- MEETING-END -->
+
+  <!-- QUIZ-START -->
+  <url>
+    <loc>https://crossero.com/quiz/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/quiz/ox/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/quiz/people/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- QUIZ-END -->
 
   <!-- DICT-START -->
   <url>
@@ -3145,24 +3148,21 @@
   </url>
   <!-- DICT-END -->
 
-  <!-- QUIZ-START -->
+  <!-- NYGUIDE-START -->
   <url>
-    <loc>https://crossero.com/quiz/</loc>
+    <loc>https://crossero.com/verse/new-year/guide/</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
+  <!-- NYGUIDE-END -->
+
+  <!-- CARDMAKE-START -->
   <url>
-    <loc>https://crossero.com/quiz/ox/</loc>
+    <loc>https://crossero.com/cards/make/</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://crossero.com/quiz/people/</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <!-- QUIZ-END -->
+  <!-- CARDMAKE-END -->
 </urlset>
