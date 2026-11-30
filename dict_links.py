@@ -14,7 +14,7 @@ ALIASES = {
     "jerusalem": ["예루살렘"], "bethlehem": ["베들레헴"], "mount-sinai": ["시내산"], "jordan-river": ["요단"],
     "john-the-baptist": ["세례 요한"], "abraham": ["아브라함"], "joseph": ["요셉"], "samson": ["삼손"],
 }
-ICON = {"인물": "👤", "사건": "📜", "지명": "📍", "성경 책": "📖"}
+ICON = {"인물": "👤", "사건": "📜", "지명": "📍", "성경 책": "📖", "신앙 용어": "✝️"}
 
 
 def _matches(entry, text):
@@ -41,7 +41,7 @@ def links_for(title, book, events_text="", limit=3):
             scored.append((1, e))
     scored.sort(key=lambda x: -x[0])
     for _, e in scored[:limit]:
-        out.append((e["slug"], f"{ICON[e['type']]} {e['name']}"))
+        out.append((e["slug"], f"{ICON.get(e['type'], '📘')} {e['name']}"))
     return out
 
 

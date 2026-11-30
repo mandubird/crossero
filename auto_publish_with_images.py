@@ -807,7 +807,11 @@ def publish_catchup():
     if not to_publish:
         print("놓친 날짜 없음. 완료.")
         return
-    print(f"📅 놓친 날짜 {len(to_publish)}일 발행 예정: {to_publish[0]} ~ {to_publish[-1]}")
+    # 한꺼번에 수십 편이 올라가지 않도록 하루에 '오늘 글 + 밀린 글 CATCHUP_PER_RUN편'까지만 발행한다.
+    per_run = int(os.environ.get("CATCHUP_PER_RUN", "1"))
+    backlog = [d for d in to_publish if d != today]
+    to_publish = ([today] if today in to_publish else []) + backlog[:per_run]
+    print(f"📅 놓친 날짜 {len(backlog)}일 중 이번에 {len(to_publish)}일 발행: {', '.join(to_publish)}")
     for d in to_publish:
         print(f"\n--- {d} ---")
         publish_today(force_date=d)
