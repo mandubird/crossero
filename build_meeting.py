@@ -117,7 +117,7 @@ def kit_page(i, k):
     desc = f"기도모임·소그룹 인도자를 위한 10분 순서. 말씀 {ref}, 나눔 질문, 기도 순서를 폰으로 열어 읽기만 하면 됩니다. 가입 없이 무료."
     ld = {"@context": "https://schema.org", "@type": "HowTo", "name": f"10분 모임 키트: {k['title']}", "description": desc, "totalTime": "PT10M", "inLanguage": "ko",
           "step": [{"@type": "HowToStep", "name": n, "text": t} for n, t in [("시작", "숨을 함께 세 번 고르고 오늘 모임의 주제를 소개합니다."), ("말씀", f"{ref} 말씀을 함께 읽습니다."), ("나눔", "질문 가운데 하나를 골라 한 문장씩 나눕니다."), ("기도", "함께 기도문을 읽고 아멘으로 마칩니다."), ("마무리", "이번 주 실천 한 가지를 정하고 마칩니다.")]]}
-    h = head(title, desc, path, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n').replace(NAV, NAV.replace(" nav-active", ""))
+    h = head(title, desc, path, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n', image=f"{SITE}/images/og/meeting-{k['slug']}.png").replace(NAV, NAV.replace(" nav-active", ""))
     h = h.replace("</head>", f"<style>{CSS}</style>\n</head>", 1).replace("<body>", f'<body data-kit="{k["slug"]}">', 1)
     qs = "".join(f"<li>{esc(q)}</li>" for q in k["questions"])
     pr = "".join(f"<p>{esc(x)}</p>" for x in k["prayer"])
@@ -164,7 +164,7 @@ def hub_page():
            ("비용이 드나요?", "무료입니다. 출처 표기(십자가로세로)를 하면 모임 자료로 자유롭게 사용하실 수 있습니다.")]
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "10분 모임 키트", "url": SITE + path, "description": desc, "inLanguage": "ko"},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
-    h = head(title, desc, path, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)).replace(NAV, NAV.replace(" nav-active", ""))
+    h = head(title, desc, path, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld), image=SITE + "/images/og/meeting.png").replace(NAV, NAV.replace(" nav-active", ""))
     h = h.replace("</head>", f"<style>{CSS}</style>\n</head>", 1).replace("<body>", '<body data-kit="hub">', 1)
     now_links = "".join(f'<a data-w="{i}" href="/meeting/{k["slug"]}/" style="display:none">{k["emoji"]} {esc(k["title"])} →</a>' for i, k in enumerate(KITS))
     cards = "".join(f'<a class="m-card" href="/meeting/{k["slug"]}/"><span>{k["emoji"]} {i+1}주차 · {esc(k["short"])}</span><b>{esc(k["title"])}</b><span>{esc(k["verses"][0][0])} {k["verses"][0][1]}:{k["verses"][0][2]}</span></a>' for i, k in enumerate(KITS))

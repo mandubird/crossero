@@ -11,6 +11,7 @@ from build_dictionary import head, FOOTER, NAV, SITE, ROOT, esc, ENTRIES
 from verse_lib import KO_BOOKS, load_text
 
 TEXT = load_text()
+OGIMG = {"/quiz/": SITE + "/images/og/quiz.png", "/quiz/ox/": SITE + "/images/og/quiz-ox.png", "/quiz/people/": SITE + "/images/og/quiz-people.png"}
 
 # (진술, 정답 O/X, (책, 장, 절), 구절에 들어 있어야 할 낱말, 해설)
 OX = [
@@ -176,7 +177,7 @@ def page(path, title, desc, h1, sub, kind, qs, n, how, faq, list_html, extra_lin
          "operatingSystem": "Web", "description": desc, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     ]
-    h = head(title, desc, path, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)).replace(NAV, NAV.replace(" nav-active", ""))
+    h = head(title, desc, path, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld), image=OGIMG.get(path)).replace(NAV, NAV.replace(" nav-active", ""))
     h = h.replace('og:type" content="article"', 'og:type" content="website"').replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
     body = f"""<main class="qz-wrap">
@@ -232,7 +233,7 @@ def hub_page():
            ("교회학교 수업에도 쓸 수 있나요?", "네. 수업 도입이나 마무리 활동으로 활용하실 수 있고, 주일학교 자료는 교사 허브에서 더 볼 수 있습니다.")]
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "성경 퀴즈", "url": SITE + path, "description": desc, "inLanguage": "ko"},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
-    h = head(title, desc, path, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)).replace(NAV, NAV.replace(" nav-active", ""))
+    h = head(title, desc, path, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld), image=OGIMG.get(path)).replace(NAV, NAV.replace(" nav-active", ""))
     h = h.replace('og:type" content="article"', 'og:type" content="website"').replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
     body = f"""<main class="qz-wrap">
