@@ -783,6 +783,7 @@ def publish_today(force_date=None):
             'date': today,
             'id': pid,
             'title': display_title,
+            'published_on': datetime.now().strftime('%Y-%m-%d'),  # 실제로 발행한 날(밀린 글 하루 제한 계산용)
         })
 
     save_manifest(manifest)
@@ -808,9 +809,11 @@ def publish_catchup():
         print("놓친 날짜 없음. 완료.")
         return
     # 한꺼번에 수십 편이 올라가지 않도록 하루에 '오늘 글 + 밀린 글 CATCHUP_PER_RUN편'까지만 발행한다.
-    per_run = int(os.environ.get("CATCHUP_PER_RUN", "1"))
+    # 워크플로가 하루에 여러 번 돌아도(푸시·수동 실행) 밀린 글은 하루 CATCHUP_PER_RUN편을 넘지 않게 한다.
+    per_day = int(os.environ.get("CATCHUP_PER_RUN", "1"))
+    done_today = sum(1 for e in manifest if e.get('published_on') == today and e['date'] != today)
     backlog = [d for d in to_publish if d != today]
-    to_publish = ([today] if today in to_publish else []) + backlog[:per_run]
+    to_publish = ([today] if today in to_publish else []) + backlog[:max(0, per_day - done_today)]
     print(f"📅 놓친 날짜 {len(backlog)}일 중 이번에 {len(to_publish)}일 발행: {', '.join(to_publish)}")
     for d in to_publish:
         print(f"\n--- {d} ---")
