@@ -13,7 +13,7 @@ from season_picks import SEASONS
 from verse_lib import KO_BOOKS, load_text, verse_slug
 
 CSS = bv.CSS + """
-.vwrap{max-width:var(--w-read,820px)}.vcard,.vactions{max-width:560px}
+.vwrap{max-width:var(--w-read,820px)}.vcard,.vactions{max-width:560px}.vcard{cursor:pointer}.vhint{margin-top:10px;font-size:12px;color:#0b5cad;opacity:.85}
 .sgrid{display:grid;grid-template-columns:1fr;gap:8px;text-align:left;margin:10px 0 0}
 .sgrid .it{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.7}
 .sgrid .it b{color:#0b5cad;font-size:13.5px;margin-right:6px}
@@ -72,6 +72,8 @@ JS = r"""
     last=d; show(d,true);
   }
   $('vdraw').addEventListener('click',draw); $('vbox').addEventListener('click',draw);
+  function toStudio(){var sl=$('vstudiolink'); if(sl&&cur){ if(window.crsTrack)window.crsTrack('season_card_tap',{season:window.__SEASON,ref:cur.ref}); location.href=sl.href; }}
+  $('vcard').addEventListener('click',toStudio); $('vcard').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toStudio();}});
   function wrap(ctx,text,maxW){var words=text.split(' '),lines=[],line='';words.forEach(function(w){var t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;});if(line)lines.push(line);return lines;}
   function makeCanvas(w,h,fs){
     var cv=document.createElement('canvas'); cv.width=w; cv.height=h; var x=cv.getContext('2d');
@@ -149,7 +151,7 @@ def render(key, cfg, text):
 <div class="sub">{esc(cfg['sub'])}</div>
 <div class="vbox" id="vbox" title="눌러서 뽑기">{cfg['emoji']}</div>
 <button class="vbtn" id="vdraw" data-ga="season_draw_click">📖 말씀 뽑기</button>
-<div class="vcard" id="vcard" style="display:none"><div class="vtag" id="vtag"></div><p class="vtext" id="vtext"></p><div class="vref" id="vref"></div><div class="vmark">{esc(cfg['label'])} · 십자가로세로</div></div>
+<div class="vcard" id="vcard" role="link" tabindex="0" style="display:none"><div class="vtag" id="vtag"></div><p class="vtext" id="vtext"></p><div class="vref" id="vref"></div><div class="vmark">{esc(cfg['label'])} · 십자가로세로</div><div class="vhint">👆 카드를 눌러 사진·글꼴로 꾸미기 ›</div></div>
 <div class="vactions" id="vactions" style="display:none">
 <a class="vhero" id="vstudiolink" href="/verse/" data-ga="season_to_studio">🎨 사진·글꼴로 꾸며 저장<small>사진 200여 장 · 글꼴 42종 · 카톡·인스타·배경화면·인쇄</small></a>
 <button class="vbtn sub" id="vsave">📑 책갈피 이미지 저장</button>
