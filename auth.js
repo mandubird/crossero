@@ -131,7 +131,7 @@ const VALID_CODES_D7 = [
 
 const VALID_CODES_M1 = [
   "CRS-M1-JZ9B",  // [관리자 테스트용] 민규 사용
-  "CRS-M1-RUPT",
+  "CRS-M1-RUPT",  // [발송] 2026-12-03 임이랑
   "CRS-M1-GYWE",
   "CRS-M1-M3WZ",
   "CRS-M1-XRTY",
