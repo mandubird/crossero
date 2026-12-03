@@ -9,6 +9,7 @@ import re
 import build_dictionary as bd
 from build_dictionary import esc, head, FOOTER, NAV, SITE, ROOT, TITLES
 from verse_commentary import C
+from verse_commentary_extra import X
 from verse_picks import PICKS
 from verse_lib import KO_BOOKS, eng_slug, parse_ref, verse_slug, verse_url, load_text
 
@@ -28,6 +29,10 @@ EXTRA_CSS = """
 .ctx b{color:#0b5cad;font-size:13px;margin-right:6px}
 ul.qs{padding-left:20px}ul.qs li{margin:8px 0;font-size:16px}
 .src{font-size:12.5px;color:#889;margin-top:18px}
+.sum{background:#fff8e1;border:1px solid #f1dd9b;border-radius:12px;padding:12px 18px;margin:0 0 20px}
+.sum b{font-size:13px;color:#8a6d00}.sum p{margin:4px 0 0;font-size:16px;word-break:keep-all}
+dl.words dt{font-weight:700;color:#0b5cad;margin-top:12px}dl.words dd{margin:4px 0 0;font-size:16px;line-height:1.7}
+.pray{background:#f1f7ff;border-left:4px solid #6aa5e6;border-radius:8px;padding:12px 16px;line-height:1.9}
 """
 
 
@@ -64,8 +69,11 @@ def render_page(ref, data, text, same_topic):
     out.append(f'<h1>{esc(ref)} 뜻과 해설</h1><div class="sub">{esc(name)} {c}장 {v}절 · 개역한글</div>')
     out.append(f'<div class="vq"><p>{esc(verse)}</p><div class="vr">{esc(ref)}</div></div>')
     out.append(f'<figure style="margin:0 0 22px"><img src="/images/verse/{slug}.jpg" width="1200" height="630" alt="{esc(ref)} 말씀 카드 - {esc(topic)}" style="width:100%;height:auto;border-radius:14px;display:block" loading="lazy"></figure>')
+    ex = X[ref]
+    out.append(f'<div class="sum"><b>한눈에 보기</b><p>{esc(ex["summary"])}</p></div>')
     out.append("<h2>말씀의 배경</h2>" + f"<p>{esc(data['who'])}</p>")
     out.append("<h2>이 말씀의 뜻</h2>" + f"<p>{esc(data['meaning'])}</p>")
+    out.append("<h2>핵심 표현 풀이</h2><dl class=\"words\">" + "".join(f"<dt>{esc(w)}</dt><dd>{esc(d)}</dd>" for w, d in ex["words"]) + "</dl>")
     ctx = ""
     if prev_t:
         ctx += f'<p><b>{c}:{v-1}</b>{esc(prev_t)}</p>'
@@ -77,6 +85,16 @@ def render_page(ref, data, text, same_topic):
     if slug.startswith(PAUL_VERSE_PREFIXES):
         out.append(_pb(slug, "verse"))
     out.append("<h2>묵상 질문</h2><ul class=\"qs\">" + "".join(f"<li>{esc(q)}</li>" for q in data["points"]) + "</ul>")
+    out.append("<h2>오늘의 적용</h2><ul class=\"qs\">" + "".join(f"<li>{esc(a)}</li>" for a in ex["apply"]) + "</ul>")
+    out.append(f'<h2>함께 드리는 기도</h2><p class="pray">{esc(ex["prayer"])}</p>')
+    rd = f'<p>더 읽을 본문: {esc(ex["read"])}</p>'
+    if ex["dict"]:
+        links = []
+        for ds in ex["dict"]:
+            m = re.search(r"<h1[^>]*>(.*?)</h1>", open(os.path.join(ROOT, "dictionary", ds + ".html"), encoding="utf-8").read(), re.S)
+            links.append(f'<a href="/dictionary/{ds}.html">{re.sub("<[^>]+>", "", m.group(1)).strip() if m else ds}</a>')
+        rd += "<p>관련 성경사전: " + " · ".join(links) + "</p>"
+    out.append("<h2>이어서 읽기</h2>" + rd)
     out.append('<h2>자주 묻는 질문</h2><div class="faq">' + "".join(
         f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in data["faq"]) + "</div>")
     out.append(f'<a class="cta" href="/verse/?v={esc(ref)}" data-ga="versepage_to_card" data-ga-label="{esc(ref)}">📖 이 말씀을 카드·책갈피로 저장하기<small>이미지 저장, 인쇄, 링크 공유</small></a>')
@@ -118,6 +136,8 @@ def main():
         assert (KO_BOOKS.index(name) + 1, c, v) in text, ref
         for k in ("who", "meaning", "points", "faq"):
             assert data.get(k), (ref, k)
+        for k in ("summary", "words", "apply", "prayer", "read"):
+            assert X[ref].get(k), (ref, k)
         html = render_page(ref, data, text, by_topic[TOPIC_OF.get(ref, "말씀")])
         open(os.path.join(ROOT, "verse", verse_slug(ref) + ".html"), "w", encoding="utf-8").write(html)
         slugs.append(verse_slug(ref))
