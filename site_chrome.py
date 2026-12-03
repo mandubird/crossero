@@ -403,6 +403,9 @@ def apply(path, s):
     if not path.startswith(("play.html", "play2.html")):
         f0 = s.find("<footer")
         s = s[:f0] + more_html(key, path) + "\n" + s[f0:]
+    # 검색 제외(가치가 낮아 숨긴) 페이지에는 애드센스 코드를 두지 않는다: 승인 뒤에도 얇은 페이지에 광고가 나가지 않게
+    if re.search(r'name="robots"[^>]*noindex', s):
+        s = re.sub(r'\s*<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*"[^>]*></script>', "", s, flags=re.S)
     return s
 
 
