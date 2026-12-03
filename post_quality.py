@@ -2,6 +2,7 @@
 """자동 발행 퍼즐 게시글 중 '가치가 낮은' 글을 검색 색인에서 제외한다.
 기준: 퍼즐의 주제 전용 힌트(allWords)가 5개 이하라, 게시글 힌트 대부분이 공통 풀 힌트인 글.
 - post_quality_low.json 의 ids 에서 id 를 빼면 해당 글은 다시 색인 대상이 된다.
+- id 가 master_ 로 시작하는 '마스터' 글은 항상 색인 제외(is_low 참고).
 - 실행: python3 post_quality.py  (기존 게시글 noindex 정리 + posts.xml 재생성)"""
 import json
 import os
@@ -23,7 +24,8 @@ def low_ids():
 
 
 def is_low(pid):
-    return pid in low_ids()
+    # '마스터 50/100' 계열(id가 master_ 로 시작)은 같은 틀의 대량 퍼즐 글이라 구글이 크롤링을 미루고 있어 색인에서 제외한다(2026-12-03).
+    return pid in low_ids() or pid.startswith("master_")
 
 
 def ensure_robots(path, pid):
