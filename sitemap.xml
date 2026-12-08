@@ -3100,24 +3100,6 @@
   </url>
   <!-- VERSEPG-END -->
 
-  <!-- VERSE-START -->
-  <url>
-    <loc>https://crossero.com/verse/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- VERSE-END -->
-
-  <!-- CARDMAKE-START -->
-  <url>
-    <loc>https://crossero.com/cards/make/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- CARDMAKE-END -->
-
   <!-- TEACH-START -->
   <url>
     <loc>https://crossero.com/teachers/</loc>
@@ -3165,4 +3147,22 @@
     <priority>0.8</priority>
   </url>
   <!-- TODAY-END -->
+
+  <!-- VERSE-START -->
+  <url>
+    <loc>https://crossero.com/verse/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- VERSE-END -->
+
+  <!-- CARDMAKE-START -->
+  <url>
+    <loc>https://crossero.com/cards/make/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- CARDMAKE-END -->
 </urlset>

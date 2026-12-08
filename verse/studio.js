@@ -519,7 +519,7 @@
     bindCheck('vsShadow', 'shadow'); bindCheck('vsBox', 'box'); bindCheck('vsRef', 'showRef');
     var ml = $('vsMark'); ml.checked = true;
     if (isDonor()) { $('vsMarkNote').textContent = '이용권 적용 중: 워터마크 없이 저장됩니다 🙏'; ml.disabled = true; ml.checked = false; S.mark = false; }
-    else { $('vsMarkNote').innerHTML = '작은 워터마크가 들어갑니다. <a href="/support.html" data-ga="studio_to_support">후원하시면 워터마크 없이 저장</a>할 수 있어요.'; ml.disabled = true; S.mark = true; }
+    else { $('vsMarkNote').innerHTML = '작은 워터마크가 들어갑니다. <a href="/support.html" data-ga="studio_to_support">이용권으로 워터마크 없이 저장</a>할 수 있어요.'; ml.disabled = true; S.mark = true; }
     var al = $('vsAlign'); al.value = S.align; al.addEventListener('change', function () { S.align = al.value; refresh(); });
 
     // 말씀 직접 고르기
@@ -569,13 +569,13 @@
       });
     });
 
-    // 내가 쓴 말씀 직접 입력 (후원자 전용: 개역개정·영어 등 어떤 본문이든)
+    // 내가 쓴 말씀 직접 입력 (후원자 전용: 직접 쓴 문장 등)
     var cu = $('vsCust');
     if (cu) {
       if (isDonor()) {
-        cu.innerHTML = '<p class="vs-note" style="margin-top:0">원하는 번역(개역개정, 새번역, 영어 등)이나 직접 쓴 문장을 붙여넣으세요. 번역본의 저작권과 사용 허락은 사용하시는 분이 확인해 주세요.</p>' +
+        cu.innerHTML = '<p class="vs-note" style="margin-top:0">직접 쓴 문장이나 원하는 본문을 붙여넣으세요. 번역본의 저작권과 사용 허락은 사용하시는 분이 확인해 주세요.</p>' +
           '<label for="vsCText">말씀 본문</label><textarea id="vsCText" maxlength="600" placeholder="여기에 말씀을 붙여넣거나 입력하세요"></textarea>' +
-          '<label for="vsCRef" style="margin-top:8px">출처 (예: 요한복음 3:16 · 개역개정)</label><input type="text" id="vsCRef" maxlength="60" placeholder="비워 두면 출처 줄이 표시되지 않아요">' +
+          '<label for="vsCRef" style="margin-top:8px">출처 (예: 요한복음 3:16)</label><input type="text" id="vsCRef" maxlength="60" placeholder="비워 두면 출처 줄이 표시되지 않아요">' +
           '<div class="vs-act" style="margin-top:10px"><button type="button" id="vsCApply">카드에 적용</button></div>';
         $('vsCApply').addEventListener('click', function () {
           var t = $('vsCText').value.replace(/\s*\n\s*/g, ' ').trim(); if (!t) return;
@@ -583,7 +583,7 @@
           api.setVerse({ ref: r, text: t, topic: '' }); track('studio_custom_text', { len: t.length });
         });
       } else {
-        cu.innerHTML = '<div class="vs-lock">🔒 후원하시면 개역개정·새번역·영어 등 <b>원하는 본문을 직접 붙여넣어</b> 카드로 만들 수 있어요. 후원 이용권을 사용하시는 동안 열립니다.<br><a href="/support.html" data-ga="studio_custom_to_support">후원 안내 보기 →</a></div>';
+        cu.innerHTML = '<div class="vs-lock">🔒 이용권이 있으면 <b>직접 쓴 문장이나 원하는 본문을 붙여넣어</b> 카드로 만들 수 있어요.<br><a href="/support.html" data-ga="studio_custom_to_support">이용권 안내 보기 →</a></div>';
       }
     }
 
@@ -597,7 +597,7 @@
         : '이름을 입력하면 카드 위에서 <b>미리보기</b>로 볼 수 있어요. 저장·인쇄·공유한 이미지에 이름을 넣는 것은 이용권 기능입니다.') + '</p>' +
         '<label for="vsChurchIn">교회·모임 이름</label><input type="text" id="vsChurchIn" maxlength="24" placeholder="예: 은혜교회 청년부">' +
         '<div class="vs-act" style="margin-top:10px"><button type="button" class="alt" id="vsChurchClr">이름 지우기</button></div>' +
-        (donor ? '' : '<div class="vs-lock" style="margin-top:10px">🔒 후원하시면 <b>우리 교회·모임 이름</b>이 저장·인쇄에 들어갑니다. 새해 말씀카드를 교회명과 함께 한꺼번에 인쇄해 나눠 보세요.<br><a href="/support.html" data-ga="studio_church_to_support">후원 안내 보기 →</a></div>');
+        (donor ? '' : '<div class="vs-lock" style="margin-top:10px">🔒 이용권이 있으면 <b>우리 교회·모임 이름</b>이 저장·인쇄에 들어갑니다. 새해 말씀카드를 교회명과 함께 한꺼번에 인쇄해 나눠 보세요.<br><a href="/support.html" data-ga="studio_church_to_support">이용권 안내 보기 →</a></div>');
       var ci = $('vsChurchIn'); ci.value = S.church || '';
       ci.addEventListener('input', function () { S.church = ci.value.trim().slice(0, 24); touched = true; churchNote(); refresh(); });
       $('vsChurchClr').addEventListener('click', function () { ci.value = ''; S.church = ''; churchNote(); refresh(); });
