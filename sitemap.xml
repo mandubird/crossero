@@ -638,15 +638,6 @@
   </url>
   <!-- CARDS-END -->
 
-  <!-- VERSE-START -->
-  <url>
-    <loc>https://crossero.com/verse/</loc>
-    <lastmod>2026-11-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- VERSE-END -->
-
   <!-- SEASON-START -->
   <url>
     <loc>https://crossero.com/verse/new-year/</loc>
@@ -694,15 +685,6 @@
     <priority>0.8</priority>
   </url>
   <!-- NYGUIDE-END -->
-
-  <!-- CARDMAKE-START -->
-  <url>
-    <loc>https://crossero.com/cards/make/</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- CARDMAKE-END -->
 
   <!-- DICT-START -->
   <url>
@@ -3165,4 +3147,22 @@
     <priority>0.8</priority>
   </url>
   <!-- TODAY-END -->
+
+  <!-- VERSE-START -->
+  <url>
+    <loc>https://crossero.com/verse/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- VERSE-END -->
+
+  <!-- CARDMAKE-START -->
+  <url>
+    <loc>https://crossero.com/cards/make/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- CARDMAKE-END -->
 </urlset>

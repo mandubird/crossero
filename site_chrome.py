@@ -41,7 +41,7 @@ FOOT_COLS = [
     ("퍼즐·교사 자료", [("퍼즐 목록", "/list.html"), ("🎯 성경 퀴즈 게임", "/quiz/"), ("⭕ 성경 OX 퀴즈", "/quiz/ox/"), ("👤 성경 인물 퀴즈", "/quiz/people/"), ("퍼즐 게시판", "/posts/"), ("성경 십자말풀이", "/bible-crossword.html"),
                    ("십자말풀이 하는 법", "/how-to-crossword.html"), ("교사 허브", "/teachers/"), ("주일학교 자료", "/sunday-school-materials.html"),
                    ("교회·주일학교 활용", "/church-bulletin-puzzle.html")]),
-    ("십자가로세로", [("서비스 소개", "/about.html"), ("후원하기", "/support.html"), ("⭐ 후원자", "/supporters.html"), ("FAQ", "/faq.html"),
+    ("십자가로세로", [("서비스 소개", "/about.html"), ("후원하기", "/support.html"), ("⭐ 명예의 전당", "/supporters.html"), ("FAQ", "/faq.html"),
                   ("콘텐츠 제작 원칙", "/editorial-policy.html"), ("홍보·제휴 문의", "/partner.html"), ("검수·의견 보내기", "/feedback/"), ("이용약관", "/terms.html"), ("개인정보처리방침", "/privacy.html"),
                   ("문의", "mailto:mandubird@naver.com")]),
 ]
@@ -123,11 +123,12 @@ CSS = """
 .pg-x{position:absolute;right:4px;top:2px;border:0;background:none;font-size:18px;line-height:1;color:#9a3412;cursor:pointer;padding:2px 6px}
 }
 @media (max-width:1279px){
-.pg-pill{display:flex;align-items:center;gap:8px;position:fixed;left:12px;bottom:14px;z-index:80;background:#fff7ed;border:1px solid #fdba74;border-radius:26px;padding:5px 14px 5px 6px;text-decoration:none;color:#7c2d12;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);transform:translateY(90px);opacity:0;transition:transform .45s ease,opacity .45s ease}
-.pg-pill.on{transform:none;opacity:1}
-.pg-pill.pg-p2{bottom:14px;background:linear-gradient(135deg,#0b5cad,#2f8fe8);border-color:#0b5cad;color:#fff;padding:9px 16px}
+.pg-pill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;position:fixed;left:8px;bottom:14px;z-index:80;width:48px;height:48px;box-sizing:border-box;background:#fff7ed;border:1px solid #fdba74;border-radius:50%;padding:0;text-decoration:none;color:#7c2d12;font-size:10px;font-weight:800;line-height:1.2;box-shadow:0 3px 10px rgba(0,0,0,.18);transform:translateY(130px);opacity:0;transition:transform .45s ease,opacity .45s ease}
+.pg-pill.on{transform:none;opacity:.94}
+.pg-pill.pg-p2{background:#0b5cad;border-color:#0b5cad;color:#fff}
 #pgPill{bottom:68px}
-.pg-pill img{width:34px;height:auto;image-rendering:pixelated;display:block}
+.pg-pill img{width:22px;height:auto;image-rendering:pixelated;display:block}
+.pg-pill i{font-style:normal;font-size:17px;line-height:1.15}
 .pg-side{display:none!important}
 }
 .peek{position:fixed;right:0;top:112px;height:78px;pointer-events:none;-webkit-tap-highlight-color:transparent;z-index:90;display:flex;align-items:flex-end;text-decoration:none!important;transform:translateX(0);animation:peek-in 7s ease-in-out infinite}
@@ -278,9 +279,9 @@ def pilgrim_html():
             f'<a href="{base % ("side", "pc_left")}" target="_blank" rel="noopener" data-ga="pilgrim_side_click" data-ga-label="pc_left">'
             '<img src="/images/paul-face.png" alt="" width="84" height="92"><b>바울과 함께<br>순례자의 길</b><span>달려가노라 · 하루 한 걸음 순례 게임</span><i>순례 시작 →</i></a>'
             f'<a class="pg-strip" href="{ons % ("side_strip", "pc_left_strip")}" target="_blank" rel="noopener" data-ga="onsuim_side_click" data-ga-label="pc_left_strip">🕊️ 온라인 기도실 입장 →<small>온쉼 · 3D 기도 마을</small></a></aside>'
-            f'<a class="pg-pill" id="pgPill" href="{base % ("float", "mobile_pill")}" target="_blank" rel="noopener" data-ga="pilgrim_side_click" data-ga-label="mobile_pill">'
-            '<img src="/images/paul-face.png" alt="" width="34" height="37"><span>바울과 순례자의 길 →</span></a>'
-            f'<a class="pg-pill pg-p2" id="pgPill2" href="{ons % ("float", "mobile_pill2")}" target="_blank" rel="noopener" data-ga="onsuim_side_click" data-ga-label="mobile_pill2"><span>🕊️ 온라인 기도실 입장 →</span></a>'
+            f'<a class="pg-pill" id="pgPill" href="{base % ("float", "mobile_pill")}" target="_blank" rel="noopener" data-ga="pilgrim_side_click" data-ga-label="mobile_pill" aria-label="바울과 순례자의 길">'
+            '<img src="/images/paul-face.png" alt="" width="22" height="24"><span>순례길</span></a>'
+            f'<a class="pg-pill pg-p2" id="pgPill2" href="{ons % ("float", "mobile_pill2")}" target="_blank" rel="noopener" data-ga="onsuim_side_click" data-ga-label="mobile_pill2" aria-label="온라인 기도실 입장"><i aria-hidden="true">🕊️</i><span>기도실</span></a>'
             '<script>(function(){var s=document.getElementById("pgSide"),p=document.getElementById("pgPill"),p2=document.getElementById("pgPill2");if(!s||!p)return;'
             'var off=false;try{off=!!sessionStorage.getItem("pgOff")}catch(e){}'
             'function hide(){off=true;try{sessionStorage.setItem("pgOff","1")}catch(e){}s.style.display="none";p.style.display="none";if(p2)p2.style.display="none"}'
@@ -295,7 +296,7 @@ def playinfo_html():
             '<h2 style="font-size:17px;margin:0 0 8px">성경 가로세로 퍼즐 이용 안내</h2>'
             '<p style="margin:0 0 8px"><b>풀이 방법</b> 빈칸을 누르고 힌트를 읽은 뒤 글자를 입력합니다. 방향키로 칸을 옮기고 Backspace로 고칠 수 있으며, 모바일에서도 같은 방식으로 풉니다.</p>'
             '<p style="margin:0 0 8px"><b>난이도</b> 가볍게(5문항), 보통(12문항), 어렵게(25문항) 중에서 고를 수 있고, 초등 저학년은 가볍게, 청소년·성인은 보통 이상을 권합니다.</p>'
-            '<p style="margin:0 0 8px"><b>정답 확인·인쇄</b> 정답 보기와 인쇄 기능은 후원자에게 제공되며, 퍼즐 풀이 자체는 무료입니다. 인쇄한 퍼즐은 주보나 주일학교 활동으로 쓸 수 있습니다.</p>'
+            '<p style="margin:0 0 8px"><b>정답 확인·인쇄</b> 정답 보기와 인쇄 기능은 이용권으로 열리며, 퍼즐 풀이 자체는 무료입니다. 인쇄한 퍼즐은 주보나 주일학교 활동으로 쓸 수 있습니다.</p>'
             '<p style="margin:0"><b>함께 보면 좋은 곳</b> <a href="/list.html">퍼즐 목록</a> · <a href="/dictionary/">성경사전</a> · <a href="/dictionary/map/">성경 지도</a> · <a href="/teachers/">교사 허브</a> · <a href="/faq.html">자주 묻는 질문</a></p></section><!--/PLAYINFO-->')
 
 
@@ -309,6 +310,14 @@ def peek_html():
             'var b=el.getBoundingClientRect().bottom,p=location.pathname,o=sn?22:(/^\\/(list|puzzle)/.test(p)?6:66);'
             'e.style.top=Math.max(48,b+o)+"px"}'
             'pos();window.addEventListener("resize",pos);window.addEventListener("load",pos)})();</script><!--/PEEK-->')
+
+
+CARD_TOOL_CSS = "@media (max-width:1279px){.pg-pill,.peek{display:none!important}}"
+
+
+def is_card_tool(path):
+    # 말씀을 뽑고 카드를 꾸미는 화면: 아래쪽 버튼을 가리지 않아야 한다
+    return path in ("verse/index.html", "cards/make/index.html") or bool(re.match(r"verse/[^/]+/index\.html$", path))
 
 
 def _strip(s, tag):
@@ -328,7 +337,7 @@ def apply(path, s):
     s = s.replace("</head>", ICONS + "\n</head>", 1)
     # 스타일
     s = re.sub(r'<style id="crs-chrome">.*?</style>\n?', "", s, flags=re.S)
-    s = s.replace("</head>", f'<style id="crs-chrome">{CSS}</style>\n</head>', 1)
+    s = s.replace("</head>", f'<style id="crs-chrome">{CSS}{CARD_TOOL_CSS if is_card_tool(path) else ""}</style>\n</head>', 1)
     # 메뉴 + 서브메뉴
     s = _strip(s, "SUBNAV")
     s = re.sub(r'<nav class="nav">.*?</nav>', lambda m: nav_html(key), s, count=1, flags=re.S)

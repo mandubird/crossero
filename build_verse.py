@@ -439,8 +439,8 @@ def render(data):
    <label style="margin-top:10px">분위기 효과</label><div class="vs-row" id="vsFx"></div>
    <label style="margin-top:10px">장식 색</label><div class="vs-row" id="vsDcolor"></div>
   </div></details>
-  <details open class="vs-pane" data-tab="more" id="vsChurchBox"><summary>⛪ 교회 이름 넣기 <span class="vs-pro">후원 기능</span></summary><div class="vs-in vs-cust" id="vsChurch"></div></details>
-  <details open class="vs-pane" data-tab="more" id="vsCustBox"><summary>✍️ 내가 쓴 말씀 직접 입력 <span class="vs-pro">후원 기능</span></summary><div class="vs-in vs-cust" id="vsCust"></div></details>
+  <details open class="vs-pane" data-tab="more" id="vsChurchBox"><summary>⛪ 교회 이름 넣기 <span class="vs-pro">이용권 기능</span></summary><div class="vs-in vs-cust" id="vsChurch"></div></details>
+  <details open class="vs-pane" data-tab="more" id="vsCustBox"><summary>✍️ 내가 쓴 말씀 직접 입력 <span class="vs-pro">이용권 기능</span></summary><div class="vs-in vs-cust" id="vsCust"></div></details>
   <details open class="vs-pane" data-tab="more"><summary>다른 말씀으로 바꾸기</summary><div class="vs-in">
    <label for="vsPick">구절 선택</label><input list="vsRefs" id="vsPick" placeholder="예: 시편 23:1"><datalist id="vsRefs"></datalist>
    <p class="vs-note">원하는 구절을 목록에서 골라도 되고, 위의 '말씀 뽑기'로 다시 뽑아도 돼요.</p>
@@ -457,7 +457,7 @@ def render(data):
 </div>
 <div class="vs-batch" id="church-print">
  <h3>⛪ 교회·모임용 카드 한꺼번에 인쇄</h3>
- <p class="vs-note" style="margin-top:0">🏷️ 후원하시면 카드 아래에 <b>교회 이름</b>을 넣어 인쇄할 수 있어요. 위 꾸미기의 <b>더보기 → 교회 이름 넣기</b>에서 입력하세요.</p>
+ <p class="vs-note" style="margin-top:0">🏷️ 이용권이 있으면 카드 아래에 <b>교회 이름</b>을 넣어 인쇄할 수 있어요. 위 꾸미기의 <b>더보기 → 교회 이름 넣기</b>에서 입력하세요.</p>
  <p class="vs-note" style="margin-top:0">위에서 고른 사진·글꼴·장식 디자인 그대로, 여러 구절을 A4 용지에 모아 인쇄해요. 잘라서 말씀 상자에 담아 한 장씩 뽑는 송구영신·신년 예배, 주일학교, 소그룹 모임에 쓸 수 있어요. <a href="/verse/new-year/guide/" style="color:#0b5cad;font-weight:700">송구영신예배 진행 가이드 보기</a></p>
  <div class="vs-brow">
   <div><label for="vsBSet">구절 묶음</label><select id="vsBSet"></select></div>

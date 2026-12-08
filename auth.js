@@ -153,28 +153,14 @@ const VALID_CODES_M1 = [
   "CRS-M1-EZC5",
 ]; // 1개월권
 
-const VALID_CODES_H6 = [
-  "CRS-H6-7QMN",
-  "CRS-H6-BXRK",
-  "CRS-H6-4WPZ",
-  "CRS-H6-TGVS",
-  "CRS-H6-2JHF",
-  "CRS-H6-RNCE",
-  "CRS-H6-8YDL",
-  "CRS-H6-K5XA",
-  "CRS-H6-MWPU",
-  "CRS-H6-3ZBQ",
-  "CRS-H6-FSJT",
-  "CRS-H6-9CVH",
-  "CRS-H6-LDNE",
-  "CRS-H6-XKRG",
-  "CRS-H6-5TAM",
-  "CRS-H6-UJWB",
-  "CRS-H6-GHZP",
-  "CRS-H6-NR4Y",
-  "CRS-H6-E6DK",
-  "CRS-H6-PVCS",
-]; // 6개월권
+// 6개월권·1년권: 발급한 코드만 아래에 적는다. 이용 기간은 '입력한 날'이 아니라 '발급일'부터 계산한다.
+// 형식: "CRS-H6-XXXX": "YYYY-MM-DD",  // [발송] 이름   (1년권은 CRS-Y1-XXXX)
+const ISSUED_LONG_CODES = {
+};
+const LONG_PASS = {
+  "CRS-H6-": { days: 180, name: "6개월 이용권" },
+  "CRS-Y1-": { days: 365, name: "1년 이용권" },
+};
 
 /**
  * 후원 코드 검증 및 데이터 저장 함수
@@ -205,11 +191,18 @@ function checkDonationCode(inputCode) {
         printCount = 100;
         typeName = "1개월 이용권";
     }
-    // 4. 6개월권 (180일, 무제한 인쇄)
-    else if (VALID_CODES_H6.includes(inputCode)) {
-        expiryDate.setDate(now.getDate() + 180);
+    // 4. 6개월권·1년권 (발급일 기준, 무제한 인쇄)
+    else if (Object.prototype.hasOwnProperty.call(ISSUED_LONG_CODES, inputCode) && LONG_PASS[inputCode.slice(0, 7)]) {
+        const plan = LONG_PASS[inputCode.slice(0, 7)];
+        const issued = new Date(ISSUED_LONG_CODES[inputCode] + "T00:00:00+09:00").getTime();
+        const end = issued + (plan.days + 1) * 86400000; // 마지막 날 자정까지
+        if (now.getTime() >= end) {
+            alert("이용 기간이 끝난 코드입니다.");
+            return;
+        }
+        expiryDate = new Date(end);
         printCount = -1;
-        typeName = "6개월 이용권";
+        typeName = plan.name;
     }
     else {
         alert("유효하지 않은 코드입니다. 코드를 다시 확인해 주세요.");

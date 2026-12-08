@@ -518,7 +518,7 @@
     function bindCheck(id, key) { var el = $(id); el.checked = !!S[key]; el.addEventListener('change', function () { S[key] = el.checked; refresh(); }); }
     bindCheck('vsShadow', 'shadow'); bindCheck('vsBox', 'box'); bindCheck('vsRef', 'showRef');
     var ml = $('vsMark'); ml.checked = true;
-    if (isDonor()) { $('vsMarkNote').textContent = '후원자님은 워터마크 없이 저장됩니다 🙏'; ml.disabled = true; ml.checked = false; S.mark = false; }
+    if (isDonor()) { $('vsMarkNote').textContent = '이용권 적용 중: 워터마크 없이 저장됩니다 🙏'; ml.disabled = true; ml.checked = false; S.mark = false; }
     else { $('vsMarkNote').innerHTML = '작은 워터마크가 들어갑니다. <a href="/support.html" data-ga="studio_to_support">후원하시면 워터마크 없이 저장</a>할 수 있어요.'; ml.disabled = true; S.mark = true; }
     var al = $('vsAlign'); al.value = S.align; al.addEventListener('change', function () { S.align = al.value; refresh(); });
 
@@ -594,7 +594,7 @@
     if (ch) {
       var donor = isDonor();
       ch.innerHTML = '<p class="vs-note" style="margin-top:0">' + (donor ? '카드 아래쪽에 교회·모임 이름이 들어가요. 저장·인쇄와 아래 <b>교회·모임용 여러 장 인쇄</b>에도 같은 이름이 들어갑니다.'
-        : '이름을 입력하면 카드 위에서 <b>미리보기</b>로 볼 수 있어요. 저장·인쇄·공유한 이미지에 이름을 넣는 것은 후원 기능입니다.') + '</p>' +
+        : '이름을 입력하면 카드 위에서 <b>미리보기</b>로 볼 수 있어요. 저장·인쇄·공유한 이미지에 이름을 넣는 것은 이용권 기능입니다.') + '</p>' +
         '<label for="vsChurchIn">교회·모임 이름</label><input type="text" id="vsChurchIn" maxlength="24" placeholder="예: 은혜교회 청년부">' +
         '<div class="vs-act" style="margin-top:10px"><button type="button" class="alt" id="vsChurchClr">이름 지우기</button></div>' +
         (donor ? '' : '<div class="vs-lock" style="margin-top:10px">🔒 후원하시면 <b>우리 교회·모임 이름</b>이 저장·인쇄에 들어갑니다. 새해 말씀카드를 교회명과 함께 한꺼번에 인쇄해 나눠 보세요.<br><a href="/support.html" data-ga="studio_church_to_support">후원 안내 보기 →</a></div>');
@@ -616,7 +616,7 @@
     if (bsel && blay) {
       var SETS = window.__SETS || [];
       SETS.forEach(function (st, i) { var o = document.createElement('option'); o.value = i; o.textContent = st.n + ' (' + st.v.length + '장)'; bsel.appendChild(o); });
-      var oc = document.createElement('option'); oc.value = 'c'; oc.textContent = '✍️ 내가 붙여넣은 구절 (후원 기능)'; bsel.appendChild(oc);
+      var oc = document.createElement('option'); oc.value = 'c'; oc.textContent = '✍️ 내가 붙여넣은 구절 (이용권 기능)'; bsel.appendChild(oc);
       LAY.forEach(function (l, i) { var o = document.createElement('option'); o.value = i; o.textContent = l.n; blay.appendChild(o); });
       function curSet() {
         if (bsel.value !== 'c') return SETS[bsel.value];
