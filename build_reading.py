@@ -380,6 +380,7 @@ def hub_page():
 <a class="r-card" href="/reading/check/" data-ga="reading_hub_click" data-ga-label="check"><i>✅</i><b>통독 체크</b><span>읽은 장 기록, 오늘 분량, 진행률. 백업 코드로 다른 기기에 옮겨요.</span></a>
 <a class="r-card" href="/reading/2027/" data-ga="reading_hub_click" data-ga-label="table"><i>🗓️</i><b>2027 통독표</b><span>365일 날짜별 읽을 범위. A4 4장으로 인쇄해 벽에 붙여요.</span></a>
 <a class="r-card" href="/reading/calendar/" data-ga="reading_hub_click" data-ga-label="calendar"><i>📅</i><b>말씀·통독 달력</b><span>말씀카드 사진 위에 말씀과 통독 분량. 월별 A4 인쇄.</span></a>
+<a class="r-card" href="/transcribe/" data-ga="reading_hub_click" data-ga-label="transcribe"><i>✍️</i><b>성경 필사 용지</b><span>읽은 장을 손으로 옮겨 써요. 개역한글 A4 필사 용지.</span></a>
 <a class="r-card" href="/reading/church/" data-ga="reading_hub_click" data-ga-label="church"><i>⛪</i><b>교회 새해 통독 꾸러미</b><span>통독표·진도 벽보·참여표·광고 문구까지 한 번에.</span></a>
 </div>
 <h2>이 통독표는 이렇게 짜여 있어요</h2>

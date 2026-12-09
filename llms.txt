@@ -53,6 +53,7 @@
 - [성경 퀴즈](https://crossero.com/quiz/): 성경 OX 퀴즈 30문제·성경 인물 퀴즈 20문제, 문제마다 정답·해설·근거 구절(장·절) 제공, 가입 없이 무료
 - [10분 모임 키트](https://crossero.com/meeting/): 학교 기도모임·소그룹용 10분 순서(말씀·나눔 질문·기도문), 가입·개인정보 입력 없음
 - [2027 성경 통독](https://crossero.com/reading/): 1년 1독 통독 체크(기기에만 저장)·날짜별 통독표 A4 인쇄·교회 새해 통독 꾸러미(진도 벽보·참여표), 성경 본문은 싣지 않음
+- [성경 필사 용지](https://crossero.com/transcribe/): 개역한글 본문과 쓰기 줄이 들어간 A4 필사 용지(보고 쓰기·따라 쓰기), 한 장씩 무료 인쇄
 - [오늘의 말씀](https://crossero.com/today/): 매일 바뀌는 한 구절과 해설
 - [말씀 뽑기](https://crossero.com/verse/): 주제별 구절 카드
 - [말씀카드 만들기](https://crossero.com/cards/make/): 말씀카드를 온라인에서 무료로 만들고 인쇄하는 방법, 종이로 직접 만드는 DIY 준비물과 크기
