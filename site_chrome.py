@@ -36,7 +36,7 @@ ACTIVE_RULES = [  # (경로 접두어/이름, key) 위에서부터 첫 일치
 FOOT_COLS = [
     ("성경사전", [("📍 성경 지명", "/dictionary/places/"), ("👤 성경 인물", "/dictionary/people/"), ("📜 성경 사건", "/dictionary/events/"),
                  ("✝️ 신앙 용어", "/dictionary/terms/"), ("📚 66권 요약", "/dictionary/books/"), ("⏳ 연대표", "/dictionary/timeline/"), ("👪 가계도", "/dictionary/genealogy/"), ("📖 구절로 찾기", "/dictionary/verses/"), ("🗺️ 성경 지도", "/dictionary/map/")]),
-    ("말씀·묵상", [("🌿 1분 쉼 묵상", "/quiet/"), ("🕯️ 10분 모임 키트", "/meeting/"), ("📘 말씀카드 만들기", "/cards/make/"), ("🖼️ 말씀카드 갤러리", "/cards/"), ("📘 성경공부 가이드", "/guide/"), ("오늘의 말씀", "/today/"), ("말씀 뽑기", "/verse/"), ("🎭 성탄 성극 대본", "/christmas/"), ("✂️ 성극 소품 도안", "/christmas/props.html"), ("🎨 성탄 활동지", "/christmas/activities.html"), ("🧩 성탄 퍼즐", "/christmas/puzzles.html"), ("새해 말씀 뽑기", "/verse/new-year/"), ("송구영신 진행 가이드", "/verse/new-year/guide/"), ("⏱️ 송구영신 카운트다운", "/verse/new-year/countdown/"),
+    ("말씀·묵상", [("🌿 1분 쉼 묵상", "/quiet/"), ("🕯️ 10분 모임 키트", "/meeting/"), ("📖 2027 성경 통독", "/reading/"), ("📘 말씀카드 만들기", "/cards/make/"), ("🖼️ 말씀카드 갤러리", "/cards/"), ("📘 성경공부 가이드", "/guide/"), ("오늘의 말씀", "/today/"), ("말씀 뽑기", "/verse/"), ("🎭 성탄 성극 대본", "/christmas/"), ("✂️ 성극 소품 도안", "/christmas/props.html"), ("🎨 성탄 활동지", "/christmas/activities.html"), ("🧩 성탄 퍼즐", "/christmas/puzzles.html"), ("새해 말씀 뽑기", "/verse/new-year/"), ("송구영신 진행 가이드", "/verse/new-year/guide/"), ("⏱️ 송구영신 카운트다운", "/verse/new-year/countdown/"),
                  ("성탄 말씀 뽑기", "/verse/christmas/"), ("추수감사 말씀 뽑기", "/verse/thanksgiving/")]),
     ("퍼즐·교사 자료", [("퍼즐 목록", "/list.html"), ("🎯 성경 퀴즈 게임", "/quiz/"), ("⭕ 성경 OX 퀴즈", "/quiz/ox/"), ("👤 성경 인물 퀴즈", "/quiz/people/"), ("퍼즐 게시판", "/posts/"), ("성경 십자말풀이", "/bible-crossword.html"),
                    ("십자말풀이 하는 법", "/how-to-crossword.html"), ("교사 허브", "/teachers/"), ("주일학교 자료", "/sunday-school-materials.html"),
@@ -214,6 +214,20 @@ def xmas_html(path):
     return f'<!--XMAS--><section class="site-more"><h2>성탄 자료 더 보기</h2><div class="sm-grid">{g}</div></section><!--/XMAS-->'
 
 
+READING_PATHS = ("today/", "quiz/", "verse/index.html", "cards/index.html", "dictionary/index.html", "dictionary/books/", "dictionary/book-", "reading/")
+
+
+def reading_html(path):
+    """2027 성경 통독 안내 띠(오늘의 말씀·퀴즈·사전 책 소개 등에서 통독으로 이어 준다)."""
+    if path.startswith("reading/"):
+        return ""
+    return ('<!--READING--><section class="site-more"><a href="/reading/" data-ga="reading_promo_click" data-ga-label="' + path + '" '
+            'style="display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#0b3d73,#0073e6);color:#fff!important;border-radius:16px;padding:16px 18px;text-decoration:none!important">'
+            '<span style="font-size:34px">📖</span><span style="flex:1"><b style="display:block;font-size:17px">2027 성경 통독, 같이 시작해요</b>'
+            '<span style="font-size:13.5px;opacity:.92;line-height:1.5">읽은 장 체크 · 날짜별 통독표 인쇄 · 교회 새해 통독 꾸러미 (무료)</span></span>'
+            '<span style="font-size:20px">→</span></a></section><!--/READING-->')
+
+
 def more_html(key, path=""):
     if key == "home":  # 홈은 위 허브와 겹치므로 전폭 후원 띠 한 장만
         return ('<!--MORE--><section class="support-band"><div class="sb-in"><h2>🙏 이 사역을 함께해 주세요</h2>'
@@ -244,6 +258,7 @@ def hub_html():
              ("📘", "성경공부 가이드", "읽는 법·교사 자료", "/guide/"), ("🌿", "1분 쉼", "말씀과 호흡으로 쉬기", "/quiet/"),
              ("🕯️", "10분 모임 키트", "기도모임·소그룹 순서", "/meeting/"), ("🎄", "성탄 자료", "성극 대본·활동지·말씀", "/christmas/"),
              ("🕊️", "송구영신", "카운트다운·말씀 뽑기", "/verse/new-year/countdown/"),
+             ("📖", "2027 성경 통독", "체크·통독표·교회 꾸러미", "/reading/"),
              ("🏡", "온쉼 기도 마을", "잠시 쉬어가는 3D 마을", "https://onsuim.vercel.app/?utm_source=crossero&utm_medium=home_hub&utm_campaign=hub_card")]
     g = "".join(f'<a class="hh-card" href="{h}" data-ga="home_hub_click" data-ga-label="{t}"><i>{ic}</i><b>{t}</b><span>{d}</span></a>' for ic, t, d, h in cards)
     return f'<!--HUB--><section class="home-hub">{season_html()}<h2>무엇을 찾으세요?</h2><div class="hh-grid">{g}</div></section><!--/HUB-->'
@@ -407,6 +422,11 @@ def apply(path, s):
     if path.startswith("christmas/") or path in ("verse/christmas/index.html", "cards/christmas/index.html"):
         f0 = s.find("<footer")
         s = s[:f0] + xmas_html(path) + "\n" + s[f0:]
+    # 통독 안내 띠(오늘의 말씀·퀴즈·사전 책 소개·말씀 뽑기)
+    s = _strip(s, "READING")
+    if path.startswith(READING_PATHS) and not path.startswith("reading/"):
+        f0 = s.find("<footer")
+        s = s[:f0] + reading_html(path) + "\n" + s[f0:]
     # 계속 둘러보기(푸터 바로 위, 게임 화면 제외)
     s = _strip(s, "MORE")
     if not path.startswith(("play.html", "play2.html")):
