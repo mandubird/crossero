@@ -442,6 +442,10 @@ def check_page():
 <div class="r-box"><b>설정</b><p class="r-p" style="margin:6px 0">통독 시작일 <input type="date" id="startDate" style="min-height:44px;font-size:16px;border:1px solid #bcd3f0;border-radius:10px;padding:0 10px;font-family:inherit"> (기본 2027-01-01 · 1일차)</p>
 <button class="r-mini" id="btnReset" type="button">이 기기의 기록 모두 지우기</button></div>
 <div class="r-warn"><b>홈 화면에 추가해 두면 편해요.</b> 폰 브라우저 메뉴의 “홈 화면에 추가”를 누르면 앱처럼 바로 열 수 있습니다. 아이폰 사파리는 오랫동안 열지 않으면 저장된 기록을 지울 수 있으니, 가끔 백업 코드를 만들어 두세요.</div>
+<h2>통독 체크, 이렇게 쓰세요</h2>
+<p>통독 체크는 읽은 장에 표시를 남기는 도구입니다. 책별 장 칸을 눌러 읽은 장을 표시하면 진행률과 연속 읽기 일수가 계산됩니다. 오늘 읽을 분량은 <a href="/reading/2027/">2027 통독표</a>를 기준으로 안내하고, 본문은 <a href="/bible/">성경 본문 읽기</a>에서 바로 읽을 수 있습니다.</p>
+<p>하루를 놓쳤다고 포기하지 않아도 됩니다. 밀린 날은 주말에 몰아 읽거나, 그날 분량만 건너뛰고 다음 날부터 이어 가도 됩니다. 중요한 것은 완벽한 기록이 아니라 꾸준히 이어 가는 것입니다. 기록은 이 기기의 브라우저에만 저장되므로, 정기적으로 위의 <b>백업 코드</b>를 저장해 두면 기기를 바꿔도 이어 갈 수 있습니다.</p>
+<p>교회에서 함께 읽는다면 <a href="/reading/church/">교회 새해 통독 꾸러미</a>의 진도 벽보와 참여표를 인쇄해 쓰세요. 개인 정보를 모으지 않아도 서로 격려하며 진도를 나눌 수 있습니다.</p>
 <h2>자주 묻는 질문</h2>
 {faq_html(faq)}
 <p class="r-note">성경 본문은 제공하지 않습니다. 가지고 계신 성경으로 읽어 주세요. 날짜별 계획은 <a href="/reading/2027/">2027 통독표</a>에서 인쇄할 수 있고, 교회 단위로는 <a href="/reading/church/">교회 새해 통독 꾸러미</a>를 쓰세요.</p>

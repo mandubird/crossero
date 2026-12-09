@@ -101,6 +101,17 @@ def page():
                     "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": desc}, br.faq_ld(faq))
     h = br.page_head(title, desc, path, ld, image=SITE + "/images/og/bible.png", extra_css=B_CSS)
     books = [[b["name"], b["ch"]] for b in rd.BOOKS]
+    import urllib.parse as up
+    slug = {e["name"]: e["slug"] for e in bd.BOOKS}
+
+    def lst(items):
+        return "".join(
+            f'<a href="/bible/?b={up.quote(b["name"])}&c=1" style="display:inline-block;margin:0 8px 8px 0;padding:6px 11px;border:1px solid #bcd3f0;border-radius:16px;color:#0b3d73;text-decoration:none;font-size:14.5px">{esc(b["name"])} <small style="color:#667">{b["ch"]}</small></a>'
+            for b in items)
+    ot, nt = rd.BOOKS[:39], rd.BOOKS[39:]
+    books_html = ('<p style="margin:0 0 6px;font-weight:800;color:#0b3d73">구약 39권</p><div>' + lst(ot) + '</div>'
+                  '<p style="margin:12px 0 6px;font-weight:800;color:#0b3d73">신약 27권</p><div>' + lst(nt) + '</div>'
+                  '<p class="bb-note">숫자는 장 수입니다. 책의 배경과 요약은 <a href="/dictionary/">성경사전</a>에서 볼 수 있습니다.</p>')
     body = f"""<main class="bb-wrap">
 <h1>📖 성경 본문 읽기</h1>
 <p class="r-sub">66권을 <b>장별로</b> 읽어요. 절을 눌러 <b>말씀카드·암송·필사</b>로 바로 이어갈 수 있고, 가입 없이 무료입니다.</p>
@@ -113,6 +124,11 @@ def page():
 <p class="bb-note">절 번호 문장을 누르면 선택돼요. 다른 절을 한 번 더 누르면 그 사이가 선택됩니다.</p>
 <h2>이 화면으로 할 수 있는 것</h2>
 <p class="r-p">성경사전에서 본 본문을 바로 읽고, <a href="/reading/">2027 성경 통독</a>의 오늘 분량을 읽고 <a href="/reading/check/">체크</a>할 수 있습니다. 마음에 남은 구절은 <a href="/verse/">말씀카드</a>로 만들거나 <a href="/memorize/">암송 챌린지</a>로 외우고, <a href="/transcribe/">필사 용지</a>로 손으로 써 보세요.</p>
+<h2>성경 읽는 방법</h2>
+<p class="r-p">처음 읽는다면 <b>요한복음</b>이나 <b>마가복음</b>으로 시작해 보세요. 하루에 한 장씩, 소리 내어 천천히 읽고, 마음에 남는 절에 표시해 두면 오래 기억에 남습니다. 구약은 이야기가 이어지는 <b>창세기·출애굽기</b>부터, 시와 지혜가 필요할 때는 <b>시편·잠언</b>을 읽으면 좋습니다. 한 권을 끝까지 읽는 것이 어렵다면 성경사전에서 책의 요약과 배경을 먼저 읽고 본문으로 들어가면 흐름이 훨씬 잘 보입니다.</p>
+<p class="r-p">읽은 뒤에는 세 가지를 해 보세요. ① 오늘 본문에서 가장 마음에 남은 한 절을 고르고 ② 그 절이 나에게 무엇을 말하는지 한 문장으로 적어 보고 ③ 필요하다면 <a href="/memorize/">암송</a>하거나 <a href="/verse/">말씀카드</a>로 만들어 가까운 사람과 나눕니다. 1년에 성경을 한 번 읽는 계획은 <a href="/reading/2027/">2027 통독표</a>를 참고하세요.</p>
+<h2>66권 바로 가기</h2>
+{books_html}
 <h2>자주 묻는 질문</h2>
 {br.faq_html(faq)}
 <p class="r-note">본문은 개역한글입니다. 읽은 위치는 이 기기의 브라우저에만 저장되고 서버로 전송되지 않습니다.</p>
