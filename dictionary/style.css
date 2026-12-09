@@ -17,6 +17,7 @@ h1 { font-size:30px; color:#16324f; margin:10px 0 4px; line-height:1.35; }
 .fact { background:#fff; border:1px solid #e5e5e5; border-radius:10px; padding:10px 14px; }
 .fact b { display:block; font-size:12px; color:#8a97a6; font-weight:600; }
 .fact span { font-size:14px; }
+.fact span a { color:#0b5cad; text-decoration:underline; text-underline-offset:2px; }
 .geo { background:#fff; border:1px solid #e5e5e5; border-radius:14px; padding:16px; margin:8px 0 26px; }
 .geo h2 { margin-top:0; }
 .geo-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }

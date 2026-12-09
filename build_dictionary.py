@@ -79,6 +79,7 @@ h1 { font-size:30px; color:#16324f; margin:10px 0 4px; line-height:1.35; }
 .fact { background:#fff; border:1px solid #e5e5e5; border-radius:10px; padding:10px 14px; }
 .fact b { display:block; font-size:12px; color:#8a97a6; font-weight:600; }
 .fact span { font-size:14px; }
+.fact span a { color:#0b5cad; text-decoration:underline; text-underline-offset:2px; }
 .geo { background:#fff; border:1px solid #e5e5e5; border-radius:14px; padding:16px; margin:8px 0 26px; }
 .geo h2 { margin-top:0; }
 .geo-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
@@ -112,6 +113,25 @@ h2 { font-size:20px; color:#16324f; margin:30px 0 10px; padding-bottom:6px; bord
 footer { text-align:center; padding:32px 20px; background:#fff; border-top:1px solid #e5e5e5; }
 @media (max-width:600px) { h1 { font-size:25px; } .facts, .cards { grid-template-columns:1fr; } .nav-item { padding:6px 10px; font-size:12px; } }
 """
+
+
+import urllib.parse
+from reading_data import BOOKS as _RD_BOOKS
+
+_REF_RE = re.compile("(" + "|".join(sorted((b["name"] for b in _RD_BOOKS), key=len, reverse=True)) + r")\s*(\d+)(?::(\d+))?(?:장)?([:\-\u2013\d]*)")
+
+
+def linkify_refs(v):
+    """'여호수아 3장, 열왕기하 5장' 같은 본문 표기를 필사 용지(본문 보기) 링크로 바꾼다."""
+    out, pos = [], 0
+    for m in _REF_RE.finditer(v):
+        out.append(esc(v[pos:m.start()]))
+        book, ch, vf = m.group(1), m.group(2), m.group(3)
+        q = "b=" + urllib.parse.quote(book) + "&c=" + ch + ("&vf=" + vf if vf else "")
+        out.append(f'<a href="/bible/?{q}" title="{esc(book)} {ch}장 본문 보기">{esc(m.group(0))}</a>')
+        pos = m.end()
+    out.append(esc(v[pos:]))
+    return "".join(out)
 
 
 def esc(s):
@@ -179,6 +199,58 @@ def render_geo(e):
     out.append(f'<p class="gnote">위치는 학자들의 식별을 모은 OpenBible.info 성경 지오코딩 데이터(CC BY 4.0)를 따르며, 일부 장소는 학설에 따라 달라질 수 있습니다. '
                f'<a href="{ob}" rel="noopener nofollow" target="_blank">원자료 보기</a> · <a href="/dictionary/map/">성경 지도에서 모든 지명 보기</a></p></section>')
     return "".join(out)
+
+
+_AUTO_EXCL = {"에서", "단", "가사", "죄", "누가", "다소", "아가", "유다", "가나", "엘리", "사데", "버가", "더베", "아덴", "은혜", "구원", "교회", "복음", "회개", "로마"}
+_AUTO_PRI = {"인물": 0, "지명": 1, "사건": 2, "신앙 용어": 3, "성경 책": 4}
+_AUTO = {}
+
+
+def _auto_index():
+    if not _AUTO:
+        names = {}
+        for x in sorted(ENTRIES, key=lambda x: _AUTO_PRI.get(x["type"], 9)):
+            n = x["name"]
+            if len(n) >= 2 and n not in _AUTO_EXCL and n not in names:
+                names[n] = x
+        _AUTO["names"] = names
+        _AUTO["re"] = re.compile("|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)))
+    return _AUTO["names"], _AUTO["re"]
+
+
+def autolink_paras(e, sections, limit=6):
+    """본문 문단에서 다른 항목의 이름이 처음 나올 때 그 항목으로 링크한다(항목당 1회, 페이지당 limit개)."""
+    names, rx = _auto_index()
+    seen, n = set(), 0
+    out = []
+    for h, paras in sections:
+        ps = []
+        for p in paras:
+            def rep(m):
+                nonlocal n
+                x = names[m.group(0)]
+                if x["slug"] == e["slug"] or x["slug"] in seen or n >= limit:
+                    return m.group(0)
+                seen.add(x["slug"])
+                n += 1
+                return f'<a href="/dictionary/{x["slug"]}.html">{m.group(0)}</a>'
+            ps.append(rx.sub(rep, esc(p)))
+        out.append((h, ps))
+    return out
+
+
+def mentioned_entries(e, limit=8):
+    """이 항목의 본문에서 자주 언급되는 다른 항목(관련 항목 보강용)."""
+    names, rx = _auto_index()
+    cnt = {}
+    for h, paras in e["sections"]:
+        for p in paras:
+            for m in rx.finditer(p):
+                x = names[m.group(0)]
+                if x["slug"] != e["slug"]:
+                    cnt[x["slug"]] = cnt.get(x["slug"], 0) + 1
+    ranked = sorted(cnt, key=lambda k: -cnt[k])
+    return [BY_SLUG[k] for k in ranked[:limit] if k in BY_SLUG]
 
 
 def render_more(e):
@@ -282,10 +354,10 @@ def render_entry(e):
     out.append(f'<div class="summary">{esc(e["summary"])}</div>')
     out.append(f'<figure class="hero"><img src="/images/dictionary/{e["slug"]}-bible-dictionary.png" width="1200" height="630" alt="{esc(e["name"])} - {esc(e["sub"])} 성경사전 안내 이미지" fetchpriority="high"></figure>')
     out.append('<div class="facts">' + "".join(
-        f'<div class="fact"><b>{esc(k)}</b><span>{esc(v)}</span></div>' for k, v in e["facts"]) + '</div>')
-    for h, paras in e["sections"]:
+        f'<div class="fact"><b>{esc(k)}</b><span>{linkify_refs(v) if ("본문" in k or "언급" in k) else esc(v)}</span></div>' for k, v in e["facts"]) + '</div>')
+    for h, paras in autolink_paras(e, e["sections"]):
         out.append(f"<h2>{esc(h)}</h2>")
-        out += [f"<p>{esc(p)}</p>" for p in paras]
+        out += [f"<p>{p}</p>" for p in paras]
     if e["slug"] in PAUL_ENTRY_SLUGS:
         out.append(pilgrim_banner(e["slug"], "place" if e["type"] == "지명" else "default"))
     out.append(render_geo(e))
@@ -323,6 +395,9 @@ def render_entry(e):
         for j in (i - 1, i + 1):
             if 0 <= j < len(BOOKS) and BOOKS[j] not in rel:
                 rel.append(BOOKS[j])
+    for x in mentioned_entries(e):
+        if x not in rel and len(rel) < 8:
+            rel.append(x)
     if rel:
         out.append('<h2>함께 보면 좋은 항목</h2><div class="cards">' + "".join(
             f'<a class="card" href="/dictionary/{r["slug"]}.html"><b>{esc(r["name"])}</b><span>{esc(r["type"])} · {esc(r["sub"])}</span></a>'
