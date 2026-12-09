@@ -216,6 +216,62 @@ JS_CAL = r"""
   $('calLite').checked=!!S.lite;
   $('calLite').addEventListener('change',function(){S.lite=this.checked;save();fillAll();});
   if($('cn'))$('cn').addEventListener('input',function(){setTimeout(fillAll,0);});
+
+  // 스마트폰 배경화면 이미지(이용권)
+  function wrap(x,t,maxW){var w=t.split(' '),l=[],cur='',i;for(i=0;i<w.length;i++){var tr=cur?cur+' '+w[i]:w[i];if(x.measureText(tr).width>maxW&&cur){l.push(cur);cur=w[i];}else cur=tr;}if(cur)l.push(cur);return l;}
+  function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+  function drawWall(mm,W,H,showPlan){
+    return new Promise(function(res){
+      var id=photoId(mm),p=PH[id],up=UP[mm]&&cfg(mm).up,src=up?UP[mm]:'/images/studio/'+id+'.jpg',im=new Image();
+      function go(){
+        var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),F='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+        if(im.naturalWidth){var sc=Math.max(W/im.naturalWidth,H/im.naturalHeight),iw=im.naturalWidth*sc,ih=im.naturalHeight*sc;x.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih);}else{x.fillStyle='#1d3557';x.fillRect(0,0,W,H);}
+        var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,.30)');g.addColorStop(.35,'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,.62)');x.fillStyle=g;x.fillRect(0,0,W,H);
+        x.textAlign='center';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=W*.01;
+        var u=W/1170,y=H*.27;
+        x.font='800 '+(150*u)+'px '+F;x.fillText(mm+'월',W/2,y);
+        x.font='600 '+(34*u)+'px '+F;x.globalAlpha=.9;x.fillText('2027 '+MON[mm-1],W/2,y+50*u);x.globalAlpha=1;
+        var v=verse(mm);x.font='700 '+(46*u)+'px '+F;var lines=wrap(x,v.t?'“'+v.t+'”':'',W*.78),ly=y+135*u;
+        for(var i=0;i<lines.length&&i<5;i++)x.fillText(lines[i],W/2,ly+i*66*u);
+        x.font='500 '+(34*u)+'px '+F;x.globalAlpha=.92;x.fillText(v.r||'',W/2,ly+Math.min(lines.length,5)*66*u+30*u);x.globalAlpha=1;x.shadowBlur=0;
+        // 달력 카드
+        var first=new Date(2027,mm-1,1).getDay(),n=new Date(2027,mm,0).getDate(),rows=Math.ceil((first+n)/7),pw=W*.9,px=(W-pw)/2,cw=pw/7;
+        var hh=64*u,rh=Math.min(showPlan?150*u:110*u,(H*.93-(ly+Math.min(lines.length,5)*66*u+90*u)-hh)/rows),py=H*.93-(hh+rh*rows)-60*u,ph=hh+rh*rows+16*u;
+        if(py<ly+Math.min(lines.length,5)*66*u+70*u)py=ly+Math.min(lines.length,5)*66*u+70*u;
+        x.fillStyle='rgba(255,255,255,.88)';rr(x,px,py,pw,ph,36*u);x.fill();
+        var hd=['일','월','화','수','목','금','토'],k,d,dow,r;
+        x.font='700 '+(30*u)+'px '+F;for(k=0;k<7;k++){x.fillStyle=k===0?'#c0392b':k===6?'#1565c0':'#33506e';x.fillText(hd[k],px+cw*k+cw/2,py+hh*.7);}
+        x.strokeStyle='rgba(11,61,115,.35)';x.lineWidth=2*u;x.beginPath();x.moveTo(px+20*u,py+hh);x.lineTo(px+pw-20*u,py+hh);x.stroke();
+        for(d=1;d<=n;d++){
+          dow=(first+d-1)%7;r=Math.floor((first+d-1)/7);var cx=px+cw*dow+cw/2,cy=py+hh+rh*r,hol=D.hol[mm+'-'+d];
+          x.fillStyle=(dow===0||hol)?'#c0392b':dow===6?'#1565c0':'#1b2b3f';x.font='800 '+(40*u)+'px '+F;x.fillText(d,cx,cy+48*u);
+          if(showPlan){var pl=D.plan[Math.round((Date.UTC(2027,mm-1,d)-Date.UTC(2027,0,1))/864e5)]||'';x.fillStyle='#34506e';x.font='600 '+(23*u)+'px '+F;
+            var parts=pl.split(' · ');if(parts.length>2)parts=[parts[0],parts[parts.length-1]];
+            for(var q=0;q<parts.length&&q<2;q++){var tt=parts[q];while(x.measureText(tt).width>cw-6*u&&tt.length>2)tt=tt.slice(0,-1);x.fillText(tt,cx,cy+(48+30*(q+1))*u);}}
+        }
+        // 하단: 교회 이름 · 출처
+        x.fillStyle='#fff';var nm=$('cn')?$('cn').value.trim():'';
+        if(nm){x.font='800 '+(38*u)+'px '+F;x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=W*.008;x.fillText(nm,W/2,H*.945);x.shadowBlur=0;}
+        x.font='500 '+(22*u)+'px '+F;x.globalAlpha=.7;x.fillText((up?'':credit(p))+(up?'':'  ·  ')+'crossero.com',W/2,H*.975);x.globalAlpha=1;
+        res(c);
+      }
+      im.onload=go;im.onerror=go;im.src=src;
+    });
+  }
+  function saveFiles(files){
+    if(navigator.canShare&&navigator.canShare({files:files})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({files:files}).catch(function(){});return;}
+    files.forEach(function(f,i){setTimeout(function(){var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();},i*700);});
+  }
+  function phoneSave(all){
+    if(!pass){$('calPhoneNote').style.display='block';toast('폰 배경화면 저장은 이용권 기능이에요.');return;}
+    var sz=$('calSize').value.split('x'),W=+sz[0],H=+sz[1],sp=$('calShowPlan').checked,ms=all?[1,2,3,4,5,6,7,8,9,10,11,12]:[cur];
+    toast('이미지를 만드는 중이에요…');
+    Promise.all(ms.map(function(mm){return drawWall(mm,W,H,sp).then(function(c){return new Promise(function(r){c.toBlob(function(b){r(new File([b],'crossero-calendar-2027-'+(mm<10?'0':'')+mm+'.png',{type:'image/png'}));},'image/png');});});})).then(function(files){
+      saveFiles(files);track('calendar_phone',{all:all?1:0,size:W+'x'+H,plan:sp?1:0});toast(all?'12장을 저장해요':'저장해요. 사진 앱에서 배경화면으로 설정하세요');
+    });
+  }
+  $('calPhone').onclick=function(){phoneSave(false);};
+  $('calPhoneAll').onclick=function(){phoneSave(true);};
   // 인쇄
   function doPrint(mode){
     if(mode==='all'&&!pass){toast('12달 묶음 인쇄는 이용권 기능이에요. 이 달은 무료로 인쇄할 수 있어요.');$('calAllNote').style.display='block';return;}
@@ -242,7 +298,8 @@ def calendar_page():
     title = "2027 성경 말씀·통독 달력 무료 인쇄 (A4 월별, 공휴일·교회 절기) | 십자가로세로"
     desc = "2027년 월별 A4 달력. 말씀카드 사진과 이달의 말씀(개역한글), 날짜별 성경 통독 분량, 공휴일·교회 절기가 들어갑니다. 한 달씩 무료 인쇄하고, 교회 이름·사진 선택은 이용권으로."
     faq = [("달력은 어떻게 인쇄하나요?", "달 버튼을 눌러 보고 싶은 달을 고른 뒤 “이 달 인쇄”를 누르면 A4 한 장으로 인쇄됩니다. 인쇄 창에서 용지는 A4, 배율은 100%, “배경 그래픽”은 켜 주세요. PDF로 저장해도 됩니다."),
-           ("무료로 어디까지 쓸 수 있나요?", "기본 사진과 이달의 말씀으로 한 달씩 무료 인쇄할 수 있습니다. 달마다 사진과 말씀을 직접 고르기, 교회 이름 넣기, 12달 묶음 인쇄는 이용권 기능입니다."),
+           ("무료로 어디까지 쓸 수 있나요?", "기본 사진과 이달의 말씀으로 한 달씩 무료 인쇄할 수 있습니다. 달마다 사진과 말씀을 직접 고르기, 교회 이름 넣기, 12달 묶음 인쇄, 스마트폰 배경화면 저장은 이용권 기능입니다."),
+           ("스마트폰 배경화면으로 쓸 수 있나요?", "이용권 기능입니다. 아이폰·갤럭시 긴 화면, 일반 폰, 태블릿 크기 중에서 골라 달력을 이미지(PNG)로 저장할 수 있고, 12달을 한꺼번에 받을 수도 있습니다. 저장한 이미지를 사진 앱에서 배경화면으로 설정하세요. 달력은 한 달 단위라 매달 바꿔 주셔야 합니다."),
            ("교회 사진을 넣을 수 있나요?", "이용권이 있으면 “내 사진 올리기”로 교회 사진을 넣을 수 있습니다. 사진은 이 기기 안에서만 쓰이고 서버로 올라가지 않습니다. 사진의 사용 권한은 올리는 분이 확인해 주세요."),
            ("공휴일은 믿어도 되나요?", "한국천문연구원이 정리한 2027년 월력요항 자료(2026년 6월 30일 생성)를 기준으로 했습니다. 임시공휴일은 앞으로 정해질 수 있어 반영되지 않습니다."),
            ("통독 분량은 어떤 기준인가요?", "2027 성경 통독표와 같은 계획(1월 1일 창세기 1장부터 12월 31일 요한계시록 22장까지)입니다. 책 이름은 줄임말로 적혀 있습니다."),
@@ -256,7 +313,7 @@ def calendar_page():
     body = f"""<main class="cal-wrap">
 <p style="margin:0" class="noprint"><a href="/reading/">← 2027 성경 통독</a></p>
 <h1 class="noprint">🗓️ 2027 성경 말씀·통독 달력</h1>
-<p class="r-sub noprint">월별 A4 한 장에 <b>말씀카드 사진과 이달의 말씀</b>, 날짜마다 <b>그날 읽을 성경 분량</b>, 공휴일과 교회 절기를 담았습니다. 달을 골라 미리 보고, 한 달씩 무료로 인쇄하세요.</p>
+<p class="r-sub noprint">월별 A4 한 장에 <b>말씀카드 사진과 이달의 말씀</b>, 날짜마다 <b>그날 읽을 성경 분량</b>, 공휴일과 교회 절기를 담았습니다. 달을 골라 미리 보고, 한 달씩 무료로 인쇄하고, 이용권이 있으면 스마트폰 배경화면 이미지로도 저장하세요.</p>
 <div class="noprint">{br.church_bar()}</div>
 <div class="cal-tabs noprint" id="calTabs" role="group" aria-label="달 선택"></div>
 <div class="cal-main">
@@ -264,6 +321,13 @@ def calendar_page():
 <div class="cal-acts noprint"><button class="r-btn main" type="button" id="calPrintOne" data-ga="calendar_print_click" data-ga-label="one">🖨️ 이 달 인쇄 (A4 1장)</button>
 <button class="r-btn sub" type="button" id="calPrintAll" data-ga="calendar_print_click" data-ga-label="all">🖨️ 12달 모두 인쇄 (이용권)</button>
 <label style="display:inline-flex;align-items:center;gap:6px;font-size:14.5px;margin-left:4px"><input type="checkbox" id="calLite"> 사진 연하게 (잉크 절약)</label></div>
+<div class="cal-panel noprint" style="margin-top:6px"><h3>📱 스마트폰 배경화면으로 저장 <span style="font-size:12px;font-weight:700;background:#e6f0ff;color:#0b5cad;border-radius:8px;padding:2px 7px;vertical-align:middle">이용권</span></h3>
+<p class="cal-note" style="margin:0 0 8px">사진 위에 말씀과 달력을 얹은 세로 이미지로 저장해 폰 배경화면으로 쓰세요. 윗부분은 잠금화면 시계 자리로 비워 둡니다. 매달 1일에 새 달로 바꿔 주세요.</p>
+<select id="calSize" aria-label="화면 크기"><option value="1170x2532">아이폰·갤럭시 긴 화면 (1170×2532)</option><option value="1080x1920">일반 폰 (1080×1920)</option><option value="1536x2048">태블릿 (1536×2048)</option></select>
+<label style="display:flex;align-items:center;gap:6px;font-size:14.5px;margin:0 0 8px"><input type="checkbox" id="calShowPlan" checked> 날짜 칸에 통독 분량 넣기</label>
+<button class="r-btn main" type="button" id="calPhone" data-ga="calendar_phone_click" data-ga-label="one">📱 이 달 이미지 저장</button>
+<button class="r-btn sub" type="button" id="calPhoneAll" data-ga="calendar_phone_click" data-ga-label="all">📱 12달 모두 저장</button>
+<p class="cal-note" id="calPhoneNote" style="display:none;margin:6px 0 0">🔒 폰 배경화면 저장은 <a href="/support.html#pass">이용권</a> 기능이에요. 이용권이 있으면 달마다 사진·말씀도 고를 수 있어요.</p></div>
 <p class="cal-note noprint" id="calAllNote" style="display:none">🔒 12달 묶음 인쇄는 <a href="/support.html#pass">이용권</a> 기능이에요. 무료로는 달을 하나씩 골라 인쇄할 수 있어요.</p>
 <p class="cal-note noprint">인쇄 창에서 <b>용지 A4 · 배율 100% · 배경 그래픽 켜기</b>로 맞춰 주세요. 화면의 달력은 인쇄물과 같은 모양이며, 글자는 실제 A4에서 읽기 편한 크기입니다. 책 이름은 줄임말입니다(예: 창=창세기, 시=시편).</p></div>
 <aside class="cal-side noprint" id="calPanel"></aside>
