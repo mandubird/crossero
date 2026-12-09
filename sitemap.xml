@@ -3210,4 +3210,13 @@
     <priority>0.8</priority>
   </url>
   <!-- TRANSCRIBE-END -->
+
+  <!-- WORKSHEET-START -->
+  <url>
+    <loc>https://crossero.com/worksheet/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- WORKSHEET-END -->
 </urlset>
