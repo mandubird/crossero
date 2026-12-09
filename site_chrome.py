@@ -36,15 +36,15 @@ ACTIVE_RULES = [  # (경로 접두어/이름, key) 위에서부터 첫 일치
 
 FOOT_COLS = [
     ("성경사전", [("📍 성경 지명", "/dictionary/places/"), ("👤 성경 인물", "/dictionary/people/"), ("📜 성경 사건", "/dictionary/events/"),
-                 ("✝️ 신앙 용어", "/dictionary/terms/"), ("📚 66권 요약", "/dictionary/books/"), ("⏳ 연대표", "/dictionary/timeline/"), ("👪 가계도", "/dictionary/genealogy/"), ("📖 구절로 찾기", "/dictionary/verses/"), ("🗺️ 성경 지도", "/dictionary/map/")]),
-    ("말씀·묵상", [("🌿 1분 쉼 묵상", "/quiet/"), ("🕯️ 10분 모임 키트", "/meeting/"), ("📖 성경 본문 읽기", "/bible/"), ("📖 2027 성경 통독", "/reading/"), ("✅ 통독 체크", "/reading/check/"), ("🗓️ 말씀·통독 달력", "/reading/calendar/"), ("✍️ 성경 필사 용지", "/transcribe/"), ("🧩 성경 활동지 만들기", "/worksheet/"), ("🧠 성경 암송 챌린지", "/memorize/"), ("⛪ 교회 통독 꾸러미", "/reading/church/"), ("📘 말씀카드 만들기", "/cards/make/"), ("🖼️ 말씀카드 갤러리", "/cards/"), ("📘 성경공부 가이드", "/guide/"), ("오늘의 말씀", "/today/"), ("말씀 뽑기", "/verse/"), ("🎭 성탄 성극 대본", "/christmas/"), ("✂️ 성극 소품 도안", "/christmas/props.html"), ("🎨 성탄 활동지", "/christmas/activities.html"), ("🧩 성탄 퍼즐", "/christmas/puzzles.html"), ("새해 말씀 뽑기", "/verse/new-year/"), ("송구영신 진행 가이드", "/verse/new-year/guide/"), ("⏱️ 송구영신 카운트다운", "/verse/new-year/countdown/"),
-                 ("성탄 말씀 뽑기", "/verse/christmas/"), ("추수감사 말씀 뽑기", "/verse/thanksgiving/")]),
-    ("퍼즐·교사 자료", [("퍼즐 목록", "/list.html"), ("🎯 성경 퀴즈 게임", "/quiz/"), ("⭕ 성경 OX 퀴즈", "/quiz/ox/"), ("👤 성경 인물 퀴즈", "/quiz/people/"), ("퍼즐 게시판", "/posts/"), ("성경 십자말풀이", "/bible-crossword.html"),
-                   ("십자말풀이 하는 법", "/how-to-crossword.html"), ("교사 허브", "/teachers/"), ("주일학교 자료", "/sunday-school-materials.html"),
-                   ("교회·주일학교 활용", "/church-bulletin-puzzle.html")]),
-    ("십자가로세로", [("서비스 소개", "/about.html"), ("후원하기", "/support.html"), ("⭐ 명예의 전당", "/supporters.html"), ("FAQ", "/faq.html"),
-                  ("콘텐츠 제작 원칙", "/editorial-policy.html"), ("홍보·제휴 문의", "/partner.html"), ("검수·의견 보내기", "/feedback/"), ("이용약관", "/terms.html"), ("개인정보처리방침", "/privacy.html"),
-                  ("문의", "mailto:mandubird@naver.com")]),
+                 ("✝️ 신앙 용어", "/dictionary/terms/"), ("📚 66권 요약", "/dictionary/books/"), ("⏳ 연대표", "/dictionary/timeline/"), ("👪 가계도", "/dictionary/genealogy/"), ("🔎 구절로 찾기", "/dictionary/verses/"), ("🗺️ 성경 지도", "/dictionary/map/")]),
+    ("말씀·묵상", [("🌿 1분 쉼 묵상", "/quiet/"), ("🕯️ 10분 모임 키트", "/meeting/"), ("📖 성경 본문 읽기", "/bible/"), ("🔖 2027 성경 통독", "/reading/"), ("✅ 통독 체크", "/reading/check/"), ("🗓️ 말씀·통독 달력", "/reading/calendar/"), ("✍️ 성경 필사 용지", "/transcribe/"), ("🧩 성경 활동지 만들기", "/worksheet/"), ("🧠 성경 암송 챌린지", "/memorize/"), ("⛪ 교회 통독 꾸러미", "/reading/church/"), ("🎨 말씀카드 만들기", "/cards/make/"), ("🖼️ 말씀카드 갤러리", "/cards/"), ("📘 성경공부 가이드", "/guide/"), ("📅 오늘의 말씀", "/today/"), ("🎴 말씀 뽑기", "/verse/"), ("🎭 성탄 성극 대본", "/christmas/"), ("✂️ 성극 소품 도안", "/christmas/props.html"), ("🎨 성탄 활동지", "/christmas/activities.html"), ("🎁 성탄 퍼즐", "/christmas/puzzles.html"), ("🎊 새해 말씀 뽑기", "/verse/new-year/"), ("🕛 송구영신 진행 가이드", "/verse/new-year/guide/"), ("⏱️ 송구영신 카운트다운", "/verse/new-year/countdown/"),
+                 ("🎄 성탄 말씀 뽑기", "/verse/christmas/"), ("🍂 추수감사 말씀 뽑기", "/verse/thanksgiving/")]),
+    ("퍼즐·교사 자료", [("🧩 퍼즐 목록", "/list.html"), ("🎯 성경 퀴즈 게임", "/quiz/"), ("⭕ 성경 OX 퀴즈", "/quiz/ox/"), ("👤 성경 인물 퀴즈", "/quiz/people/"), ("📋 퍼즐 게시판", "/posts/"), ("✏️ 성경 십자말풀이", "/bible-crossword.html"),
+                   ("💡 십자말풀이 하는 법", "/how-to-crossword.html"), ("🍎 교사 허브", "/teachers/"), ("🎒 주일학교 자료", "/sunday-school-materials.html"),
+                   ("🏫 교회·주일학교 활용", "/church-bulletin-puzzle.html")]),
+    ("십자가로세로", [("ℹ️ 서비스 소개", "/about.html"), ("💝 후원하기", "/support.html"), ("⭐ 명예의 전당", "/supporters.html"), ("❓ FAQ", "/faq.html"),
+                  ("📝 콘텐츠 제작 원칙", "/editorial-policy.html"), ("🤝 홍보·제휴 문의", "/partner.html"), ("💬 검수·의견 보내기", "/feedback/"), ("📄 이용약관", "/terms.html"), ("🔒 개인정보처리방침", "/privacy.html"),
+                  ("✉️ 문의", "mailto:mandubird@naver.com")]),
 ]
 
 MORE = [  # key, 아이콘, 제목, 설명, href
