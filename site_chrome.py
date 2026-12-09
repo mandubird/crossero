@@ -11,6 +11,7 @@ NAV_ITEMS = [  # (key, label, href)
     ("quiz", "성경퀴즈", "/quiz/"),
     ("dict", "성경사전", "/dictionary/"),
     ("map", "성경지도", "/dictionary/map/"),
+    ("reading", "통독", "/reading/"),
     ("teacher", "교사허브", "/teachers/"),
     ("today", "오늘의 말씀", "/today/"),
 ]
@@ -26,7 +27,7 @@ CATS = [
 TYPE2CAT = {c[0]: c for c in CATS}
 
 ACTIVE_RULES = [  # (경로 접두어/이름, key) 위에서부터 첫 일치
-    ("index.html", "home"), ("dictionary/map/", "map"), ("christmas/", "today"), ("dictionary/", "dict"),
+    ("index.html", "home"), ("dictionary/map/", "map"), ("reading/", "reading"), ("christmas/", "today"), ("dictionary/", "dict"),
     ("play.html", "puzzle"), ("play2.html", "puzzle"), ("list.html", "puzzle"), ("posts/", "puzzle"),
     ("bible-crossword", "puzzle"), ("how-to-crossword", "puzzle"),
     ("quiz/", "quiz"), ("today/", "today"), ("verse/new-year/guide", "guide"), ("verse/", "today"), ("guide/", "guide"), ("cards/", "cards"),
@@ -36,7 +37,7 @@ ACTIVE_RULES = [  # (경로 접두어/이름, key) 위에서부터 첫 일치
 FOOT_COLS = [
     ("성경사전", [("📍 성경 지명", "/dictionary/places/"), ("👤 성경 인물", "/dictionary/people/"), ("📜 성경 사건", "/dictionary/events/"),
                  ("✝️ 신앙 용어", "/dictionary/terms/"), ("📚 66권 요약", "/dictionary/books/"), ("⏳ 연대표", "/dictionary/timeline/"), ("👪 가계도", "/dictionary/genealogy/"), ("📖 구절로 찾기", "/dictionary/verses/"), ("🗺️ 성경 지도", "/dictionary/map/")]),
-    ("말씀·묵상", [("🌿 1분 쉼 묵상", "/quiet/"), ("🕯️ 10분 모임 키트", "/meeting/"), ("📖 2027 성경 통독", "/reading/"), ("📘 말씀카드 만들기", "/cards/make/"), ("🖼️ 말씀카드 갤러리", "/cards/"), ("📘 성경공부 가이드", "/guide/"), ("오늘의 말씀", "/today/"), ("말씀 뽑기", "/verse/"), ("🎭 성탄 성극 대본", "/christmas/"), ("✂️ 성극 소품 도안", "/christmas/props.html"), ("🎨 성탄 활동지", "/christmas/activities.html"), ("🧩 성탄 퍼즐", "/christmas/puzzles.html"), ("새해 말씀 뽑기", "/verse/new-year/"), ("송구영신 진행 가이드", "/verse/new-year/guide/"), ("⏱️ 송구영신 카운트다운", "/verse/new-year/countdown/"),
+    ("말씀·묵상", [("🌿 1분 쉼 묵상", "/quiet/"), ("🕯️ 10분 모임 키트", "/meeting/"), ("📖 2027 성경 통독", "/reading/"), ("✅ 통독 체크", "/reading/check/"), ("🗓️ 말씀·통독 달력", "/reading/calendar/"), ("⛪ 교회 통독 꾸러미", "/reading/church/"), ("📘 말씀카드 만들기", "/cards/make/"), ("🖼️ 말씀카드 갤러리", "/cards/"), ("📘 성경공부 가이드", "/guide/"), ("오늘의 말씀", "/today/"), ("말씀 뽑기", "/verse/"), ("🎭 성탄 성극 대본", "/christmas/"), ("✂️ 성극 소품 도안", "/christmas/props.html"), ("🎨 성탄 활동지", "/christmas/activities.html"), ("🧩 성탄 퍼즐", "/christmas/puzzles.html"), ("새해 말씀 뽑기", "/verse/new-year/"), ("송구영신 진행 가이드", "/verse/new-year/guide/"), ("⏱️ 송구영신 카운트다운", "/verse/new-year/countdown/"),
                  ("성탄 말씀 뽑기", "/verse/christmas/"), ("추수감사 말씀 뽑기", "/verse/thanksgiving/")]),
     ("퍼즐·교사 자료", [("퍼즐 목록", "/list.html"), ("🎯 성경 퀴즈 게임", "/quiz/"), ("⭕ 성경 OX 퀴즈", "/quiz/ox/"), ("👤 성경 인물 퀴즈", "/quiz/people/"), ("퍼즐 게시판", "/posts/"), ("성경 십자말풀이", "/bible-crossword.html"),
                    ("십자말풀이 하는 법", "/how-to-crossword.html"), ("교사 허브", "/teachers/"), ("주일학교 자료", "/sunday-school-materials.html"),
@@ -64,7 +65,7 @@ CSS = """
 .nav{position:sticky;top:0;z-index:100;display:flex!important;justify-content:center;gap:4px!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav .nav-item{flex:0 0 auto;padding:11px 15px!important;font-size:15px!important}
-@media (max-width:640px){.nav{justify-content:space-between!important;gap:0!important;padding:2px 4px!important}.nav .nav-item{padding:11px 5px!important;font-size:13px!important}}
+@media (max-width:640px){.nav{justify-content:space-between!important;gap:0!important;padding:2px 4px!important}.nav .nav-item{padding:11px 3.5px!important;font-size:13px!important}}
 .subnav{background:#fff;border-bottom:1px solid #e5e5e5}
 .subnav-in{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px;max-width:var(--w-read);margin:0 auto}
 .sn-chip{flex:0 0 auto;padding:6px 11px;border-radius:16px;border:1px solid #d6e2f1;background:#f5f9ff;color:#33506e!important;font-size:13px;text-decoration:none!important;white-space:nowrap}
@@ -93,6 +94,16 @@ CSS = """
 @media(max-width:560px){.vsb-row{gap:7px}.vsb-c{padding:14px 4px 11px}.vsb-c b{font-size:13.5px}.vsb-c span{font-size:11.5px}.vsb-c i{font-size:26px}.vsb-h{font-size:15px}}
 .wrap{max-width:var(--w-read)!important}
 @media (max-width:640px){.playinfo{max-width:calc(100% - 20px)!important;box-sizing:border-box!important}}
+.newband{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;max-width:var(--w-col);margin:0 auto 18px}
+.newband.wide{max-width:none;margin:14px 0}
+.nb-c{position:relative;display:flex;align-items:center;gap:12px;padding:16px 16px 14px;border-radius:16px;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#0b3d73,#0a6bd6);border:2px solid #ffd43b;animation:nbglow 2.2s ease-in-out infinite}
+.nb-c.g{background:linear-gradient(135deg,#17653a,#1f8a4c)}
+.nb-c.o{background:linear-gradient(135deg,#a8530a,#d98a1c)}
+.nb-c i{font-style:normal;font-size:34px;line-height:1;flex:none}
+.nb-c b{display:block;font-size:16.5px;line-height:1.35}.nb-c span{display:block;font-size:12.5px;line-height:1.5;opacity:.95;margin-top:2px}
+.nb-c em{position:absolute;top:-10px;left:12px;font-style:normal;font-weight:800;font-size:11.5px;letter-spacing:.5px;background:#ff3b30;color:#fff;padding:2px 9px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+@keyframes nbglow{0%,100%{box-shadow:0 0 0 0 rgba(255,212,59,.0),0 4px 12px rgba(0,0,0,.12)}50%{box-shadow:0 0 0 4px rgba(255,212,59,.55),0 4px 16px rgba(0,0,0,.18)}}
+@media (prefers-reduced-motion:reduce){.nb-c{animation:none}}
 .home-hub{max-width:var(--w-col);margin:0 auto 22px}
 .home-hub h2{font-size:18px;margin:6px 0 10px;text-align:center}
 .hh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -247,6 +258,16 @@ def season_html():
     return bv.season_banner()
 
 
+NEW_HOME = [("", "📖", "2027 성경 통독 시작", "읽은 장 체크 · 오늘 분량 · 통독표 인쇄", "/reading/check/"), ("o", "⛪", "교회 새해 통독 꾸러미", "진도 벽보 · 성도 참여표 · 광고 문구", "/reading/church/")]
+NEW_TEACH = [("", "🖨️", "2027 통독표 인쇄", "날짜별 읽을 범위 A4 4장 · 교회 이름 넣기", "/reading/2027/"), ("g", "🗓️", "말씀·통독 달력", "월별 A4 인쇄 · 우리 교회 사진으로 꾸미기", "/reading/calendar/"), ("o", "⛪", "새해 통독 꾸러미", "진도 벽보 · 성도 참여표 · 광고 문구", "/reading/church/")]
+
+
+def newband_html(kind):
+    items = NEW_TEACH if kind == "teach" else NEW_HOME
+    g = "".join(f'<a class="nb-c {c}" href="{h}" data-ga="newband_click" data-ga-label="{kind}:{t}"><em>NEW</em><i>{ic}</i><span style="flex:1"><b>{t}</b><span>{d}</span></span></a>' for c, ic, t, d, h in items)
+    return f'<!--NEWBAND--><div class="newband{" wide" if kind == "teach" else ""}">{g}</div><!--/NEWBAND-->'
+
+
 def hub_html():
     cards = [("🧩", "퍼즐 풀기", "가로세로 낱말 퍼즐", "/list.html"), ("📖", "성경사전", "인물·지명·사건·66권 요약", "/dictionary/"),
              ("🎯", "성경 퀴즈", "OX 퀴즈·인물 퀴즈", "/quiz/"), ("🗺️", "성경 지도", "지명이 지금은 어디에?", "/dictionary/map/"),
@@ -258,10 +279,9 @@ def hub_html():
              ("📘", "성경공부 가이드", "읽는 법·교사 자료", "/guide/"), ("🌿", "1분 쉼", "말씀과 호흡으로 쉬기", "/quiet/"),
              ("🕯️", "10분 모임 키트", "기도모임·소그룹 순서", "/meeting/"), ("🎄", "성탄 자료", "성극 대본·활동지·말씀", "/christmas/"),
              ("🕊️", "송구영신", "카운트다운·말씀 뽑기", "/verse/new-year/countdown/"),
-             ("📖", "2027 성경 통독", "체크·통독표·교회 꾸러미", "/reading/"),
              ("🏡", "온쉼 기도 마을", "잠시 쉬어가는 3D 마을", "https://onsuim.vercel.app/?utm_source=crossero&utm_medium=home_hub&utm_campaign=hub_card")]
     g = "".join(f'<a class="hh-card" href="{h}" data-ga="home_hub_click" data-ga-label="{t}"><i>{ic}</i><b>{t}</b><span>{d}</span></a>' for ic, t, d, h in cards)
-    return f'<!--HUB--><section class="home-hub">{season_html()}<h2>무엇을 찾으세요?</h2><div class="hh-grid">{g}</div></section><!--/HUB-->'
+    return f'<!--HUB--><section class="home-hub">{newband_html('home')}{season_html()}<h2>무엇을 찾으세요?</h2><div class="hh-grid">{g}</div></section><!--/HUB-->'
 
 
 def explore_html():
@@ -362,6 +382,10 @@ def apply(path, s):
     s = _strip(s, "HUB")
     if path == "index.html":
         s = s.replace("<main>", "<main>\n" + hub_html(), 1)
+    # 교사 허브: 통독표·달력 인쇄 배너
+    s = _strip(s, "NEWBAND") if path == "teachers/index.html" else s
+    if path == "teachers/index.html":
+        s = re.sub(r'(<div class="sub">[^<]*</div>)', lambda m: m.group(1) + "\n" + newband_html("teach"), s, count=1)
     # 홈: 성경 콘텐츠 둘러보기(내부 링크)
     s = _strip(s, "EXPLORE")
     if path == "index.html" and "</main>" in s:

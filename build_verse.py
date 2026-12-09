@@ -63,8 +63,8 @@ def season_banner():
         + f'<i>{c["emoji"]}</i><b>{esc(c["label"].replace(" 뽑기", ""))}</b><span>{esc(badge.get(k, c["sub"]))}</span></a>'
         for k, c in _S.items())
     # 2027 성경 통독 카드: 송구영신 준비 기간부터 새해 2월까지 함께 보여 준다
-    cards += ('<a class="vsb-c" style="--g:linear-gradient(135deg,#17653a,#1f8a4c)" href="/reading/" data-ga="verse_to_season" data-ga-label="reading" data-s="2027 성경 통독" data-f="1123" data-t="228">'
-              '<em>새해 계획</em><i>📖</i><b>2027 성경 통독</b><span>체크 · 통독표 · 교회 꾸러미</span></a>')
+    cards += ('<a class="vsb-c" style="--g:linear-gradient(135deg,#17653a,#1f8a4c)" href="/reading/calendar/" data-ga="verse_to_season" data-ga-label="calendar" data-s="2027 교회 달력" data-f="1123" data-t="228">'
+              '<em>새해 달력</em><i>🗓️</i><b>2027 교회 달력</b><span>사진·말씀·교회 이름 · A4 인쇄</span></a>')
     js =("<script>(function(){var K=new Date(Date.now()+((new Date().getTimezoneOffset()+540)*60000)),md=(K.getMonth()+1)*100+K.getDate();"
           "[].forEach.call(document.querySelectorAll('.vsb:not([data-d])'),function(b){b.setAttribute('data-d','1');var cs=[].slice.call(b.querySelectorAll('.vsb-c')),on=[],off=[];"
           "cs.forEach(function(c){var f=+c.dataset.f,t=+c.dataset.t,inn=f<=t?(md>=f&&md<=t):(md>=f||md<=t);(inn?on:off).push(c);});"
