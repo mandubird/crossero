@@ -54,6 +54,7 @@
 - [10분 모임 키트](https://crossero.com/meeting/): 학교 기도모임·소그룹용 10분 순서(말씀·나눔 질문·기도문), 가입·개인정보 입력 없음
 - [2027 성경 통독](https://crossero.com/reading/): 1년 1독 통독 체크(기기에만 저장)·날짜별 통독표 A4 인쇄·교회 새해 통독 꾸러미(진도 벽보·참여표), 성경 본문은 싣지 않음
 - [성경 활동지 만들기](https://crossero.com/worksheet/): 개역한글 본문으로 빈칸 채우기·단어 찾기 활동지(정답지 포함) A4 무료 인쇄, 교회학교·구역용
+- [성경 암송 챌린지](https://crossero.com/memorize/): 구절 단어 가리기·순서 맞추기로 외우고 외운 구절 기록·복습(기기에만 저장), 개역한글, 무료
 - [성경 필사 용지](https://crossero.com/transcribe/): 개역한글 본문과 쓰기 줄이 들어간 A4 필사 용지(보고 쓰기·따라 쓰기), 한 장씩 무료 인쇄
 - [오늘의 말씀](https://crossero.com/today/): 매일 바뀌는 한 구절과 해설
 - [말씀 뽑기](https://crossero.com/verse/): 주제별 구절 카드

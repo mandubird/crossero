@@ -37,7 +37,7 @@ ACTIVE_RULES = [  # (경로 접두어/이름, key) 위에서부터 첫 일치
 FOOT_COLS = [
     ("성경사전", [("📍 성경 지명", "/dictionary/places/"), ("👤 성경 인물", "/dictionary/people/"), ("📜 성경 사건", "/dictionary/events/"),
                  ("✝️ 신앙 용어", "/dictionary/terms/"), ("📚 66권 요약", "/dictionary/books/"), ("⏳ 연대표", "/dictionary/timeline/"), ("👪 가계도", "/dictionary/genealogy/"), ("📖 구절로 찾기", "/dictionary/verses/"), ("🗺️ 성경 지도", "/dictionary/map/")]),
-    ("말씀·묵상", [("🌿 1분 쉼 묵상", "/quiet/"), ("🕯️ 10분 모임 키트", "/meeting/"), ("📖 2027 성경 통독", "/reading/"), ("✅ 통독 체크", "/reading/check/"), ("🗓️ 말씀·통독 달력", "/reading/calendar/"), ("✍️ 성경 필사 용지", "/transcribe/"), ("🧩 성경 활동지 만들기", "/worksheet/"), ("⛪ 교회 통독 꾸러미", "/reading/church/"), ("📘 말씀카드 만들기", "/cards/make/"), ("🖼️ 말씀카드 갤러리", "/cards/"), ("📘 성경공부 가이드", "/guide/"), ("오늘의 말씀", "/today/"), ("말씀 뽑기", "/verse/"), ("🎭 성탄 성극 대본", "/christmas/"), ("✂️ 성극 소품 도안", "/christmas/props.html"), ("🎨 성탄 활동지", "/christmas/activities.html"), ("🧩 성탄 퍼즐", "/christmas/puzzles.html"), ("새해 말씀 뽑기", "/verse/new-year/"), ("송구영신 진행 가이드", "/verse/new-year/guide/"), ("⏱️ 송구영신 카운트다운", "/verse/new-year/countdown/"),
+    ("말씀·묵상", [("🌿 1분 쉼 묵상", "/quiet/"), ("🕯️ 10분 모임 키트", "/meeting/"), ("📖 2027 성경 통독", "/reading/"), ("✅ 통독 체크", "/reading/check/"), ("🗓️ 말씀·통독 달력", "/reading/calendar/"), ("✍️ 성경 필사 용지", "/transcribe/"), ("🧩 성경 활동지 만들기", "/worksheet/"), ("🧠 성경 암송 챌린지", "/memorize/"), ("⛪ 교회 통독 꾸러미", "/reading/church/"), ("📘 말씀카드 만들기", "/cards/make/"), ("🖼️ 말씀카드 갤러리", "/cards/"), ("📘 성경공부 가이드", "/guide/"), ("오늘의 말씀", "/today/"), ("말씀 뽑기", "/verse/"), ("🎭 성탄 성극 대본", "/christmas/"), ("✂️ 성극 소품 도안", "/christmas/props.html"), ("🎨 성탄 활동지", "/christmas/activities.html"), ("🧩 성탄 퍼즐", "/christmas/puzzles.html"), ("새해 말씀 뽑기", "/verse/new-year/"), ("송구영신 진행 가이드", "/verse/new-year/guide/"), ("⏱️ 송구영신 카운트다운", "/verse/new-year/countdown/"),
                  ("성탄 말씀 뽑기", "/verse/christmas/"), ("추수감사 말씀 뽑기", "/verse/thanksgiving/")]),
     ("퍼즐·교사 자료", [("퍼즐 목록", "/list.html"), ("🎯 성경 퀴즈 게임", "/quiz/"), ("⭕ 성경 OX 퀴즈", "/quiz/ox/"), ("👤 성경 인물 퀴즈", "/quiz/people/"), ("퍼즐 게시판", "/posts/"), ("성경 십자말풀이", "/bible-crossword.html"),
                    ("십자말풀이 하는 법", "/how-to-crossword.html"), ("교사 허브", "/teachers/"), ("주일학교 자료", "/sunday-school-materials.html"),
@@ -277,7 +277,7 @@ def hub_html():
              ("📜", "성경 사건", "흐름으로 이해", "/dictionary/events/"), ("📚", "66권 요약", "책별 핵심 요약", "/dictionary/books/"),
              ("⏳", "성경 연대표", "시대별 흐름", "/dictionary/timeline/"), ("🔎", "구절로 찾기", "구절에 얽힌 인물·사건", "/dictionary/verses/"),
              ("📘", "성경공부 가이드", "읽는 법·교사 자료", "/guide/"), ("🌿", "1분 쉼", "말씀과 호흡으로 쉬기", "/quiet/"),
-             ("🕯️", "10분 모임 키트", "기도모임·소그룹 순서", "/meeting/"), ("✍️", "성경 필사", "개역한글 A4 필사 용지", "/transcribe/"), ("🧩", "성경 활동지", "빈칸 채우기·단어 찾기", "/worksheet/"), ("🎄", "성탄 자료", "성극 대본·활동지·말씀", "/christmas/"),
+             ("🕯️", "10분 모임 키트", "기도모임·소그룹 순서", "/meeting/"), ("✍️", "성경 필사", "개역한글 A4 필사 용지", "/transcribe/"), ("🧩", "성경 활동지", "빈칸 채우기·단어 찾기", "/worksheet/"), ("🧠", "암송 챌린지", "가리며 외우고 복습까지", "/memorize/"), ("🎄", "성탄 자료", "성극 대본·활동지·말씀", "/christmas/"),
              ("🕊️", "송구영신", "카운트다운·말씀 뽑기", "/verse/new-year/countdown/"),
              ("🏡", "온쉼 기도 마을", "잠시 쉬어가는 3D 마을", "https://onsuim.vercel.app/?utm_source=crossero&utm_medium=home_hub&utm_campaign=hub_card")]
     g = "".join(f'<a class="hh-card" href="{h}" data-ga="home_hub_click" data-ga-label="{t}"><i>{ic}</i><b>{t}</b><span>{d}</span></a>' for ic, t, d, h in cards)

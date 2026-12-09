@@ -3219,4 +3219,13 @@
     <priority>0.8</priority>
   </url>
   <!-- WORKSHEET-END -->
+
+  <!-- MEMORIZE-START -->
+  <url>
+    <loc>https://crossero.com/memorize/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- MEMORIZE-END -->
 </urlset>
