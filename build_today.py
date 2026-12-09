@@ -168,7 +168,7 @@ def render(day, data):
 })();
 """
     return "\n".join([h, body, FOOTER, data_js,
-                      '<script src="/ga-events.js"></script><script src="/subscribe.js"></script><script src="/pilgrim-cta.js"></script><script>if(window.crsPilgrimCta)crsPilgrimCta({host:"pgCtaToday",campaign:"today_verse"});</script>', "<script>" + js + "</script>", "</body>\n</html>\n"])
+                      '<script src="/ga-events.js"></script><script src="/subscribe.js"></script><script src="/pilgrim-cta.js"></script><script>if(window.crsReadingCta)crsReadingCta({host:"pgCtaToday",campaign:"today_verse"});</script>', "<script>" + js + "</script>", "</body>\n</html>\n"])
 
 
 def update_sitemap(day):

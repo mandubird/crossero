@@ -296,7 +296,7 @@
     $('vtag').textContent=d.topic; $('vtext').textContent=d.text; $('vref').textContent=d.ref;
     var sl=$('vstudiolink'); if(sl) sl.href='/verse/?v='+encodeURIComponent(d.ref);
     $('vactions').style.display='block'; $('vbox').style.display='none'; $('vdraw').textContent='📖 다시 뽑기';
-    if(window.crsPilgrimCta) window.crsPilgrimCta({host:'pgCtaSeason',campaign:'season_after_draw'});
+    if(window.crsReadingCta) window.crsReadingCta({host:'pgCtaSeason',campaign:'season_after_draw'});
     [].forEach.call(document.querySelectorAll('.vprint .pc'),function(p){p.querySelector('.pt').textContent=d.text;p.querySelector('.pr').textContent=d.ref;});
     if(fromDraw&&window.crsTrack) window.crsTrack('season_draw',{season:window.__SEASON,ref:d.ref});
   }

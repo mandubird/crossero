@@ -33,4 +33,30 @@
       if (window.crsTrack) window.crsTrack('pilgrim_cta_view', { campaign: o.campaign || 'cta' });
     } catch (e) {}
   };
+
+  /* 2027 성경 통독 연결 카드: 말씀을 뽑거나 카드를 저장한 직후 자리에 보여 준다. 사용: crsReadingCta({ host, campaign }) */
+  function css2() {
+    if (document.getElementById('rdCtaCss')) return;
+    var s = document.createElement('style'); s.id = 'rdCtaCss';
+    s.textContent = '.rdcta{display:flex;align-items:center;gap:14px;max-width:560px;margin:18px auto 6px;padding:14px 16px;border:2px solid #0b5cad;border-radius:16px;background:linear-gradient(135deg,#0b3d73,#0073e6);text-decoration:none;color:#fff;box-shadow:0 6px 18px rgba(11,92,173,.25);transition:transform .15s;text-align:left}' +
+      '.rdcta:hover{transform:translateY(-2px)}.rdcta em{font-style:normal;font-size:44px;line-height:1;flex:none}' +
+      '.rdcta b{display:block;font-size:16.5px;line-height:1.45;color:#fff}.rdcta span{display:block;font-size:13px;line-height:1.55;color:#dbe9ff;margin-top:3px}' +
+      '.rdcta i{display:inline-block;margin-top:8px;font-style:normal;font-weight:800;font-size:13.5px;background:#ffd43b;color:#5b4a00;padding:6px 14px;border-radius:18px}' +
+      '@media(max-width:480px){.rdcta{gap:10px;padding:12px}.rdcta em{font-size:36px}.rdcta b{font-size:15px}.rdcta span{font-size:12.5px}}';
+    document.head.appendChild(s);
+  }
+  window.crsReadingCta = function (o) {
+    try {
+      var host = typeof o.host === 'string' ? document.getElementById(o.host) : o.host;
+      if (!host || host.querySelector('.rdcta')) return;
+      css2();
+      var a = document.createElement('a');
+      a.className = 'rdcta'; a.href = '/reading/';
+      a.setAttribute('data-ga', 'reading_cta_click'); a.setAttribute('data-ga-label', o.campaign || 'cta');
+      a.innerHTML = '<em>📖</em><div><b>이 말씀, 성경 통독으로 이어 읽어요</b>' +
+        '<span>2027 성경 1년 1독 · 읽은 장 체크, 날짜별 통독표 인쇄, 교회 새해 통독 꾸러미</span><i>통독 시작하기 →</i></div>';
+      host.appendChild(a);
+      if (window.crsTrack) window.crsTrack('reading_cta_view', { campaign: o.campaign || 'cta' });
+    } catch (e) {}
+  };
 })();
