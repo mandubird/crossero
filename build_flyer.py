@@ -62,8 +62,8 @@ REL = {
              ("🎭", "성탄 성극 대본", "어린이·청년 발표회용 대본 13편", "/christmas/"),
              ("⭐", "성탄 말씀 뽑기", "초청 손님께 드릴 성탄 말씀카드", "/verse/christmas/")],
     "newyear": [("🎴", "새해 말씀 뽑기", "송구영신예배 말씀카드 뽑기와 인쇄", "/verse/new-year/"),
-                ("📋", "송구영신 진행 가이드", "예배 순서와 말씀카드 나누는 방법", "/verse/new-year/guide/"),
-                ("⏳", "새해 카운트다운", "자정 예배 화면에 띄우는 카운트다운", "/verse/new-year/countdown/")],
+                ("🕛", "송구영신예배 순서와 대본", "순서 예시·낭독·고백문·스킷", "/newyear/"),
+                ("📋", "말씀 뽑기 진행 가이드", "카드 수량 계산과 30분 진행 순서", "/verse/new-year/guide/")],
     "dawn": [("✅", "성경 통독 체크", "새해 1독을 날마다 기록", "/reading/check/"),
              ("📅", "말씀·통독 달력", "교회 이름을 넣은 2027 달력", "/reading/calendar/"),
              ("⛪", "교회 새해 통독 꾸러미", "통독표·진도 벽보·참여표", "/reading/church/")],
@@ -341,7 +341,7 @@ def page():
 <div class="r-grid" id="flRel"></div>
 <h2>지금 많이 만드는 교회 행사</h2>
 <p class="r-p">12월부터 2월까지는 교회 인쇄물이 가장 많은 때입니다. <b>성탄 축하의 밤</b>은 이웃 초청장으로, <b>송구영신예배</b>와 <b>신년 특별새벽기도회</b>는 주보 삽입 광고로, <b>겨울성경학교·수련회</b>는 학부모 안내와 신청서로, <b>설 가정예배 순서지</b>는 성도들이 집에 가져가 가족과 함께 쓰도록 나눠 주세요.</p>
-<p class="r-p">새해 준비를 함께 하려면 <a href="/reading/church/">교회 새해 통독 꾸러미</a>와 <a href="/reading/calendar/">말씀·통독 달력</a>, 송구영신예배 순서는 <a href="/verse/new-year/guide/">송구영신 진행 가이드</a>를 참고하세요. 공과 활동은 <a href="/worksheet/">성경 활동지 만들기</a>와 <a href="/teachers/">교사 허브</a>에 모여 있습니다.</p>
+<p class="r-p">새해 준비를 함께 하려면 <a href="/reading/church/">교회 새해 통독 꾸러미</a>와 <a href="/reading/calendar/">말씀·통독 달력</a>, 송구영신예배 순서와 낭독·스킷 대본은 <a href="/newyear/">송구영신·신년 예배 자료</a>, 말씀 뽑기는 <a href="/verse/new-year/guide/">송구영신 진행 가이드</a>를 참고하세요. 공과 활동은 <a href="/worksheet/">성경 활동지 만들기</a>와 <a href="/teachers/">교사 허브</a>에 모여 있습니다.</p>
 <h2>자주 묻는 질문</h2>
 {br.faq_html(faq)}
 <p class="r-note">말씀은 개역한글입니다. 입력한 내용과 로고는 이 브라우저에만 저장되고 서버로 전송되지 않습니다.</p>

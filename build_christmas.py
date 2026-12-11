@@ -131,6 +131,7 @@ def render_all(ctx):
     out.append('<a class="cta" href="/christmas/guide.html" data-ga="christmas_guide">📋 성극 준비 가이드 보기<small>일정, 배역, 소품, 무대, 연습 팁 한눈에</small></a>')
     out.append('<a class="cta" href="/christmas/puzzles.html" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)" data-ga="christmas_puzzles">🧩 성탄 가로세로 퍼즐<small>탄생·목자·박사·마리아와 요셉·상식 퍼즐 온라인으로 풀기</small></a>')
     out.append('<a class="cta" href="/christmas/activities.html" style="background:linear-gradient(135deg,#059669,#047857)" data-ga="christmas_acts">🎨 성탄 활동지 인쇄하기<small>색칠·미로·낱말 찾기·빈칸 채우기·OX 퀴즈 PDF 무료</small></a>')
+    out.append('<a class="cta" href="/newyear/" style="background:linear-gradient(135deg,#16294f,#2c4a8a)" data-ga="christmas_to_newyear">🎆 송구영신·신년 예배 순서와 대본<small>순서 예시 · 성경 낭독 · 고백문 · 3~4분 스킷</small></a>')
     out.append('<a class="cta" href="/christmas/props.html" style="background:linear-gradient(135deg,#c2410c,#9a3412)" data-ga="christmas_props">✂️ 소품 도안 인쇄하기<small>별·왕관·양 머리띠·천사 날개·구유 등 A4 PDF 무료</small></a>')
     for gname, slugs in AGE_GROUPS:
         out.append(f'<h2>{gname}</h2>')
@@ -139,6 +140,7 @@ def render_all(ctx):
             out.append(f'<a class="cx-card" href="/christmas/{sl}.html" data-ga="christmas_script" data-ga-label="{sl}"><b>{esc(s["title"])}</b><em>{s["minutes"]}분 · {esc(s["cast_n"])}</em><span>{esc(s["sub"])} — {esc(s["summary"][:70])}…</span></a>')
     out.append('<div class="note2">✱ 표시는 성경에 없는 상상 대사입니다. 성경 본문과 구별해 소개해 주세요. 대본은 교회·주일학교·가정에서 비상업적으로 인쇄해 쓰실 수 있고, 판매나 재배포는 하지 말아 주세요.</div>')
     out.append('<h2>함께 보면 좋은 자료</h2><div class="cards">'
+               '<a class="card" href="/newyear/" data-ga="christmas_to_newyear"><b>🎆 송구영신·신년 예배 대본</b><span>순서·낭독·고백문·스킷</span></a>'
                '<a class="card" href="/verse/christmas/"><b>⭐ 성탄 말씀 뽑기</b><span>성탄 말씀카드와 인쇄</span></a>'
                '<a class="card" href="/dictionary/map/jesus-birth.html"><b>🗺️ 예수님 탄생과 유년기 경로</b><span>나사렛에서 베들레헴까지</span></a>'
                '<a class="card" href="/dictionary/birth-of-jesus.html"><b>예수님의 탄생</b><span>사건 해설</span></a>'
@@ -343,7 +345,7 @@ def render_all(ctx):
             f'<a class="card" href="/dictionary/{x}.html"><b>{esc(BY_SLUG[x]["name"])}</b><span>{esc(BY_SLUG[x]["sub"])}</span></a>' for x in rel) + "</div>")
         others = [o for o in SCRIPTS if o["slug"] != s["slug"]][:4]
         out.append("<h2>다른 성극 대본</h2><div class=\"cards\">" + "".join(
-            f'<a class="card" href="/christmas/{o["slug"]}.html"><b>{esc(o["title"])}</b><span>{o["minutes"]}분 · {esc(o["age"])}</span></a>' for o in others) + '</div><p><a href="/christmas/">대본 전체 보기 →</a> · <a href="/christmas/guide.html">준비 가이드</a></p>')
+            f'<a class="card" href="/christmas/{o["slug"]}.html"><b>{esc(o["title"])}</b><span>{o["minutes"]}분 · {esc(o["age"])}</span></a>' for o in others) + '</div><p><a href="/christmas/">대본 전체 보기 →</a> · <a href="/christmas/guide.html">준비 가이드</a> · <a href="/newyear/" data-ga="script_to_newyear">🎆 송구영신·신년 예배 대본</a></p>')
         out.append('<div class="note2">이 대본은 십자가로세로가 작성했습니다. 교회·주일학교·가정에서 비상업적으로 인쇄해 사용하실 수 있고, 판매나 재배포는 하지 말아 주세요. 성경 본문은 저작권이 만료된 개역한글판입니다.</div>')
         out.append(_fb("../christmas/" + s["slug"], s["title"], False))
         out.append(_faq_html(esc, _script_faq(s)))
