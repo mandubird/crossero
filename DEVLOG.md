@@ -17,7 +17,7 @@
 - 되돌아오는 링크: /christmas/, /christmas/puzzles.html, /verse/new-year/guide/, /reading/church/, /worksheet/ → /flyer/?e=행사.
 - 왜: 전단지를 만들러 온 교회 담당자가 몰랐던 무료 서비스를 이어서 쓰고, QR로 들어온 성도는 전단지까지 알게 해서 머무는 시간과 재방문을 늘리려고.
 
-## 2026-12-12 송구영신·신년 예배 순서와 대본 (/newyear/), 성경 지도 확대 — 브랜치 feat/newyear-service (아직 main 아님)
+## 2026-12-12 송구영신·신년 예배 순서와 대본 (/newyear/), 성경 지도 확대 — 2026-12-12 main에 합쳐 공개 (사용자 확인 후)
 - 왜: Clarity 30일 데이터에서 ChatGPT 유입(약 161회)이 거의 성탄 성극 대본 페이지로 들어옴. 같은 형식(분명한 제목·FAQ·구조화 데이터)으로 12/31 송구영신·신년 자료를 만들어 AI 검색이 추천하게 하려고. 성경 지도 이미지는 모바일에서 확대가 안 돼 헛탭 47회(그 페이지 탭의 39%).
 - 만든 것 (build_newyear_service.py + newyear_service_data.py → newyear/ 12쪽):
   - 예배 순서: 송구영신예배(75분, 22:50~00:20), 신년감사예배(60분), 가정 신년예배(15분)
