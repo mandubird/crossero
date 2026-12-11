@@ -179,6 +179,7 @@ def hub():
 <div class="cards">
   <a class="card" href="/teachers/encouragement.html"><b>가르치다 지칠 때 - 주일학교 교사를 위한 격려</b><span>번아웃, 인정, 동역자에 대한 이야기</span></a>
   <a class="card" href="/church-bulletin-puzzle.html"><b>교회·주일학교 활용 가이드</b><span>주보·공과·소그룹 활용법, 시범 이용 신청</span></a>
+  <a class="card" href="/flyer/"><b>교회 행사 전단지 만들기</b><span>성탄·송구영신·신년 특새·겨울성경학교 안내문, 글자만 바꿔 인쇄</span></a>
 </div>
 """
     style = """<style>

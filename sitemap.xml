@@ -3190,6 +3190,24 @@
   </url>
   <!-- BIBLE-END -->
 
+  <!-- TODAY-START -->
+  <url>
+    <loc>https://crossero.com/today/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- TODAY-END -->
+
+  <!-- FLYER-START -->
+  <url>
+    <loc>https://crossero.com/flyer/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- FLYER-END -->
+
   <!-- TEACH-START -->
   <url>
     <loc>https://crossero.com/teachers/</loc>
@@ -3228,13 +3246,4 @@
     <priority>0.7</priority>
   </url>
   <!-- TEACH-END -->
-
-  <!-- TODAY-START -->
-  <url>
-    <loc>https://crossero.com/today/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- TODAY-END -->
 </urlset>
