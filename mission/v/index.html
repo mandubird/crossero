@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Welcome</title>
+<style>html,body{margin:0;background:#eef1f4}
+.mv{--mv:#0b6e4f;max-width:560px;margin:0 auto;background:#fff;color:#1d1d1d;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans Thai","Noto Sans KR",sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
+.mv-head{background:var(--mv);color:#fff;padding:34px 22px 26px}
+.mv-head h1{font-size:26px;line-height:1.35;margin:0;color:#fff;white-space:pre-line}
+.mv-team{margin:8px 0 0;opacity:.92;font-weight:700}
+.mv-body{padding:4px 20px 18px}
+.mv-sec h2{font-size:15px;color:var(--mv);margin:22px 0 8px;border-bottom:2px solid var(--mv);display:inline-block;padding-bottom:2px}
+.mv-p{white-space:pre-line;margin:0;font-size:17px}
+.mv-verse{margin:10px 0;padding:12px 14px;background:#f4f6f8;border-left:4px solid var(--mv);border-radius:6px}
+.mv-verse p{margin:0;font-size:17px;white-space:pre-line}.mv-verse cite{display:block;font-style:normal;color:#555;font-size:14px;margin-top:4px}
+.mv-lines{margin:0;padding-left:20px;font-size:16.5px}.mv-lines li{margin:3px 0}
+.mv-links{list-style:none;margin:0;padding:0}.mv-links li{margin:10px 0}
+.mv-links a{display:inline-block;background:var(--mv);color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:700}
+.mv-links small{display:block;color:#777;font-size:12px;margin-top:3px}
+.mv-foot{text-align:center;color:#999;font-size:12px;padding:16px 0 24px}.mv-foot a{color:#999}
+
+.mv-msg{max-width:560px;margin:40px auto;padding:24px;background:#fff;border-radius:12px;font-family:system-ui,sans-serif;line-height:1.7;text-align:center;color:#333}</style>
+</head>
+<body>
+<div class="mv" id="mv"></div>
+<script src="/mission/view.js"></script>
+<script>
+(function(){
+  var box=document.getElementById('mv'),code=location.hash.slice(1);
+  function msg(t){box.className='mv-msg';box.innerHTML=t;}
+  if(!code){msg('Please open this page by scanning the QR code.<br>QR코드로 열어야 내용이 보여요. <a href="/mission/">QR 안내 카드 만들기</a>');return;}
+  MS.unpack(code).then(function(d){MS.render(d,box);if(d.h)document.title=d.h.split('\n')[0];document.documentElement.lang=d.l||'en';},
+    function(e){msg(e&&e.message==='old'?'Please update your browser to open this page.':'This page could not be opened. Please scan the QR code again.');});
+})();
+</script>
+</body>
+</html>

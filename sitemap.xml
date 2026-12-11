@@ -3330,4 +3330,13 @@
     <priority>0.8</priority>
   </url>
   <!-- TODAY-END -->
+
+  <!-- MISSION-START -->
+  <url>
+    <loc>https://crossero.com/mission/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- MISSION-END -->
 </urlset>

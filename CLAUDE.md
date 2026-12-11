@@ -31,3 +31,9 @@
 - BUY_MODE "form"(기본) / "link"(BUY_URL 결제 링크). SELLER(사업자 정보)·REFUND가 비어 있으면 판매자 정보 칸은 안 보인다. 2026-12-12 만두 결정: 사업자 정보 표시는 지금은 하지 않고 수익이 늘면 다시 검토(전자상거래법 제10조 첫 화면 표시 의무와 매출 기준 없음은 안내함). 넣을 때는 별도 사업용 전화·이메일을 검토.
 - 실제 구매 금액은 1천~3천원대(2026-02~12 신청서). 사업자등록·통신판매업 신고가 된 사업자(블루루반)가 있음(2026-12-12 만두). 사업자 세부 정보는 이 공개 저장소에 적지 않는다. 결제 서비스 가입·약관 동의는 대표자 본인이 한다.
 - 계좌: 이용권은 사업자(블루루반) 계좌(support.html의 <!--PASS-BANK--> <!--PASS-HOLDER--> 와 build_church_pack.BANK/BANK_NAME, BANK_NAME = 실제 예금주 표시. 구글 신청서 설명의 입금 계좌와 같게), 후원은 김민규 계좌(대가 없음). 1일권은 인쇄 10회. 구글 신청서(편집은 만두 계정)에 절기팩 항목 있음.
+
+## 단기선교 QR 안내 카드 (/mission/) — 2026-12-12 브랜치 feat/mission-qr (미리보기)
+- 생성: `python3 build_mission.py && python3 site_chrome.py`. 보기 화면 /mission/v/ 는 사이트 메뉴 없음, noindex.
+- 서버 없이 내용을 주소 # 뒤에 압축해 넣음(mission/view.js: 언어 L, 색 COLORS, pack/unpack, render). 만들기 화면 JS는 build_mission.JS_M.
+- 보안 모드(x=1)면 팀 이름(n)·연락처(c)·crossero 표시를 주소에 넣지 않음. 사람 개인 정보는 받지 않는 게 원칙.
+- QR: mission/qrcode.js (qrcode-generator, MIT). 결제·이용권 연결은 아직 없음.
