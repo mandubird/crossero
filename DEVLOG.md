@@ -15,6 +15,9 @@
 - 확인: 로컬 PostgreSQL 16에 SQL을 두 번 넣고 anon 권한으로 시험(직접 읽기·쓰기 거부, 틀린 토큰 고치기·지우기 실패, 이름 없음·너무 김·배열 거부, 31번째 생성 'busy', 숨긴 페이지 안 보임).
   jsdom으로 만들기→저장→인쇄 2종→고치기→보기→다른 기기에서 고치기 링크→틀린 토큰→견본→없는 주소→스크립트 넣기 시도→지우기 흐름을 진짜 SQL 함수에 붙여 확인.
 - 아직 안 한 것: Supabase에 SQL 넣기(만두 확인 뒤), 절기팩·이용권과 묶기(무료/유료 선은 만두 결정), 사진 넣기, 실제 휴대폰 스캔·인쇄 확인, 홈·교사 허브·전단지 연결.
+- 같은 날 고침 (만두 피드백 "시각적으로 뭘 하라는 건지 모르겠다, QR이 먼저 보이고 전도 물티슈 같은 예시 그림"): 만들기 화면 맨 위에 첫 화면 구역을 넣음.
+  찍을 수 있는 진짜 견본 QR(/c/sample) → 찍으면 열리는 휴대폰 화면 → 전도 물티슈 라벨·초대 카드·전단지·현수막 목업 4개(직접 그린 CSS, 남의 사진 없음, 목업 속 QR도 같은 견본 QR) → 3단계 안내 → '지금 만들기' 버튼. 입력 칸은 그 아래.
+  같은 문제가 /mission/(브랜치 feat/mission-qr, 보류)에도 있음 — 다시 열면 같은 방식으로 첫 화면에 예시를 먼저 둘 것.
 - 바꾼 파일: build_church.py(새), church_page_js.py(새), c/index.html·c/view/index.html·c/church.js(생성), c/qrcode.js(MIT, mission과 같은 것), supabase/crossero_church_pages.sql(새), vercel.json(rewrites), sitemap.xml(CHURCHPAGE 구간), CLAUDE.md.
 
 ## 2026-12-12 성탄~설 교회 절기팩 5,000원 (/church-pack/) — 2026-12-12 main에 합쳐 공개 (만두 '절기팩 올려줘')

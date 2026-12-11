@@ -100,6 +100,44 @@ body:not(.has-pass).has-name .cn-lock{display:block}
   .sheet-h img{width:17mm;height:17mm}
 }
 
+
+.hx{background:linear-gradient(180deg,#f3f7ff,#fff);border:1px solid #dce6f2;border-radius:20px;padding:22px 20px 18px;margin:8px 0 18px}
+.hx-top{display:grid;grid-template-columns:1fr auto 300px;gap:18px;align-items:center}
+.hx-say h1{margin:0 0 8px}
+.hx-say p{font-size:17px;line-height:1.7;margin:0 0 12px;word-break:keep-all}
+.hx-go{display:inline-block;background:#0073e6;color:#fff!important;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:12px;font-size:17px}
+.hx-qrbox{background:#fff;border:2px solid #0b3d73;border-radius:16px;padding:12px;width:170px;text-align:center;box-shadow:0 6px 18px rgba(11,61,115,.12)}
+.hx-qrbox .hx-qr{width:146px;height:146px;margin:0 auto}
+.hx-qrbox b{display:block;font-size:14px;color:#0b3d73;margin-top:6px}.hx-qrbox small{display:block;font-size:12px;color:#667}
+.hx-arrow{font-size:30px;color:#0b3d73;text-align:center;line-height:1}.hx-arrow small{display:block;font-size:12px;font-weight:700;margin-top:4px}
+.hx-mini{border:8px solid #222;border-radius:24px;height:330px;overflow:hidden;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.16);position:relative}
+.hx-mini>div{transform:scale(.62);transform-origin:0 0;width:161%}
+.hx-qr svg{width:100%;height:100%;display:block}
+.hx-uses{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.hx-use{text-align:center}.hx-use b{display:block;font-size:15px;color:#0b3d73;margin-top:8px}.hx-use span{display:block;font-size:13px;color:#667;line-height:1.5}
+.hx-scene{height:150px;display:flex;align-items:center;justify-content:center;background:#eef3f9;border-radius:14px;overflow:hidden}
+/* 전도 물티슈 */
+.mk-tis{width:150px;height:96px;border-radius:22px;background:linear-gradient(160deg,#fff,#e9eef5);box-shadow:0 4px 10px rgba(0,0,0,.15),inset 0 0 0 1px #d4dbe6;position:relative;display:flex;align-items:center;justify-content:center}
+.mk-tis:before{content:"";position:absolute;left:12px;right:12px;top:7px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#cdd6e2 0 4px,transparent 4px 7px)}
+.mk-tis .lb{width:118px;height:62px;border-radius:12px;background:#1f5fa8;color:#fff;display:flex;align-items:center;gap:6px;padding:6px;box-sizing:border-box;text-align:left}
+.mk-tis .lb i{font-style:normal;font-size:10px;line-height:1.3;font-weight:700}.mk-tis .lb i small{display:block;font-size:8px;opacity:.85;font-weight:400}
+.mk-tis .hx-qr{width:46px;height:46px;flex:none;background:#fff;border-radius:4px;padding:2px;box-sizing:border-box}
+/* 초대 카드 */
+.mk-card{width:150px;height:84px;background:#fff;border-left:6px solid #a3283a;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.15);display:flex;align-items:center;gap:7px;padding:7px;box-sizing:border-box;text-align:left;transform:rotate(-4deg)}
+.mk-card .hx-qr{width:62px;height:62px;flex:none}.mk-card i{font-style:normal;font-size:9px;color:#a3283a;font-weight:700;line-height:1.35}.mk-card i b{display:block;font-size:12px;color:#111}
+/* 전단지 */
+.mk-fly{width:96px;height:132px;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.15);border-radius:3px;overflow:hidden;position:relative;text-align:left}
+.mk-fly .hd{background:#0b6e4f;color:#fff;font-size:9px;font-weight:800;padding:8px 6px;line-height:1.3}
+.mk-fly .ln{height:4px;background:#dfe5ec;margin:6px 6px 0;border-radius:2px}.mk-fly .ln.s{width:55%}
+.mk-fly .hx-qr{position:absolute;right:6px;bottom:6px;width:36px;height:36px}
+/* 현수막 */
+.mk-ban{width:176px;height:64px;background:#6b3fa0;color:#fff;border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 14px;box-sizing:border-box;position:relative;text-align:left}
+.mk-ban:before,.mk-ban:after{content:"";position:absolute;top:5px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.8}.mk-ban:before{left:4px}.mk-ban:after{right:4px}
+.mk-ban i{font-style:normal;font-size:11px;font-weight:800;line-height:1.3}.mk-ban i small{display:block;font-size:8px;font-weight:400;opacity:.85}
+.mk-ban .hx-qr{width:46px;height:46px;background:#fff;padding:2px;box-sizing:border-box;border-radius:3px}
+.hx-steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:14.5px}
+.hx-steps span{background:#fff;border:1px solid #dce6f2;border-radius:999px;padding:7px 12px}
+@media(max-width:900px){.hx-top{grid-template-columns:1fr;justify-items:center;text-align:center}.hx-arrow{transform:rotate(90deg)}.hx-mini{width:280px}.hx-uses{grid-template-columns:repeat(2,1fr)}}
 .cb-wrap{max-width:1100px;margin:0 auto;padding:22px 16px 40px;color:#222;text-align:left}
 .cb-wrap h1{font-size:26px;line-height:1.4;margin:6px 0 8px;color:#0b3d73;word-break:keep-all}
 .cb-wrap h2{font-size:20px;margin:26px 0 10px;color:#0b3d73;word-break:keep-all}
@@ -284,8 +322,25 @@ body:not(.has-pass).has-name .cn-lock{display:block}
 </nav>
 
 <main class="cb-wrap">
-<h1>⛪ 교회 초대 QR 페이지 만들기</h1>
-<p class="r-sub">전도지·초대 카드·전도 물티슈·현수막에 넣는 교회 QR입니다. 찍으면 <b>예배 시간, 오시는 길, 행사, 문의</b>가 휴대폰에 열려요. <b>인쇄한 뒤에도 같은 QR로 내용을 고칠 수 있어요.</b> 가입 없이 무료.</p>
+<section class="hx" aria-label="교회 초대 QR이란">
+<div class="hx-top">
+<div class="hx-say">
+<h1>⛪ 우리 교회 초대 QR 만들기</h1>
+<p>전도 물티슈·초대 카드·전단지·현수막에 <b>QR 하나</b>를 붙이세요. 찍으면 <b>예배 시간, 오시는 길, 행사, 문의</b>가 휴대폰에 열려요.<br><b>인쇄한 뒤에도 같은 QR로 내용을 고칠 수 있어요.</b> 가입 없이 무료.</p>
+<a class="hx-go" href="#cbStart">지금 만들기 ↓</a>
+</div>
+<div class="hx-qrbox"><div class="hx-qr" data-qr="sample"></div><b>휴대폰으로 찍어 보세요</b><small>견본 교회 페이지가 열려요</small></div>
+<div style="display:flex;align-items:center;gap:10px"><div class="hx-arrow">➜<small>찍으면</small></div><div class="hx-mini" style="flex:1"><div id="hxPhone"></div></div></div>
+</div>
+<div class="hx-uses">
+<div class="hx-use"><div class="hx-scene"><div class="mk-tis"><div class="lb"><div class="hx-qr" data-qr="sample"></div><i>늘푸른교회<small>QR로 예배 안내</small></i></div></div></div><b>전도 물티슈 라벨</b><span>QR 그림을 저장해 업체에 보내요</span></div>
+<div class="hx-use"><div class="hx-scene"><div class="mk-card"><div class="hx-qr" data-qr="sample"></div><i>Merry Christmas<b>늘푸른교회</b>찍으면 오시는 길</i></div></div><b>초대 카드</b><span>A4 한 장에 10장 바로 인쇄</span></div>
+<div class="hx-use"><div class="hx-scene"><div class="mk-fly"><div class="hd">성탄 축하의 밤에<br>초대합니다</div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln s"></div><div class="hx-qr" data-qr="sample"></div></div></div><b>전단지·주보 한 칸</b><span>종이에 다 못 넣는 안내를 QR로</span></div>
+<div class="hx-use"><div class="hx-scene"><div class="mk-ban"><i>늘푸른교회<small>성탄 축하의 밤 · 12월 24일</small></i><div class="hx-qr" data-qr="sample"></div></div></div><b>교회 앞 현수막·게시판</b><span>지나가는 분도 바로 확인</span></div>
+</div>
+<div class="hx-steps"><span>① 교회 이름·예배 시간 적기</span><span>② 저장하면 우리 교회 QR이 생김</span><span>③ 인쇄하거나 업체에 보내기</span><span>✏️ 시간이 바뀌면 내용만 고치기, QR은 그대로</span></div>
+</section>
+<div id="cbStart"></div>
 <div class="cb-mine" id="cbMine"></div>
 <div class="cb-cols">
 <div class="cb-form">
@@ -475,6 +530,8 @@ body:not(.has-pass).has-name .cn-lock{display:block}
   function showMine(){var a=mine(),box=$('cbMine');if(!a.length||mode.slug){box.style.display='none';return;}
     box.style.display='block';box.innerHTML='<b>이 휴대폰에서 만든 페이지</b><br>';
     a.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='r-mini';b.textContent='✏️ '+(x.n||x.slug)+' 고치기';b.onclick=function(){openEdit(x.slug,x.token);box.style.display='none';};box.appendChild(b);});}
+  (function(){var q=qrOf(location.origin+'/c/sample');if(q)[].forEach.call(document.querySelectorAll('[data-qr=sample]'),function(e){e.innerHTML=q.svg;});
+    C.render(C.SAMPLE,$('hxPhone'),{preview:true});})();
   var m=/^#e=([a-z0-9]{6})\.([a-f0-9]{64})$/.exec(location.hash);
   if(m){history.replaceState(null,'',location.pathname);openEdit(m[1],m[2]);}
   fill();showMine();
