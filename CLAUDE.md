@@ -23,3 +23,10 @@
 - 생성: `python3 build_newyear_service.py && python3 site_chrome.py`. 내용은 newyear_service_data.py (kind: order 예배 순서 / reading 개역한글 낭독 / confess 고백문 / skit 스킷, 상상 대사는 True 표시 → ✱).
 - 성탄 성극(/christmas/, build_christmas.py, build_dictionary.py가 생성)과 같은 형식과 CSS를 씀. 찬송 번호는 확인한 것만 적기.
 - 성경 지도 이미지 확대는 /map-zoom.js (img.zoomable). build_map_page.py, build_routes.py에서 불러옴.
+
+## 교회 행사팩 1년 이용권 (/church-pack/) — 2026-12-12 미리보기(feat/church-pass)
+- 생성: `python3 build_church_pack.py && python3 site_chrome.py`. 기존 1년 이용권(auth.js, CRS-Y1)을 그대로 쓰는 판매 페이지일 뿐, 코드·인증은 바꾸지 않는다.
+- 절기 달력은 SEASONS (시작·끝 MM-DD, 자료 링크, 주소가 None이면 '준비 중'). 새 절기 자료를 열면 None을 주소로 바꾸고 soon 문구를 비운다.
+- 결제 버튼: BUY_MODE "soon"(기본, 계좌이체 1년 이용권 안내) / "link"(BUY_URL로 결제). 사업자 정보 SELLER와 환불 규정 REFUND를 채우기 전에는 '판매 준비 중' 상자가 보인다(전자상거래법 표시 의무).
+- 사업자는 블루 명의 사업자등록·통신판매업 신고가 있음(2026-12-12 만두). 결제 서비스 가입·약관 동의는 대표자 본인이 한다.
+
