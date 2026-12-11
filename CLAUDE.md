@@ -38,5 +38,6 @@
 - 보안 모드(x=1)면 팀 이름(n)·연락처(c)·crossero 표시를 주소에 넣지 않음. 사람 개인 정보는 받지 않는 게 원칙.
 - QR: mission/qrcode.js (qrcode-generator, MIT). 결제·이용권 연결은 아직 없음.
 - 2026-12-12 문장 모음 방식 추가: 팀은 한국어 문장을 고르고, 보는 사람에겐 현지어로 나옴. 데이터 mission_phrases.py → `python3 build_mission.py`가 mission/phrases.js 생성(직접 고치지 않기).
+- /mission/ 맨 위 완성 예시(.ms-hero, SVG 장면, 1-2-3 단계)는 build_mission.py 안 HERO/HERO_JS에 있음. 장면 그림은 직접 그린 SVG만 쓸 것(남의 사진 금지).
   1차 언어 th·mn·ja·vi·id + en. 문장 번호 키는 "k"("id"는 인도네시아어 칸). 한 번 쓴 k는 뜻을 바꾸거나 다시 쓰지 않는다(인쇄된 QR이 번호로 문장을 불러옴).
   번역은 전부 Claude 초안 — 현지인이 확인한 문장은 REVIEWED에 언어별로 적는다. 성경은 본문 없이 장절 + bible.com 링크(저작권). 문장 추가 시 빈칸 {이름}은 모든 언어에 똑같이(빌드가 검사).

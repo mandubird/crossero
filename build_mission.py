@@ -88,6 +88,37 @@ M_CSS = """
 .ms-form .ms-two2 input,.ms-form .ms-two2 select,.ms-form input[type=date],.ms-form input[type=time]{width:100%;box-sizing:border-box;border:1px solid #bcd3f0;border-radius:10px;padding:9px 11px;font-size:16px;font-family:inherit;background:#fff;min-height:44px}
 .ms-slots{background:#f7f9fc;border:1px solid #e1e8f2;border-radius:12px;padding:4px 13px 12px;margin:8px 0}
 .ms-own{border:1px dashed #bcd3f0;border-radius:12px;padding:4px 13px 10px;margin:14px 0}.ms-own summary{cursor:pointer;font-weight:800;color:#0b3d73;padding:6px 0}
+.ms-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:stretch;margin:14px 0 8px}
+.ms-hbox{background:#fff;border:1px solid #dce6f2;border-radius:18px;padding:14px 16px;box-shadow:0 4px 18px rgba(11,61,115,.06)}
+.ms-eyebrow{margin:0 0 8px;font-size:13px;font-weight:800;color:#0073e6;letter-spacing:.02em}
+.ms-hlang{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.ms-hlang button{border:1.5px solid #bcd3f0;background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+.ms-hlang button[aria-pressed=true]{background:#0b3d73;border-color:#0b3d73;color:#fff}
+.ms-hrow{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:8px;align-items:center}
+.ms-hcard{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #d6dde6;border-left:8px solid #0b6e4f;border-radius:10px;padding:10px;box-shadow:0 8px 20px rgba(0,0,0,.12);transform:rotate(-3deg);text-decoration:none;color:#1d1d1d}
+.ms-hcard .q{width:46%;flex:none}.ms-hcard .q svg{width:100%;display:block}
+.ms-hcard b{display:block;font-size:15px;line-height:1.35;color:#0b6e4f;word-break:keep-all}.ms-hcard span{display:block;font-size:12.5px;font-weight:800;margin-top:6px}
+.ms-hcap{display:block;text-align:center;font-size:12px;color:#667;margin-top:10px}
+.ms-harrow{text-align:center;font-size:26px;color:#0073e6;line-height:1}.ms-harrow small{display:block;font-size:11px;color:#667;margin-top:3px}
+.ms-hphone{border:8px solid #222;border-radius:24px;overflow:hidden;background:#fff;height:330px;position:relative}
+.ms-hphone:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.ms-hphone .mv-head{padding:18px 14px 14px}.ms-hphone .mv-head h1{font-size:17px}.ms-hphone .mv-body{padding:0 12px}
+.ms-hphone .mv-sec h2{font-size:12.5px;margin:12px 0 6px}.ms-hphone .mv-ln{font-size:13.5px;margin-bottom:6px}.ms-hphone .mv-foot,.ms-hphone .mv-kow{display:none}
+.ms-scene svg{width:100%;height:auto;display:block;border-radius:14px}
+.ms-scene p{margin:10px 2px 0;font-size:14.5px;line-height:1.65;color:#334}
+.ms-uses{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ms-uses span{background:#f3f7ff;border:1px solid #cfe0f7;border-radius:999px;padding:4px 10px;font-size:13px;color:#0b3d73}
+.ms-steps{list-style:none;margin:14px 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:st}
+.ms-steps li{background:#f7f9fc;border:1px solid #e1e8f2;border-radius:14px;padding:12px 14px;position:relative}
+.ms-steps li b{display:block;color:#0b3d73;font-size:15.5px;margin-bottom:8px}
+.ms-steps li b:before{counter-increment:st;content:counter(st);display:inline-block;width:24px;height:24px;border-radius:50%;background:#0073e6;color:#fff;text-align:center;line-height:24px;font-size:13px;margin-right:6px}
+.ms-sv{background:#fff;border:1px solid #dce6f2;border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.5;min-height:46px}
+.ms-sv .ck{color:#0073e6;font-weight:800;margin-right:4px}
+.ms-sv.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px}.ms-sv.cards i{display:block;height:20px;border:1px solid #ccd;border-left:4px solid #0b6e4f;border-radius:3px;background:repeating-linear-gradient(90deg,#fff 0 55%,#e8edf3 55% 100%)}
+.ms-sv.local{font-size:15px;font-weight:700;color:#0b6e4f}
+.ms-steps li:not(:last-child):after{content:"→";position:absolute;right:-12px;top:42%;font-size:18px;color:#0073e6;background:#fff;border-radius:50%;width:16px;text-align:center}
+.ms-start{display:block;margin:10px auto 4px;font-size:16px}
+@media(max-width:860px){.ms-hero{grid-template-columns:1fr}.ms-steps{grid-template-columns:1fr}.ms-steps li:not(:last-child):after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px}}
+@media(max-width:480px){.ms-hrow{grid-template-columns:1fr;justify-items:center}.ms-hcard{max-width:260px}.ms-harrow{transform:rotate(90deg)}.ms-hphone{width:100%;max-width:300px}}
 #msPrint{display:none}
 .mc{--mv:#0b6e4f;width:90mm;height:50mm;border:.2mm dashed #aaa;border-left:3mm solid var(--mv);box-sizing:border-box;display:flex;align-items:center;gap:3mm;padding:3mm 4mm 3mm 2.5mm;overflow:hidden;background:#fff;color:#1d1d1d;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans KR",sans-serif;text-align:left}
 .mc-q{width:42mm;height:42mm;flex:none}.mc-q svg{width:100%;height:100%;display:block}
@@ -325,6 +356,32 @@ JS_M = r"""
   $('msPrintCards').onclick=function(){doPrint('cards');};
   $('msPrintPoster').onclick=function(){doPrint('poster');};
   renderPacks();renderList();renderSlots();refresh();
+  // ===== 맨 위 완성 예시 (언어를 누르면 견본 카드·휴대폰 화면이 그 언어로 바뀜) =====
+  var HL=M.langs.filter(function(k){return k!=='en';}),hl=HL.indexOf(S.l)>=0?S.l:'th',htok=0;
+  function heroData(l){return {l:l,o:0,t:'kids',p:['k1','k2','k3','k4','k5','k7','k10'],f:{date:'2027-01-14',t1:'14:00',t2:'17:00',place:'Community Hall'}};}
+  function hero(l){
+    hl=l;var d=heroData(l),T=L[l]||L.en,my=++htok;
+    [].forEach.call($('msHeroLang').children,function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-l')===l));});
+    MS.render(d,$('msHeroView'));
+    $('msStep3').textContent=MS.phraseText(BYID.k1,l,{})+' '+MS.phraseText(BYID.k7,l,{});
+    $('msStep3').setAttribute('lang',l);
+    var st=$('msSceneTxt');if(st)st.textContent=T.name+' ✓';
+    MS.pack(d).then(function(code){
+      if(my!==htok)return;
+      var u=location.origin+'/mission/v/#'+code,q=qrSvg(u),c=$('msHeroCard');
+      c.href=u;c.innerHTML='<div class="q">'+(q?q.svg:'')+'</div><div><b lang="'+l+'">'+esc(MS.title(d))+'</b><span lang="'+l+'">'+esc(T.scan)+' →</span></div>';
+    });
+  }
+  HL.forEach(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('data-l',k);b.textContent={th:'태국어',mn:'몽골어',ja:'일본어',vi:'베트남어',id:'인도네시아어'}[k]||k;
+    b.onclick=function(){hero(k);track('mission_hero_lang',{lang:k});};$('msHeroLang').appendChild(b);});
+  $('msHeroStart').onclick=function(){
+    var pk=M.packs.filter(function(x){return x.k==='kids';})[0];
+    if(picked().length&&!confirm('지금 고른 문장을 견본(부모님 안내 카드)으로 바꿀까요?')){$('msForm').scrollIntoView({behavior:'smooth'});return;}
+    S.l=hl;sel.value=hl;S.p=pk.items.slice();S.t='kids';
+    renderPacks();renderList();renderSlots();refresh();
+    $('msForm').scrollIntoView({behavior:'smooth'});track('mission_hero_start',{lang:hl});
+  };
+  hero(hl);
 })();
 """
 
@@ -350,7 +407,50 @@ def page():
     body = f"""<main class="ms-wrap">
 <h1>✈️ 단기선교 현지어 QR 카드 만들기</h1>
 <p class="r-sub">전할 말을 <b>한국어로 고르면</b>, QR을 찍은 현지 분들 휴대폰에는 <b>태국어·몽골어·일본어·베트남어·인도네시아어</b>로 보여요. 말 없는 공연의 뜻, 어린이 프로그램 안내, 팀이 떠난 뒤 다닐 현지 교회까지 카드 한 장에 담으세요. 가입 없이 무료이고, 내용은 저희 서버에 저장되지 않습니다.</p>
-<div class="ms-cols">
+<section class="ms-hero" aria-label="완성 예시">
+<div class="ms-hbox">
+<p class="ms-eyebrow">완성하면 이렇게 돼요 · 언어를 눌러 보세요</p>
+<div class="ms-hlang" id="msHeroLang"></div>
+<div class="ms-hrow">
+<div><a class="ms-hcard" id="msHeroCard" target="_blank" rel="noopener" href="#" aria-label="견본 카드 휴대폰 화면 열기"></a><span class="ms-hcap">인쇄한 명함 카드 (실제로 찍혀요)</span></div>
+<div class="ms-harrow" aria-hidden="true">→<small>찍으면</small></div>
+<div><div class="ms-hphone"><div class="mv" id="msHeroView"></div></div><span class="ms-hcap">현지 분 휴대폰 화면</span></div>
+</div>
+</div>
+<div class="ms-hbox ms-scene">
+<svg viewBox="0 0 360 230" role="img" aria-label="단기선교 팀원이 현지 부모님께 QR 카드를 건네고, 부모님 휴대폰에 현지어 안내가 열리는 그림">
+<rect width="360" height="230" fill="#eaf4ef"/>
+<rect x="18" y="22" width="120" height="44" rx="8" fill="#fff" opacity=".7"/><text x="78" y="40" text-anchor="middle" font-size="11" fill="#0b6e4f" font-weight="700">어린이 프로그램 후</text><text x="78" y="56" text-anchor="middle" font-size="10" fill="#557">팀원이 카드를 건네요</text>
+<ellipse cx="180" cy="214" rx="160" ry="10" fill="#cfe5d8"/>
+<g><rect x="70" y="160" width="12" height="50" rx="5" fill="#2b3a4a"/><rect x="88" y="160" width="12" height="50" rx="5" fill="#2b3a4a"/>
+<rect x="62" y="98" width="46" height="70" rx="16" fill="#0b6e4f"/><text x="85" y="138" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">TEAM</text>
+<circle cx="85" cy="80" r="17" fill="#f1c7a1"/><path d="M68 78q2-18 17-18t17 18q-6-9-17-9t-17 9z" fill="#2a2a2a"/>
+<path d="M104 112q22 4 38 0" stroke="#0b6e4f" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="144" cy="111" r="6" fill="#f1c7a1"/></g>
+<g transform="translate(146 92) rotate(-8)"><rect width="50" height="32" rx="3" fill="#fff" stroke="#b8c2cc"/><rect width="4" height="32" fill="#0b6e4f"/>
+<rect x="8" y="5" width="22" height="22" fill="#fff"/><rect x="8" y="5" width="7" height="7" fill="#111"/><rect x="23" y="5" width="7" height="7" fill="#111"/><rect x="8" y="20" width="7" height="7" fill="#111"/><rect x="18" y="15" width="3" height="3" fill="#111"/><rect x="23" y="20" width="3" height="3" fill="#111"/><rect x="27" y="16" width="3" height="3" fill="#111"/><rect x="18" y="22" width="3" height="5" fill="#111"/>
+<rect x="33" y="9" width="13" height="3" fill="#0b6e4f"/><rect x="33" y="15" width="10" height="2" fill="#99a"/></g>
+<g><rect x="232" y="158" width="13" height="52" rx="5" fill="#3b3b5a"/><rect x="251" y="158" width="13" height="52" rx="5" fill="#3b3b5a"/>
+<rect x="224" y="92" width="48" height="74" rx="16" fill="#c76a00"/>
+<circle cx="248" cy="73" r="17" fill="#c98b5c"/><path d="M230 74q0-22 18-22t18 22l-4-10q-14-6-28 0z" fill="#1d1d1d"/>
+<path d="M228 112q-14 8-22 2" stroke="#c76a00" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="204" cy="113" r="6" fill="#c98b5c"/>
+<path d="M268 112q10 14 2 30" stroke="#c76a00" stroke-width="11" stroke-linecap="round" fill="none"/>
+<rect x="262" y="128" width="22" height="38" rx="4" fill="#222"/><rect x="264.5" y="132" width="17" height="30" rx="2" fill="#fff"/><rect x="264.5" y="132" width="17" height="8" fill="#0b6e4f"/><rect x="266" y="144" width="14" height="2" fill="#99a"/><rect x="266" y="149" width="11" height="2" fill="#99a"/><rect x="266" y="154" width="13" height="2" fill="#99a"/></g>
+<g><rect x="298" y="176" width="9" height="34" rx="4" fill="#3b3b5a"/><rect x="311" y="176" width="9" height="34" rx="4" fill="#3b3b5a"/>
+<rect x="293" y="134" width="32" height="48" rx="12" fill="#7a4fb0"/><circle cx="309" cy="120" r="13" fill="#c98b5c"/><path d="M296 120q0-16 13-16t13 16q-3-8-13-8t-13 8z" fill="#1d1d1d"/></g>
+<g><rect x="250" y="20" width="96" height="36" rx="14" fill="#fff" stroke="#0b6e4f" stroke-width="1.5"/><path d="M276 55l-6 14 16-14z" fill="#fff" stroke="#0b6e4f" stroke-width="1.5"/><rect x="271" y="52" width="16" height="4" fill="#fff"/>
+<text id="msSceneTxt" x="298" y="43" text-anchor="middle" font-size="15" font-weight="700" fill="#0b6e4f">ไทย ✓</text></g>
+</svg>
+<p>공연이 끝난 뒤, 어린이 프로그램 전에, 팀이 떠나기 전에 <b>현지 분들께 카드를 나눠 주거나 안내판으로 붙여 두세요.</b> 말이 안 통해도 휴대폰으로 그 나라 말 안내가 열려요.</p>
+<div class="ms-uses"><span>🎭 무언극·워십 댄스 뜻 풀이</span><span>👨‍👩‍👧 부모님께 일정 안내</span><span>⛪ 팀이 떠난 뒤 다닐 교회</span><span>📖 현지어 성경·영화</span></div>
+</div>
+</section>
+<ol class="ms-steps" aria-label="만드는 순서">
+<li><b>한국어로 문장 고르기</b><div class="ms-sv"><span class="ck">☑</span>어린이 프로그램을 열어요.<br><span class="ck">☑</span>참가비는 없어요. 무료예요.</div></li>
+<li><b>QR 카드 인쇄해서 나눠 주기</b><div class="ms-sv cards" aria-label="명함 카드 10장"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+<li><b>현지 분이 찍으면 현지어로</b><div class="ms-sv local" id="msStep3"></div></li>
+</ol>
+<button class="r-btn main ms-start" type="button" id="msHeroStart">이 견본으로 바로 시작하기 ↓</button>
+<div class="ms-cols" id="msForm">
 <div class="ms-form">
 <span class="ms-lab">① 가는 나라 언어 · 색</span>
 <div class="ms-row"><select id="msLang" aria-label="현지 언어" style="flex:1"></select></div>
