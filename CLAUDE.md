@@ -37,3 +37,6 @@
 - 서버 없이 내용을 주소 # 뒤에 압축해 넣음(mission/view.js: 언어 L, 색 COLORS, pack/unpack, render). 만들기 화면 JS는 build_mission.JS_M.
 - 보안 모드(x=1)면 팀 이름(n)·연락처(c)·crossero 표시를 주소에 넣지 않음. 사람 개인 정보는 받지 않는 게 원칙.
 - QR: mission/qrcode.js (qrcode-generator, MIT). 결제·이용권 연결은 아직 없음.
+- 2026-12-12 문장 모음 방식 추가: 팀은 한국어 문장을 고르고, 보는 사람에겐 현지어로 나옴. 데이터 mission_phrases.py → `python3 build_mission.py`가 mission/phrases.js 생성(직접 고치지 않기).
+  1차 언어 th·mn·ja·vi·id + en. 문장 번호 키는 "k"("id"는 인도네시아어 칸). 한 번 쓴 k는 뜻을 바꾸거나 다시 쓰지 않는다(인쇄된 QR이 번호로 문장을 불러옴).
+  번역은 전부 Claude 초안 — 현지인이 확인한 문장은 REVIEWED에 언어별로 적는다. 성경은 본문 없이 장절 + bible.com 링크(저작권). 문장 추가 시 빈칸 {이름}은 모든 언어에 똑같이(빌드가 검사).

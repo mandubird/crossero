@@ -86,17 +86,99 @@
     return ul;
   }
 
-  // d: {l 언어, h 인사, n 팀 이름, a 소개, m 전하고 싶은 말, v [[출처, 본문]], s 일정, k [[이름, 주소]], c 연락처, x 보안 모드, o 색}
+
+  // ===== 문장 모음 (mission/phrases.js 의 MP) =====
+  // d.p: 고른 문장 id 목록, d.f: 빈칸 값, d.t: 꾸러미 id. 문장 본문은 주소에 넣지 않고 MP에서 꺼낸다.
+  var LOC = { th: 'th-TH', mn: 'mn-MN', ja: 'ja-JP', vi: 'vi-VN', id: 'id-ID', en: 'en-US', ko: 'ko-KR' };
+  function MPx() { return w.MP || null; }
+  function plang(l) { var M = MPx(); if (l === 'ko') return 'ko'; return M && M.langs.indexOf(l) >= 0 ? l : 'en'; }
+  function tr(obj, l) { if (!obj) return ''; return obj[l] || obj.en || obj.ko || ''; }
+  function fmtDate(s, loc, wd) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return s || '';
+    var p = s.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2], 12), o = { year: 'numeric', month: 'long', day: 'numeric' };
+    if (wd) o.weekday = 'long';
+    try { return new Intl.DateTimeFormat(loc, o).format(dt); } catch (e) { return s; }
+  }
+  function fmtTime(s, loc) {
+    if (!/^\d{1,2}:\d{2}$/.test(s || '')) return s || '';
+    var p = s.split(':'), dt = new Date(2027, 0, 4, +p[0], +p[1]);
+    try { return new Intl.DateTimeFormat(loc, { hour: 'numeric', minute: '2-digit' }).format(dt); } catch (e) { return s; }
+  }
+  function fmtDay(n, loc) { // 0 = 일요일 (2027-01-03은 일요일)
+    try { return new Intl.DateTimeFormat(loc, { weekday: 'long' }).format(new Date(2027, 0, 3 + (+n), 12)); } catch (e) { return ''; }
+  }
+  function slotVals(f, l) {
+    f = f || {};
+    var loc = LOC[l] || 'en-US', t = f.t1 ? fmtTime(f.t1, loc) + (f.t2 ? ' – ' + fmtTime(f.t2, loc) : '') : '';
+    var svc = [];
+    if (f.sd !== undefined && f.sd !== '' && f.sd !== null) svc.push(fmtDay(f.sd, loc));
+    if (f.st) svc.push(fmtTime(f.st, loc));
+    return { date: fmtDate(f.date, loc, true), time: t, place: f.place || '', age: f.age || '', town: f.town || '',
+      until: fmtDate(f.until, loc, false), church: f.church || '', svc: svc.join(' '), addr: f.addr || '', phone: f.phone || '' };
+  }
+  function fill(text, vals) { return String(text).replace(/\{(\w+)\}/g, function (m, k) { return vals[k] || '___'; }); }
+  function phraseText(it, l, f) { return fill(l === 'ko' ? it.ko : (it[l] || it.en), slotVals(f, l)); }
+  function link(href, label, sub) {
+    var li = el('li', ''), a = el('a', '', label);
+    a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
+    li.appendChild(a); if (sub) li.appendChild(el('small', '', sub));
+    return li;
+  }
+  function verseRef(v, l) { var M = MPx(); return tr(M.books[v.b], l) + ' ' + v.c + ':' + v.v; }
+  function bibleOf(l) { var M = MPx(); return M.bible[l] || M.bible.en; }
+  function title(d) {
+    var M = MPx(), l = plang(d.l), T = L[d.l] || L.en;
+    if (d.h) return d.h;
+    if (d.t && M) { for (var i = 0; i < M.packs.length; i++) if (M.packs[i].k === d.t) return tr(M.packs[i].title, l); }
+    return T.hello;
+  }
+  // 고른 문장을 분류 순서대로 그린다. 각 줄 아래에 한국어(.mv-ko, 기본은 숨김)를 붙인다.
+  function renderPhrases(d, main) {
+    var M = MPx(); if (!M || !d.p || !d.p.length) return;
+    var l = plang(d.l), want = {}, f = d.f || {};
+    d.p.forEach(function (id) { want[id] = 1; });
+    M.cats.forEach(function (cat) {
+      var box = el('div', ''), n = 0, links = null;
+      function addLink(li) { if (!links) { links = el('ul', 'mv-links'); box.appendChild(links); } links.appendChild(li); }
+      if (cat.k === 'word') {
+        M.verses.forEach(function (v) {
+          if (!want[v.k]) return;
+          var b = bibleOf(l), q = el('blockquote', 'mv-verse'), a = el('a', 'mv-read', '📖 ' + tr(M.labels.read, l));
+          q.appendChild(el('cite', 'mv-ref', verseRef(v, l)));
+          a.href = 'https://www.bible.com/bible/' + b[0] + '/' + v.b + '.' + v.c + '.' + v.v; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
+          q.appendChild(a);
+          if (l !== 'ko') q.appendChild(el('p', 'mv-ko', verseRef(v, 'ko') + ' ' + v.ko));
+          else q.appendChild(el('p', '', v.ko));
+          box.appendChild(q); n++;
+        });
+      } else {
+        M.items.forEach(function (it) {
+          if (it.c !== cat.k || !want[it.k]) return;
+          if (it.t === 'map') { var u = safeUrl(f.map); if (u) { addLink(link(u.href, '📍 ' + tr(M.labels.map, l), u.hostname)); n++; } return; }
+          if (it.t === 'film') { addLink(link('https://www.jesusfilm.org/watch/jesus.html/' + (M.film[l] || M.film.en) + '.html', '🎬 ' + tr(M.labels.film, l), 'jesusfilm.org')); n++; return; }
+          if (it.t === 'bible') { var b = bibleOf(l); addLink(link('https://www.bible.com/bible/' + b[0] + '/JHN.1', '📖 ' + tr(M.labels.bible, l), b[1])); n++; return; }
+          links = null;
+          var p = el('p', 'mv-ln', phraseText(it, l, f));
+          if (l !== 'ko') p.appendChild(el('span', 'mv-ko', phraseText(it, 'ko', f)));
+          box.appendChild(p); n++;
+        });
+      }
+      if (n) section(main, tr(cat, l) + (l !== 'ko' ? '' : ''), box);
+    });
+  }
+
+  // d: {l 언어, h 인사, n 팀 이름, a 소개, m 전하고 싶은 말, v [[출처, 본문]], s 일정, k [[이름, 주소]], c 연락처, x 보안 모드, o 색, p [문장 id], f {빈칸 값}, t 꾸러미 id}
   function render(d, root) {
     var T = L[d.l] || L.en;
     root.innerHTML = '';
     root.setAttribute('lang', d.l || 'en');
     root.style.setProperty('--mv', COLORS[d.o] || COLORS[0]);
     var head = el('header', 'mv-head');
-    head.appendChild(el('h1', '', d.h || T.hello));
+    head.appendChild(el('h1', '', title(d)));
     if (d.n && !d.x) head.appendChild(el('p', 'mv-team', d.n));
     root.appendChild(head);
     var main = el('div', 'mv-body');
+    renderPhrases(d, main);
     if (d.a) section(main, T.about, el('p', 'mv-p', d.a));
     if (d.m) section(main, T.msg, el('p', 'mv-p', d.m));
     var vs = (d.v || []).filter(function (v) { return v && (v[0] || v[1]); });
@@ -124,6 +206,12 @@
     }
     if (d.c && !d.x) section(main, T.contact, el('p', 'mv-p', d.c));
     root.appendChild(main);
+    if (d.p && d.p.length && d.l !== 'ko' && !d.x) {
+      var kb = el('button', 'mv-kobtn', '한국어 함께 보기');
+      kb.type = 'button';
+      kb.onclick = function () { var on = root.classList.toggle('mv-showko'); kb.textContent = on ? '한국어 숨기기' : '한국어 함께 보기'; };
+      var kw = el('div', 'mv-kow'); kw.appendChild(kb); root.appendChild(kw);
+    }
     if (!d.x) {
       var f = el('footer', 'mv-foot');
       var a2 = el('a', '', 'crossero.com');
@@ -134,5 +222,5 @@
     }
   }
 
-  w.MS = { L: L, COLORS: COLORS, pack: pack, unpack: unpack, render: render };
+  w.MS = { L: L, COLORS: COLORS, pack: pack, unpack: unpack, render: render, title: title, phraseText: phraseText, plang: plang, verseRef: verseRef, LOC: LOC };
 })(window);
