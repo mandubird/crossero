@@ -7,7 +7,7 @@
   css.textContent =
     'img.zoomable{cursor:zoom-in}' +
     '.mz-hint{display:block;font-size:13px;color:#5b6b7f;margin:6px 2px 0;text-align:left}' +
-    '.mz-ov{position:fixed;inset:0;z-index:100000;background:rgba(10,14,22,.94);display:flex;flex-direction:column}' +
+    '.mz-ov{position:fixed;inset:0;z-index:2147483000;background:#0a0e16;display:flex;flex-direction:column}' +
     '.mz-bar{display:flex;gap:8px;justify-content:flex-end;align-items:center;padding:10px 12px;color:#dfe6ef;font-size:13px}' +
     '.mz-bar span{flex:1}' +
     '.mz-bar button{min-width:44px;min-height:44px;border:0;border-radius:22px;background:rgba(255,255,255,.16);color:#fff;font-size:20px;font-family:inherit;cursor:pointer}' +
