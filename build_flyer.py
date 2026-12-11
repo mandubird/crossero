@@ -91,7 +91,8 @@ F_CSS = """
 .fl-wrap{max-width:1100px;margin:0 auto;padding:22px 16px 40px;color:#222;text-align:left}
 .fl-wrap h1{font-size:26px;line-height:1.4;margin:6px 0 8px;color:#0b3d73;word-break:keep-all}
 .fl-wrap h2{font-size:20px;margin:26px 0 10px;color:#0b3d73;word-break:keep-all}
-.fl-cols{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:22px;align-items:start}
+.fl-cols{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:22px;align-items:start}
+.fl-cols>*{min-width:0}
 .fl-lab{display:block;font-size:13px;font-weight:700;color:#0b3d73;margin:12px 0 5px}
 .fl-ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .fl-ev button{border:1px solid #bcd3f0;background:#fff;color:#0b3d73;border-radius:12px;padding:9px 10px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;text-align:left;min-height:52px}
@@ -161,7 +162,7 @@ F_CSS = """
 .st-c .fl-kicker{background:var(--c2);color:#fff;border-radius:99px;padding:calc(var(--k)*1.2mm) calc(var(--k)*5mm);letter-spacing:.06em}
 .st-c .fl-info{border:0;background:var(--c3);border-radius:calc(var(--k)*4mm);padding:calc(var(--k)*4mm) calc(var(--k)*5mm)}
 .fl-wrap .fl-empty{padding:30px;text-align:center;color:#778}
-@media(max-width:860px){.fl-cols{grid-template-columns:1fr}.fl-side{position:static}}
+@media(max-width:860px){.fl-cols{grid-template-columns:minmax(0,1fr)}.fl-side{position:static}}
 @media print{
   html,body{background:#fff!important;margin:0!important;padding:0!important}
   .fl-wrap{max-width:none;padding:0;margin:0}.fl-cols{display:block}.fl-side{position:static}
