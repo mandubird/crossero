@@ -13,7 +13,7 @@
 - 바꾼 파일: build_church_pack.py(새), church-pack/index.html, auth.js, site_chrome.py, build_flyer.py, flyer/index.html, support.html, sitemap.xml, 푸터 메뉴가 들어간 전체 html.
 - 확인 못 한 것: CRS-S1 코드 실제 입력(발급한 코드 없음), 이용권이 있는 브라우저에서 '이미 쓰고 계세요' 표시.
 - 같은 날 추가 (만두 결정): 1일권은 인쇄 10회(auth.js printCount, 후원 페이지 표, 절기팩 표). 구글 신청서 '신청 종류'에 '성탄~설 교회 절기팩 (인쇄 무제한 / 2027년 2월 8일까지) / 5,000원' 한 줄 추가(1년권 아래, 이미 공개됨).
-  계좌 분리: 이용권 = 블루 명의 사업자 계좌(아직 받지 않아 '준비 중' 표시, support.html PASS-BANK/PASS-HOLDER 표시와 build_church_pack.BANK), 후원 = 김민규 계좌, 대가 없는 선물(이용권·기능 없음)이라고 문구 정리.
+  계좌 분리: 이용권 = 사업자(블루루반) 계좌(같은 날 계좌 받아 넣음, 은행 이름은 확인 중, support.html PASS-BANK/PASS-HOLDER 표시와 build_church_pack.BANK), 후원 = 김민규 계좌, 대가 없는 선물(이용권·기능 없음)이라고 문구 정리.
   공개 전: 사업자 계좌·사업자 정보 넣기, 구글 신청서 설명의 입금 계좌 문구 바꾸기. (신청서 1일권 문구는 같은 날 '10회 인쇄'로 고침)
 
 ## 2026-12-12 · 교회 행사 전단지 만들기(/flyer/) 공개

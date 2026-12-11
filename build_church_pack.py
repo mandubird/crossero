@@ -24,8 +24,8 @@ PACK_UNTIL = "2027-02-08"     # auth.js LONG_PASS["CRS-S1-"].until 과 같게
 PACK_UNTIL_TEXT = "2027년 2월 8일"
 BUY_MODE = "form"        # "form" | "link"
 BUY_URL = ""             # BUY_MODE="link" 일 때 결제 링크
-BANK = ""        # 이용권 전용 사업자 계좌 (블루 명의). 비어 있으면 '준비 중'. support.html 의 PASS-BANK 와 같게
-BANK_NAME = ""   # 예금주. support.html 의 PASS-HOLDER 와 같게
+BANK = "(은행 확인 중) 3333-07-4278336"        # 이용권 전용 사업자 계좌. 비어 있으면 '준비 중'. support.html 의 PASS-BANK 와 같게
+BANK_NAME = "블루루반"   # 예금주. support.html 의 PASS-HOLDER 와 같게
 FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd_w7HK6uMB-YDdt2__kDFixHxtrgnfzgVp70wnIht6C1a7mQ/viewform"
 # 기존 이용권 (support.html 가격표와 같게)
 PASSES = [("24시간", "1,000원", "인쇄 10회"), ("7일", "2,000원", "인쇄 30회"), ("1개월", "3,000원", "인쇄 100회"),
