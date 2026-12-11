@@ -11,3 +11,8 @@
 - 바꾼 파일: build_flyer.py(새), flyer/index.html, images/flyer/qr-*.svg, site_chrome.py, build_verse.py, build_teacher_hub.py, support.html, CLAUDE.md(새), DEVLOG.md(새), 공용 푸터 메뉴가 들어간 전체 html.
 - 확인 못 한 것: 실제 프린터 인쇄(배경 그래픽·여백 없음 설정), 휴대폰 사파리 인쇄.
 - 고친 문제: 미리보기에서 아래쪽 메뉴가 줄글처럼 깨진 것은 build_flyer.py를 다시 돌린 뒤 site_chrome.py를 안 돌려서 메뉴 CSS가 빠졌던 것. 순서를 CLAUDE.md에 적어 둠.
+
+## 2026-12-12 (추가) 전단지 ↔ 관련 서비스 서로 잇기
+- 전단지 페이지: 고른 행사에 맞춰 '이 행사에 함께 쓰기 좋은 자료' 카드 3개 (성탄→성탄 퍼즐·성극 대본·성탄 말씀 뽑기, 송구영신→새해 말씀 뽑기·진행 가이드·카운트다운, 특새→통독 체크·달력·통독 꾸러미, 겨울성경학교→주일학교 퍼즐·활동지·암송 챌린지, 설→성경 퀴즈·통독 꾸러미·말씀카드 만들기). GA 이벤트 flyer_related.
+- 되돌아오는 링크: /christmas/, /christmas/puzzles.html, /verse/new-year/guide/, /reading/church/, /worksheet/ → /flyer/?e=행사.
+- 왜: 전단지를 만들러 온 교회 담당자가 몰랐던 무료 서비스를 이어서 쓰고, QR로 들어온 성도는 전단지까지 알게 해서 머무는 시간과 재방문을 늘리려고.

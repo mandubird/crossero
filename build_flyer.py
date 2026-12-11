@@ -56,6 +56,25 @@ EVENTS = [
            "contact": "○○교회가 온 가족의 새해를 축복합니다"}},
 ]
 
+# 행사별 '함께 쓰기 좋은 자료' (전단지를 만든 사람이 몰랐던 서비스로 이어지게)
+REL = {
+    "xmas": [("🧩", "성탄 성경 퍼즐", "가족·주일학교가 함께 푸는 성탄 낱말 퍼즐", "/christmas/puzzles.html"),
+             ("🎭", "성탄 성극 대본", "어린이·청년 발표회용 대본 13편", "/christmas/"),
+             ("⭐", "성탄 말씀 뽑기", "초청 손님께 드릴 성탄 말씀카드", "/verse/christmas/")],
+    "newyear": [("🎴", "새해 말씀 뽑기", "송구영신예배 말씀카드 뽑기와 인쇄", "/verse/new-year/"),
+                ("📋", "송구영신 진행 가이드", "예배 순서와 말씀카드 나누는 방법", "/verse/new-year/guide/"),
+                ("⏳", "새해 카운트다운", "자정 예배 화면에 띄우는 카운트다운", "/verse/new-year/countdown/")],
+    "dawn": [("✅", "성경 통독 체크", "새해 1독을 날마다 기록", "/reading/check/"),
+             ("📅", "말씀·통독 달력", "교회 이름을 넣은 2027 달력", "/reading/calendar/"),
+             ("⛪", "교회 새해 통독 꾸러미", "통독표·진도 벽보·참여표", "/reading/church/")],
+    "winter": [("🧩", "주일학교 성경 퍼즐", "저학년도 푸는 쉬운 퍼즐", "/teachers/sunday-school-puzzles.html"),
+               ("📝", "성경 활동지 만들기", "빈칸 채우기·단어 찾기 인쇄", "/worksheet/"),
+               ("🧠", "성경 암송 챌린지", "빈칸 가리기로 말씀 외우기", "/memorize/")],
+    "seol": [("❓", "성경 퀴즈", "명절에 온 가족이 함께 푸는 퀴즈", "/quiz/"),
+             ("⛪", "교회 새해 통독 꾸러미", "새해 1독을 교회가 함께", "/reading/church/"),
+             ("💌", "말씀카드 만들기", "부모님께 드릴 새해 축복 카드", "/cards/make/")],
+}
+
 PALETTES = [("xmas", "성탄 빨강", "#b3202a", "#1f6b45", "#fbf3ea"), ("navy", "밤하늘", "#16294f", "#c9a227", "#f4f1e8"),
             ("dawn", "새벽", "#4a2c6e", "#e9783a", "#fdf1e7"), ("winter", "겨울 하늘", "#1d6fb8", "#3aa6d8", "#eef7fd"),
             ("seol", "설빛", "#b8322a", "#24448f", "#fbf4ec"), ("olive", "올리브", "#3f6136", "#b88a2b", "#f3f1e6")]
@@ -182,7 +201,8 @@ JS_F = r"""
   function fillForm(){FIELDS.forEach(function(f){$('f_'+f).value=val(f);});$('f_church').value=S.church;
     $('flFormBox').style.display=cur().form?'':'none';$('flLogoBox').style.display=pass?'':'none';$('flLock').style.display=pass?'none':'';$('flPassOn').style.display=pass?'':'none';
     $('flQr').checked=S.qr;$('flForm').checked=S.form;$('flBrand').checked=!S.brand;$('flBrand').disabled=!pass;$('flFs').value=String(S.fs);
-    $('flQrInfo').textContent=cur().qrText;}
+    $('flQrInfo').textContent=cur().qrText;
+    $('flRel').innerHTML=(cur().rel||[]).map(function(r){return '<a class="r-card" href="'+r[3]+'" data-ga="flyer_related" data-ga-label="'+S.ev+'"><i>'+r[0]+'</i><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></a>';}).join('');}
   function palOf(k){for(var i=0;i<PAL.length;i++)if(PAL[i][0]===k)return PAL[i];return PAL[0];}
   function sheet(){
     var e=cur(),p=palOf(S.pal||e.pal),st=S.st,sz=SIZE[S.size];
@@ -279,7 +299,7 @@ def page():
                     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": desc}, br.faq_ld(faq))
     h = br.page_head(title, desc, PATH, ld, image=SITE + "/images/og/worksheet.png", extra_css=F_CSS)
     h = h.replace("</head>", '<style id="flPage"></style>\n</head>', 1)
-    data = {"events": [{k: e.get(k) for k in ("k", "name", "when", "until", "pal", "icon", "qrText", "f", "form")} for e in EVENTS],
+    data = {"events": [{k: e.get(k) for k in ("k", "name", "when", "until", "pal", "icon", "qrText", "f", "form")} | {"rel": REL[e["k"]]} for e in EVENTS],
             "palettes": [list(p) for p in PALETTES], "icons": ICONS}
     fld = lambda fid, lab, ph="", area=0: (f'<label class="fl-lab" for="f_{fid}">{lab}</label>' +
                                            (f'<textarea id="f_{fid}" rows="{area}" placeholder="{ph}"></textarea>' if area else f'<input id="f_{fid}" type="text" placeholder="{ph}" autocomplete="off">'))
@@ -317,6 +337,8 @@ def page():
 <div class="fl-side"><div class="fl-stage" id="flStage"><div class="fl-paper" id="flPaper"></div></div></div>
 </div>
 <div class="noprint">
+<h2 id="flRelH">이 행사에 함께 쓰기 좋은 자료</h2>
+<div class="r-grid" id="flRel"></div>
 <h2>지금 많이 만드는 교회 행사</h2>
 <p class="r-p">12월부터 2월까지는 교회 인쇄물이 가장 많은 때입니다. <b>성탄 축하의 밤</b>은 이웃 초청장으로, <b>송구영신예배</b>와 <b>신년 특별새벽기도회</b>는 주보 삽입 광고로, <b>겨울성경학교·수련회</b>는 학부모 안내와 신청서로, <b>설 가정예배 순서지</b>는 성도들이 집에 가져가 가족과 함께 쓰도록 나눠 주세요.</p>
 <p class="r-p">새해 준비를 함께 하려면 <a href="/reading/church/">교회 새해 통독 꾸러미</a>와 <a href="/reading/calendar/">말씀·통독 달력</a>, 송구영신예배 순서는 <a href="/verse/new-year/guide/">송구영신 진행 가이드</a>를 참고하세요. 공과 활동은 <a href="/worksheet/">성경 활동지 만들기</a>와 <a href="/teachers/">교사 허브</a>에 모여 있습니다.</p>

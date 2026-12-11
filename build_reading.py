@@ -532,6 +532,7 @@ def church_page():
 <a class="r-card" href="/reading/church/wall/" data-ga="reading_church_click" data-ga-label="wall"><i>🧱</i><b>② 진도 벽보</b><span>66권 전체 장 칸. 게시판에 붙이고 함께 읽은 장을 칠해 가요.</span></a>
 <a class="r-card" href="/reading/church/members/" data-ga="reading_church_click" data-ga-label="members"><i>📋</i><b>③ 성도 참여표</b><span>이름과 월별 체크칸. 소그룹이 서로 격려하며 써요.</span></a>
 <a class="r-card" href="/reading/calendar/" data-ga="reading_church_click" data-ga-label="calendar"><i>📅</i><b>④ 말씀·통독 달력</b><span>교회 이름과 사진을 넣은 2027 월별 달력.</span></a>
+<a class="r-card" href="/flyer/?e=dawn" data-ga="reading_church_click" data-ga-label="flyer"><i>🖨️</i><b>⑤ 신년 특새 전단지</b><span>신년 특별새벽기도회 주보 삽입 광고. 교회 이름만 바꿔 인쇄.</span></a>
 </div>
 <h2>광고·안내 문구 (복사해서 쓰세요)</h2>
 <div class="r-box"><b>주보에 한 줄</b><p class="r-p" id="ad1" style="margin:6px 0">{esc(AD_SHORT)}</p><button class="r-mini" type="button" data-copy="ad1">복사</button></div>

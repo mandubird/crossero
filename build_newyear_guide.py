@@ -224,6 +224,7 @@ def render():
 <div class="btnrow">
 <a href="/verse/#church-print" data-ga="nyguide_to_batch2">🖨️ 지금 카드 만들기</a>
 <a class="alt" href="/verse/" data-ga="nyguide_to_verse">📖 말씀카드 스튜디오</a>
+<a class="alt" href="/flyer/?e=newyear" data-ga="nyguide_to_flyer">🖨️ 송구영신 안내 전단지</a>
 </div>
 <p>묵상 안내문을 함께 나눠 주고 싶다면 해설이 있는 말씀 페이지도 활용해 보세요. <a href="/verse/jeremiah-29-11.html">예레미야 29:11</a>, <a href="/verse/joshua-1-9.html">여호수아 1:9</a>, <a href="/verse/isaiah-41-10.html">이사야 41:10</a> 같은 새해에 자주 뽑히는 구절의 해설을 읽어 볼 수 있습니다.</p>
 
