@@ -65,11 +65,14 @@ def season_banner():
     # 2027 성경 통독 카드: 송구영신 준비 기간부터 새해 2월까지 함께 보여 준다
     cards += ('<a class="vsb-c" style="--g:linear-gradient(135deg,#17653a,#1f8a4c)" href="/reading/calendar/" data-ga="verse_to_season" data-ga-label="calendar" data-s="2027 교회 달력" data-f="1123" data-t="228">'
               '<em>새해 달력</em><i>🗓️</i><b>2027 교회 달력</b><span>사진·말씀·교회 이름 · A4 인쇄</span></a>')
+    # 교회 행사 전단지: 성탄 초청부터 설 가정예배(2/7)까지
+    cards += ('<a class="vsb-c" style="--g:linear-gradient(135deg,#4a2c6e,#b3202a)" href="/flyer/" data-ga="verse_to_season" data-ga-label="flyer" data-s="교회 행사 전단지" data-f="1115" data-t="207">'
+              '<em>교회 인쇄</em><i>🖨️</i><b>행사 전단지</b><span>성탄·송구영신·특새 · 글자만 바꿔 인쇄</span></a>')
     js =("<script>(function(){var K=new Date(Date.now()+((new Date().getTimezoneOffset()+540)*60000)),md=(K.getMonth()+1)*100+K.getDate();"
           "[].forEach.call(document.querySelectorAll('.vsb:not([data-d])'),function(b){b.setAttribute('data-d','1');var cs=[].slice.call(b.querySelectorAll('.vsb-c')),on=[],off=[];"
           "cs.forEach(function(c){var f=+c.dataset.f,t=+c.dataset.t,inn=f<=t?(md>=f&&md<=t):(md>=f||md<=t);(inn?on:off).push(c);});"
           "var row=b.querySelector('.vsb-row'),h=b.querySelector('.vsb-h');"
-          "if(on.length){off.forEach(function(c){c.style.display='none';});row.style.gridTemplateColumns='repeat('+on.length+',1fr)';row.style.maxWidth=on.length<3?(on.length*250)+'px':'';row.style.margin='0 auto';"
+          "if(on.length){off.forEach(function(c){c.style.display='none';});row.style.gridTemplateColumns='repeat('+(on.length>3&&innerWidth<560?2:on.length)+',1fr)';row.style.maxWidth=on.length<3?(on.length*250)+'px':'';row.style.margin='0 auto';"
           "on.sort(function(a,b2){var d=function(c){var t=+c.dataset.t,m=md,e=(Math.floor(t/100)-1)*31+t%100,n=(Math.floor(m/100)-1)*31+m%100;return (e-n+372)%372;};return d(a)-d(b2);});on.forEach(function(c){row.appendChild(c);});"
           "if(h)h.innerHTML='🎄 지금 쓰기 좋은 절기 말씀 뽑기 <span>교회 행사에 바로 쓰세요</span>';}"
           "else{row.style.display='none';if(h)h.style.display='none';}"

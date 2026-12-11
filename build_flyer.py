@@ -180,7 +180,7 @@ JS_F = r"""
   $('flPal').innerHTML=PAL.map(function(p){return '<button type="button" data-pal="'+p[0]+'" title="'+esc(p[1])+'" aria-label="'+esc(p[1])+'" style="background:linear-gradient(135deg,'+p[2]+' 50%,'+p[3]+' 50%)"></button>';}).join('');
   function pressed(sel,attr,v){[].forEach.call(document.querySelectorAll(sel),function(b){b.setAttribute('aria-pressed',b.getAttribute(attr)===v?'true':'false');});}
   function fillForm(){FIELDS.forEach(function(f){$('f_'+f).value=val(f);});$('f_church').value=S.church;
-    $('flFormBox').style.display=cur().form?'':'none';$('flLogoBox').style.display=pass?'':'none';$('flLock').style.display=pass?'none':'';
+    $('flFormBox').style.display=cur().form?'':'none';$('flLogoBox').style.display=pass?'':'none';$('flLock').style.display=pass?'none':'';$('flPassOn').style.display=pass?'':'none';
     $('flQr').checked=S.qr;$('flForm').checked=S.form;$('flBrand').checked=!S.brand;$('flBrand').disabled=!pass;$('flFs').value=String(S.fs);
     $('flQrInfo').textContent=cur().qrText;}
   function palOf(k){for(var i=0;i<PAL.length;i++)if(PAL[i][0]===k)return PAL[i];return PAL[0];}
@@ -309,6 +309,7 @@ def page():
 <label><input type="checkbox" id="flBrand"> 아래쪽 ‘십자가로세로’ 표시 숨기기 (이용권)</label>
 </div>
 <div id="flLogoBox"><label class="fl-lab" for="flLogo">교회 로고 (이용권)</label><input type="file" id="flLogo" accept="image/*"> <button class="r-mini" type="button" id="flLogoDel">로고 빼기</button></div>
+<div class="fl-note" id="flPassOn" style="display:none;color:#1f7a3a;font-weight:700">🎫 이용권 사용 중이에요. 교회 로고 넣기와 아래쪽 표시 숨기기를 쓸 수 있어요.</div>
 <div class="fl-lock" id="flLock">🔒 <b>교회 로고 넣기</b>와 <b>아래쪽 표시 숨기기</b>는 <a href="/support.html#pass">이용권</a> 기능이에요. 나머지는 모두 무료로 쓸 수 있어요.</div>
 <button class="r-btn main" type="button" id="flPrint" data-ga="flyer_print_click" style="width:100%;margin-top:12px">🖨️ 인쇄하기 · PDF 저장</button>
 <p class="fl-note">인쇄 창에서 <b>배경 그래픽 켜기</b>, 여백 <b>없음</b>, 배율 <b>100%</b>로 맞춰 주세요. 주보 삽입용은 A4 가로로 두 장이 나오니 가운데 점선을 따라 자르세요.</p>

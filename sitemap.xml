@@ -881,15 +881,6 @@
   </url>
   <!-- CARDMAKE-END -->
 
-  <!-- VERSE-START -->
-  <url>
-    <loc>https://crossero.com/verse/</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- VERSE-END -->
-
   <!-- SEASON-START -->
   <url>
     <loc>https://crossero.com/verse/new-year/</loc>
@@ -3190,14 +3181,14 @@
   </url>
   <!-- BIBLE-END -->
 
-  <!-- TODAY-START -->
+  <!-- FLYER-START -->
   <url>
-    <loc>https://crossero.com/today/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>daily</changefreq>
+    <loc>https://crossero.com/flyer/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- TODAY-END -->
+  <!-- FLYER-END -->
 
   <!-- TEACH-START -->
   <url>
@@ -3238,12 +3229,21 @@
   </url>
   <!-- TEACH-END -->
 
-  <!-- FLYER-START -->
+  <!-- TODAY-START -->
   <url>
-    <loc>https://crossero.com/flyer/</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://crossero.com/today/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- FLYER-END -->
+  <!-- TODAY-END -->
+
+  <!-- VERSE-START -->
+  <url>
+    <loc>https://crossero.com/verse/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- VERSE-END -->
 </urlset>
