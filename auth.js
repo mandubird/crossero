@@ -155,11 +155,13 @@ const VALID_CODES_M1 = [
 
 // 6개월권·1년권: 발급한 코드만 아래에 적는다. 이용 기간은 '입력한 날'이 아니라 '발급일'부터 계산한다.
 // 형식: "CRS-H6-XXXX": "YYYY-MM-DD",  // [발송] 이름   (1년권은 CRS-Y1-XXXX)
+// 성탄~설 절기팩은 CRS-S1-XXXX (발급일과 상관없이 LONG_PASS의 until 날짜까지)
 const ISSUED_LONG_CODES = {
 };
 const LONG_PASS = {
   "CRS-H6-": { days: 180, name: "6개월 이용권" },
   "CRS-Y1-": { days: 365, name: "1년 이용권" },
+  "CRS-S1-": { until: "2027-02-08", name: "성탄~설 교회 절기팩" }, // 끝나는 날이 정해진 절기팩 (/church-pack/)
 };
 
 /**
@@ -195,7 +197,8 @@ function checkDonationCode(inputCode) {
     else if (Object.prototype.hasOwnProperty.call(ISSUED_LONG_CODES, inputCode) && LONG_PASS[inputCode.slice(0, 7)]) {
         const plan = LONG_PASS[inputCode.slice(0, 7)];
         const issued = new Date(ISSUED_LONG_CODES[inputCode] + "T00:00:00+09:00").getTime();
-        const end = issued + (plan.days + 1) * 86400000; // 마지막 날 자정까지
+        const end = plan.until ? new Date(plan.until + "T00:00:00+09:00").getTime() + 86400000 // 절기팩: 정해진 날 자정까지
+                                : issued + (plan.days + 1) * 86400000; // 마지막 날 자정까지
         if (now.getTime() >= end) {
             alert("이용 기간이 끝난 코드입니다.");
             return;
