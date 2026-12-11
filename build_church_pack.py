@@ -24,7 +24,7 @@ PACK_UNTIL = "2027-02-08"     # auth.js LONG_PASS["CRS-S1-"].until 과 같게
 PACK_UNTIL_TEXT = "2027년 2월 8일"
 BUY_MODE = "form"        # "form" | "link"
 BUY_URL = ""             # BUY_MODE="link" 일 때 결제 링크
-BANK = "(은행 확인 중) 3333-07-4278336"        # 이용권 전용 사업자 계좌. 비어 있으면 '준비 중'. support.html 의 PASS-BANK 와 같게
+BANK = "카카오뱅크 3333-07-4278336"        # 이용권 전용 사업자 계좌. 비어 있으면 '준비 중'. support.html 의 PASS-BANK 와 같게
 BANK_NAME = "블루루반"   # 예금주. support.html 의 PASS-HOLDER 와 같게
 FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd_w7HK6uMB-YDdt2__kDFixHxtrgnfzgVp70wnIht6C1a7mQ/viewform"
 # 기존 이용권 (support.html 가격표와 같게)
@@ -110,8 +110,8 @@ def seller_html():
         return (f'<div class="r-box cp-legal"><b>판매자 정보</b><p>{info} · '
                 '<a href="https://www.ftc.go.kr/www/bizCommList.do?key=5375" target="_blank" rel="noopener">사업자정보 확인</a></p>'
                 f'<b>환불 규정</b><p>{esc(REFUND)}</p></div>')
-    return ('<div class="r-warn cp-legal">🛠️ <b>판매자 정보 준비 중</b> · 공개 전에 이 자리에 판매자 정보(상호, 대표자, 사업자등록번호, '
-            '통신판매업 신고번호, 주소, 연락처)와 환불 규정이 들어갑니다.</div>')
+    # 2026-12-12 만두 결정: 사업자 정보 표시는 지금은 하지 않음(수익이 늘면 다시 검토). 비어 있으면 아무것도 안 보임.
+    return ''
 
 
 def buy_html():
