@@ -2,6 +2,22 @@
 
 새 기록을 위에 추가한다. 형식: 날짜 · 무엇을 · 왜 · 바꾼 파일.
 
+## 2026-12-12 · 절기 쇼츠 생성기(generate_season.py)와 업로드 자동화 시험 — shorts-autoupload 브랜치
+- 무엇을: youtube_shorts_generator/generate_season.py + season_sets.json(새). 성탄 2편(동방박사 예물, 목자들이 받은 표적)·새해 말씀 1편, 각 20초.
+  shorts_lib.py는 글꼴만 바꿈(CROSSERO_FONT 환경변수가 있으면 그 한글 폰트, 없으면 맥 기본 애플고딕 그대로).
+- 왜: 십자가로세로 채널 Shorts 28일 '계속 시청' 15.8%(11/13~12/10, 조회 1.2천). 기존 퀴즈 쇼츠는 첫 3초가 안내 화면이고 31초.
+  오호아재에서 '첫 1초에 목표가 보이는 퀴즈'가 계속 시청 50% 안팎으로 가장 좋았던 것을 반영해
+  0초부터 1번 문제+타이머, 문제당 4초+정답 1.5초, '몇 개 맞혔어요? 댓글로 0~3'으로 끝냄. 째깍·딩 소리는 직접 합성(저작권 없음).
+  정답 화면에 구절 위치(개역한글)를 보여 주고, 문제는 data/bible 개역한글 본문으로 확인함.
+- 링크: 성탄 퍼즐(/christmas/puzzles.html), 성탄 성극 대본(/christmas/), 새해 말씀 뽑기(/verse/new-year/).
+- 유튜브 채널: 같은 구글 계정(만두 Chrome) 안의 브랜드 채널 '십자가로세로'(@십자가로세로). Studio 오른쪽 위 프로필 → 계정 전환으로 로그인 없이 바뀜.
+  오호아재·테라스페이스는 다른 채널이니 올리기 전에 왼쪽 위 채널 이름을 꼭 확인.
+- 자동화로 알게 된 것: Studio 업로드 창에 숨은 파일 입력칸이 있어 Claude in Chrome이 파일을 넣을 수 있음(한 번에 3.8MB 이하, 20초 영상은 약 0.5MB).
+  예약 공개 영상에는 공개 전 댓글을 달 수 없어 고정댓글은 공개 시각 이후에 달아야 함.
+- 다시 만들 때(맥): cd youtube_shorts_generator && python3 generate_season.py  → output/season/<id>.mp4, <id>_meta.txt(제목·설명·태그·고정댓글·예약 시간)
+  리눅스: CROSSERO_FONT=/경로/Pretendard-ExtraBold.otf python3 generate_season.py
+- 바꾼 파일: youtube_shorts_generator/generate_season.py(새), season_sets.json(새), shorts_lib.py(글꼴), CLAUDE.md, DEVLOG.md. 사이트 페이지는 안 바꿈.
+
 ## 2026-12-12 · 교회 행사 전단지 만들기(/flyer/) 공개
 - 무엇을: 교회 행사를 고르고 글자만 바꿔 인쇄하는 전단지 도구. 성탄 축하·초청, 송구영신예배, 신년 특별새벽기도회, 겨울성경학교·수련회(신청서 절취선), 설 가정예배 순서지. 디자인 3종, 색 6가지, A4·A5 두 장(주보 삽입)·B4.
 - 왜: 12월~2월은 교회 인쇄물이 가장 많은 때. 교회 담당자·교사가 매번 디자인을 새로 하지 않게 돕고, QR로 퍼즐·말씀 뽑기·통독으로 사람을 모으고, 로고·표시 숨기기는 이용권으로 연결.

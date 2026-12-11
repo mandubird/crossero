@@ -23,3 +23,9 @@
 - 생성: `python3 build_newyear_service.py && python3 site_chrome.py`. 내용은 newyear_service_data.py (kind: order 예배 순서 / reading 개역한글 낭독 / confess 고백문 / skit 스킷, 상상 대사는 True 표시 → ✱).
 - 성탄 성극(/christmas/, build_christmas.py, build_dictionary.py가 생성)과 같은 형식과 CSS를 씀. 찬송 번호는 확인한 것만 적기.
 - 성경 지도 이미지 확대는 /map-zoom.js (img.zoomable). build_map_page.py, build_routes.py에서 불러옴.
+
+## 유튜브 쇼츠 (youtube_shorts_generator/)
+- 절기 쇼츠: `generate_season.py` + `season_sets.json`(문제, 제목·설명·태그·고정댓글·예약 시간). 0초부터 문제가 보이는 20초 퀴즈. 자세한 이유는 DEVLOG 2026-12-12.
+- 퍼즐 퀴즈 쇼츠: `generate_batch.py`(주 3편, shorts_state.json은 만두 맥에만 있음).
+- 채널: 만두 Chrome의 구글 계정 안 브랜드 채널 '십자가로세로'. 오호아재·테라스페이스와 채널이 다르니 업로드 전 채널 이름 확인.
+- 예약 공개 영상은 공개 전 댓글이 막혀 있어서 고정댓글은 공개 후에 단다.

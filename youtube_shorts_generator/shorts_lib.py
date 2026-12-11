@@ -28,8 +28,16 @@ GOLD = "#ffd43b"
 BLUE = "#0073e6"
 
 
+def _font_path():
+    """맥은 기본 애플고딕. 다른 컴퓨터(리눅스 클라우드 등)는 CROSSERO_FONT 환경변수의 한글 폰트를 쓴다."""
+    env = os.environ.get("CROSSERO_FONT")
+    if env and os.path.exists(env):
+        return env
+    return FONT_PATH
+
+
 def get_font(size):
-    return ImageFont.truetype(FONT_PATH, size)
+    return ImageFont.truetype(_font_path(), size)
 
 
 def load_quiz(quiz_id):
