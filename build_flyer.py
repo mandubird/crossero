@@ -330,7 +330,7 @@ def page():
 </div>
 <div id="flLogoBox"><label class="fl-lab" for="flLogo">교회 로고 (이용권)</label><input type="file" id="flLogo" accept="image/*"> <button class="r-mini" type="button" id="flLogoDel">로고 빼기</button></div>
 <div class="fl-note" id="flPassOn" style="display:none;color:#1f7a3a;font-weight:700">🎫 이용권 사용 중이에요. 교회 로고 넣기와 아래쪽 표시 숨기기를 쓸 수 있어요.</div>
-<div class="fl-lock" id="flLock">🔒 <b>교회 로고 넣기</b>와 <b>아래쪽 표시 숨기기</b>는 <a href="/support.html#pass">이용권</a> 기능이에요. 나머지는 모두 무료로 쓸 수 있어요.</div>
+<div class="fl-lock" id="flLock">🔒 <b>교회 로고 넣기</b>와 <b>아래쪽 표시 숨기기</b>는 <a href="/support.html#pass">이용권</a> 기능이에요. 나머지는 모두 무료로 쓸 수 있어요. 성탄부터 설까지 쓰는 <a href="/church-pack/" data-ga="church_pack_link" data-ga-label="flyer">교회 절기팩(5,000원)</a>도 있어요.</div>
 <button class="r-btn main" type="button" id="flPrint" data-ga="flyer_print_click" style="width:100%;margin-top:12px">🖨️ 인쇄하기 · PDF 저장</button>
 <p class="fl-note">인쇄 창에서 <b>배경 그래픽 켜기</b>, 여백 <b>없음</b>, 배율 <b>100%</b>로 맞춰 주세요. 주보 삽입용은 A4 가로로 두 장이 나오니 가운데 점선을 따라 자르세요.</p>
 </div>
