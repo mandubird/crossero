@@ -12,7 +12,7 @@
     '.mz-bar span{flex:1}' +
     '.mz-bar button{min-width:44px;min-height:44px;border:0;border-radius:22px;background:rgba(255,255,255,.16);color:#fff;font-size:20px;font-family:inherit;cursor:pointer}' +
     '.mz-sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;display:flex}' +
-    '.mz-sc img{margin:auto;display:block;max-width:none;height:auto;user-select:none;-webkit-user-drag:none}';
+    '.mz-sc img{flex:none;margin:auto;display:block;max-width:none!important;max-height:none!important;height:auto;user-select:none;-webkit-user-drag:none}';
   document.head.appendChild(css);
 
   var ov, sc, im, base = 1, scale = 1, opened = false;
