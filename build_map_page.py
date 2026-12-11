@@ -64,7 +64,7 @@ def render_map(GEO, BY_SLUG, head, esc, FOOTER, SITE):
     out.append('<h1>성경 지도</h1><div class="sub">성경 속 지명이 지금은 어디에 있을까요?</div>')
     out.append('<div class="summary">핀을 누르면 그 지명의 오늘의 위치와 사진, 성경사전 항목으로 이동하는 링크를 볼 수 있습니다. '
                '위치는 학자들의 식별을 모은 OpenBible.info 성경 지오코딩 데이터(CC BY 4.0)를 바탕으로 하며, 일부는 학설에 따라 달라질 수 있습니다.</div>')
-    out.append('<figure style="margin:14px 0"><img src="/images/maps/bible-map-overview.png" width="1200" height="630" alt="성경 속 지명 지도 - 예루살렘, 베들레헴, 갈릴리 바다, 여리고 등 오늘의 위치" style="width:100%;height:auto;border-radius:14px;display:block"></figure>')
+    out.append('<figure style="margin:14px 0"><img class="zoomable" src="/images/maps/bible-map-overview.png" width="1200" height="630" alt="성경 속 지명 지도 - 예루살렘, 베들레헴, 갈릴리 바다, 여리고 등 오늘의 위치" style="width:100%;height:auto;border-radius:14px;display:block"></figure><script src="/map-zoom.js" defer></script>')
     out.append('<div class="dsearch" style="margin:12px 0 4px"><input id="mq" type="search" placeholder="🔍 지명 찾기 (예: 예루살렘, 갈릴리, 에베소)" autocomplete="off" style="width:100%;box-sizing:border-box;padding:13px 16px;font-size:16px;border:2px solid #cfe0f7;border-radius:14px;font-family:inherit"><div class="dres" id="mres"></div></div>')
     out.append('<div><button class="mbtn" data-v="holy">이스라엘 지역</button><button class="mbtn" data-v="all">전체 보기</button></div>')
     out.append('<div id="bmap" role="application" aria-label="성경 지명 지도"></div>')
@@ -196,6 +196,7 @@ def write_llms(ENTRIES, GEO, SITE):
 - [송구영신 카운트다운]({SITE}/verse/new-year/countdown/): 12월 31일 예배 화면용 새해 카운트다운과 새해 말씀 뽑기 연결
 - [새해 말씀 뽑기]({SITE}/verse/new-year/): 새해·송구영신에 맞는 구절을 뽑아 카드로 저장·인쇄
 - [송구영신 진행 가이드]({SITE}/verse/new-year/guide/): 송구영신예배에서 새해 말씀 뽑기를 진행하는 순서와 준비
+- [송구영신·신년 예배 순서와 대본]({SITE}/newyear/): 송구영신예배·신년감사예배·가정 신년예배 순서 예시, 시편 90편·예레미야애가 3장·이사야 43장·요한계시록 21장 낭독 대본, 감사·결단 고백문, 3~4분 송구영신 스킷 대본, 무료 인쇄
 - [말씀카드 갤러리]({SITE}/cards/): 새해·성탄·위로 등 성경 구절 카드 이미지 샘플
 - [성경공부 가이드]({SITE}/guide/): 성경 읽기, 소그룹, 주일학교, 교회 행사 실용 안내 글
 - [말씀 뽑기, 해도 될까요?]({SITE}/guide/bible-verse-drawing-guide/): 말씀 뽑기를 문맥과 함께 건강하게 쓰는 법

@@ -118,7 +118,7 @@ def render_route(r, head, FOOTER, SITE, BY_SLUG):
     out.append(f'<div class="crumb"><a href="/">홈</a> › <a href="/dictionary/">성경사전</a> › <a href="/dictionary/map/">성경 지도</a> › {_esc(r["short"])}</div>')
     out.append(f'<h1>{_esc(r["name"])}</h1><div class="sub">{_esc(r["ref"])} · {_esc(r["when"])}</div>')
     out.append(f'<div class="summary">{_esc(r["intro"])}</div>')
-    out.append(f'<figure style="margin:14px 0"><img src="/images/maps/{r["slug"]}.png" width="1200" height="630" alt="{_esc(r["name"])} 경로 지도 - {_esc(r["ref"])}" style="width:100%;height:auto;border-radius:14px;display:block"></figure>')
+    out.append(f'<figure style="margin:14px 0"><img class="zoomable" src="/images/maps/{r["slug"]}.png" width="1200" height="630" alt="{_esc(r["name"])} 경로 지도 - {_esc(r["ref"])}" style="width:100%;height:auto;border-radius:14px;display:block"></figure><script src="/map-zoom.js" defer></script>')
     out.append('<div id="bmap" role="application" aria-label="바울의 여행 경로 지도(확대·이동 가능)"></div>')
     out.append('<div style="font-size:12px;color:#7b8794">선은 방문 순서를 잇는 개략적인 경로입니다. 지도 © <a href="https://www.openstreetmap.org/copyright" rel="noopener nofollow">OpenStreetMap</a> 기여자 · 위치 데이터 <a href="https://github.com/openbibleinfo/Bible-Geocoding-Data" rel="noopener nofollow">OpenBible.info</a> CC BY 4.0</div>')
     if r["group"] == "paul":
