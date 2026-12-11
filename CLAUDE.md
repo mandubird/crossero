@@ -19,6 +19,13 @@
 - build_dictionary.py나 build_reading.py를 다시 돌리면 많은 페이지의 날짜(JSON-LD)만 바뀜. 의도한 페이지만 남기고 나머지는 되돌린 뒤 site_chrome.py를 마지막에 실행.
 - 다음 후보: 2월 말 사순절·고난주간 특새·부활절(2027-03-28) 행사 추가, 카톡 공유용 이미지 저장, 이용권 전용 디자인 추가.
 
+## 성탄 성극 대본 (/christmas/) — 2026-12-12 19편으로 늘림 (브랜치 feat-christmas-plays-2026)
+- 내용: christmas_data.py SCRIPTS(대본), FILTER(slug → 대상 목록, 최소·최대 인원 = 허브의 '우리 부서에 맞는 대본 찾기'), NEW_2026(NEW 표시). 새 대본을 넣으면 FILTER에도 한 줄 꼭 넣는다(없으면 빌드 오류).
+- 대상 태그는 5개로 고정: 유치부 / 유년부(초1~3) / 초등부(초4~6) / 청소년(중고등부) / 청년·장년.
+- 다시 만들기: build_christmas.render_all만 돌리면 된다(build_dictionary 전체를 돌리면 다른 페이지 날짜가 바뀜). 예: build_dictionary를 import해 head·esc·FOOTER·SITE·OUT·BY_SLUG를 넘겨 render_all 호출 → python3 site_chrome.py.
+- 저작권 원칙: 다른 교회·작가·방송·출판 대본은 원문도, 장면 순서를 그대로 따른 각색도 올리지 않는다. 쓸 수 있는 것은 성경 본문(개역한글), 저작권이 끝난 원작(예: 안데르센 1845, 헨리 반 다이크 1895)의 줄거리를 바탕으로 새로 쓴 글, 역사 기록(1818 '고요한 밤')뿐. 찬양 가사는 옛 찬송 제목만 적고 최근 곡 가사는 싣지 않는다.
+- 숫자 '19편'이 들어간 곳: build_christmas(자동), build_season, build_church_pack, build_newyear_service, build_flyer, build_map_page(llms.txt)와 그 결과 html. 대본 수가 바뀌면 같이 고친다.
+
 ## 송구영신·신년 예배 자료 (/newyear/)
 - 생성: `python3 build_newyear_service.py && python3 site_chrome.py`. 내용은 newyear_service_data.py (kind: order 예배 순서 / reading 개역한글 낭독 / confess 고백문 / skit 스킷, 상상 대사는 True 표시 → ✱).
 - 성탄 성극(/christmas/, build_christmas.py, build_dictionary.py가 생성)과 같은 형식과 CSS를 씀. 찬송 번호는 확인한 것만 적기.

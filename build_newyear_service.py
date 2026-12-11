@@ -100,7 +100,7 @@ def render_hub():
                '<a class="card" href="/verse/new-year/"><b>🎴 새해 말씀 뽑기</b><span>말씀카드 뽑기와 인쇄</span></a>'
                '<a class="card" href="/verse/new-year/countdown/"><b>⏳ 송구영신 카운트다운</b><span>자정 예배 화면용</span></a>'
                '<a class="card" href="/reading/church/"><b>⛪ 교회 새해 통독 꾸러미</b><span>통독표·진도 벽보·참여표</span></a>'
-               '<a class="card" href="/christmas/"><b>🎭 성탄 성극 대본</b><span>13편</span></a></div>')
+               '<a class="card" href="/christmas/"><b>🎭 성탄 성극 대본</b><span>19편</span></a></div>')
     out.append(faq_html(HUB_FAQ))
     out.append("</main>")
     out.append(tail())
