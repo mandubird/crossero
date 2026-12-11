@@ -31,3 +31,10 @@
 - BUY_MODE "form"(기본) / "link"(BUY_URL 결제 링크). SELLER(사업자 정보)·REFUND가 비어 있으면 판매자 정보 칸은 안 보인다. 2026-12-12 만두 결정: 사업자 정보 표시는 지금은 하지 않고 수익이 늘면 다시 검토(전자상거래법 제10조 첫 화면 표시 의무와 매출 기준 없음은 안내함). 넣을 때는 별도 사업용 전화·이메일을 검토.
 - 실제 구매 금액은 1천~3천원대(2026-02~12 신청서). 사업자등록·통신판매업 신고가 된 사업자(블루루반)가 있음(2026-12-12 만두). 사업자 세부 정보는 이 공개 저장소에 적지 않는다. 결제 서비스 가입·약관 동의는 대표자 본인이 한다.
 - 계좌: 이용권은 사업자(블루루반) 계좌(support.html의 <!--PASS-BANK--> <!--PASS-HOLDER--> 와 build_church_pack.BANK/BANK_NAME, BANK_NAME = 실제 예금주 표시. 구글 신청서 설명의 입금 계좌와 같게), 후원은 김민규 계좌(대가 없음). 1일권은 인쇄 10회. 구글 신청서(편집은 만두 계정)에 절기팩 항목 있음.
+
+## 네이버 블로그 붙여넣기 도우미 (/naver-draft/) — 2026-12-12 미리보기(브랜치 feat/naver-draft-helper, main 미반영)
+- 생성: `python3 build_naver_draft.py` → `naver-draft/<날짜-주제>/index.html`. 글 추가는 POSTS에 한 항목(블록: ('text', html) / ('img', 경로, 설명)).
+- 왜: 네이버 블로그는 글쓰기 API가 없고(2020-05 종료) 약관상 자동 게시 금지. 통째 복사는 사진이 빠짐. 그래서 '다음 복사'(스페이스바)로 제목→글→사진→…→태그를 하나씩 클립보드에 넣고, 만두가 네이버에서 Cmd+V·발행을 직접 함. 이 페이지는 네이버 화면을 건드리지 않음.
+- 검색 제외(noindex,nofollow), 사이트 어디에도 링크하지 않음, sitemap에 넣지 않음. `<nav class="nav">`가 없어 site_chrome.py가 건드리지 않음.
+- 링크는 utm_source=naver_blog&utm_campaign=<주제>. 네이버 글은 티스토리 글(blog_drafts/)을 그대로 쓰지 말고 새로 쓸 것(중복 문서).
+- 새 캡처 사진은 naver-draft/<slug>/01.png처럼 넣고 블록에 '01.png'로 적음. 조사 근거: github.com/mandubird/mandu-plans plans/naver-blog-automation/
