@@ -16,6 +16,7 @@
 - 허브 /christmas/: 대상(유치부·유년부·초등부·중고등부·청년장년)·인원·시간 버튼으로 맞는 대본만 남기는 찾기 상자(GA 이벤트 christmas_finder), 새 대본 NEW 표시, 연령 묶음에 새 대본 넣음, FAQ에 원작 안내·찾기 안내 추가.
 - 숫자 13편 → 19편: 성탄 퍼즐·말씀 뽑기·전단지·절기팩·송구영신 페이지 카드, llms.txt. sitemap에 새 6쪽.
 - 바꾼 파일: christmas_data.py, build_christmas.py, christmas/*.html(새 6쪽 포함), build_season.py, build_church_pack.py, build_newyear_service.py, build_flyer.py, build_map_page.py, verse/christmas/index.html, flyer/index.html, church-pack/index.html, newyear/index.html, llms.txt, sitemap.xml, CLAUDE.md.
+- 미리보기 브랜치 이름을 feat-xmas-plays로 바꿈: feat-christmas-plays-2026은 Vercel 미리보기 주소가 63자를 넘어 줄어든 주소가 따로 만들어져서, 짐작한 주소가 열리지 않았음.
 - 확인 못 한 것: 실제 인쇄 모양, 배역 이름표 PDF(props/nametags.pdf)에는 새 6편 배역이 아직 없음(gen_christmas_props.py로 다시 만들어야 함).
 
 ## 2026-12-12 성탄~설 교회 절기팩 5,000원 (/church-pack/) — 2026-12-12 main에 합쳐 공개 (만두 '절기팩 올려줘')

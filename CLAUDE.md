@@ -4,6 +4,8 @@
 매일 GitHub Action(daily-publish.yml, 파이썬 3.12)이 예약된 퍼즐 글을 발행하고 교사 허브·오늘의 말씀·공용 메뉴를 다시 만든다.
 공용 메뉴·푸터를 바꾸면 `python3 site_chrome.py`로 모든 페이지에 적용한다. 레이아웃 폭 규칙은 DESIGN_RULES.md.
 
+미리보기용 브랜치 이름은 짧게(20자 이하) 짓는다. Vercel 미리보기 주소 crossero-git-<브랜치>-daniel-kims-projects-88cea75e.vercel.app 이 63자를 넘으면 다른 주소로 줄어들어 이 규칙대로 만든 링크가 열리지 않는다.
+
 개발 기록은 DEVLOG.md 에 날짜별로 남긴다(무엇을, 왜, 어디를 바꿨는지). 다른 Claude 창·AI 도구도 이 두 파일을 먼저 읽는다.
 
 ## 교회 행사 전단지 만들기 (/flyer/) — 2026-12-12 공개
