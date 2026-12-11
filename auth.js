@@ -175,10 +175,10 @@ function checkDonationCode(inputCode) {
 
     // [수정] 마스터 코드는 제거하고 리스트 기반으로만 검증합니다.
 
-    // 1. 1일권 (24시간, 5회 인쇄)
+    // 1. 1일권 (24시간, 10회 인쇄)
     if (VALID_CODES_D1.includes(inputCode)) {
         expiryDate.setHours(now.getHours() + 24);
-        printCount = 5;
+        printCount = 10;
         typeName = "1일 이용권";
     }
     // 2. 7일권 (7일, 30회 인쇄) - 누락되었던 D7 리스트 검증 추가

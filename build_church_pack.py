@@ -24,11 +24,11 @@ PACK_UNTIL = "2027-02-08"     # auth.js LONG_PASS["CRS-S1-"].until 과 같게
 PACK_UNTIL_TEXT = "2027년 2월 8일"
 BUY_MODE = "form"        # "form" | "link"
 BUY_URL = ""             # BUY_MODE="link" 일 때 결제 링크
-BANK = "카카오뱅크 3333-03-3216140"   # support.html 과 같게
-BANK_NAME = "김민규"
+BANK = ""        # 이용권 전용 사업자 계좌 (블루 명의). 비어 있으면 '준비 중'. support.html 의 PASS-BANK 와 같게
+BANK_NAME = ""   # 예금주. support.html 의 PASS-HOLDER 와 같게
 FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd_w7HK6uMB-YDdt2__kDFixHxtrgnfzgVp70wnIht6C1a7mQ/viewform"
 # 기존 이용권 (support.html 가격표와 같게)
-PASSES = [("24시간", "1,000원", "인쇄 5회"), ("7일", "2,000원", "인쇄 30회"), ("1개월", "3,000원", "인쇄 100회"),
+PASSES = [("24시간", "1,000원", "인쇄 10회"), ("7일", "2,000원", "인쇄 30회"), ("1개월", "3,000원", "인쇄 100회"),
           ("6개월", "10,000원", "무제한"), ("1년", "20,000원", "무제한")]
 # 판매를 열기 전에 채운다. 하나라도 비어 있으면 페이지에 '판매 준비 중' 안내가 나온다.
 SELLER = {"상호": "", "대표자": "", "사업자등록번호": "", "통신판매업 신고번호": "", "주소": "", "전화": "", "이메일": ""}
@@ -121,7 +121,7 @@ def buy_html():
                f'data-ga-label="link">{esc(PACK_NAME)} 구매하기 · {price}</a>'
                '<p class="r-note">결제가 끝나면 이용 코드를 이메일로 보내 드려요.</p>')
     else:
-        how = (f'<ol class="cp-steps"><li><b>입금</b><span>{esc(BANK)} ({esc(BANK_NAME)})</span></li>'
+        how = (f'<ol class="cp-steps"><li><b>입금</b><span>{(esc(BANK) + " (" + esc(BANK_NAME) + ")") if BANK else "이용권 전용 사업자 계좌 준비 중 (공개 전에 들어갑니다)"}</span></li>'
                f'<li><b>신청서 쓰기</b><span>이용권 종류에서 <b>{esc(PACK_NAME)}</b>을 골라 주세요</span>'
                f'<a class="r-btn main cp-buy" href="{FORM_URL}" target="_blank" rel="noopener" data-ga="church_pack_buy" data-ga-label="form">🎫 신청서 쓰기 →</a></li>'
                '<li><b>코드 받기</b><span>입금을 확인하면 이메일로 이용 코드를 보내 드려요. <a href="/support.html#code-section">코드 넣는 곳</a></span></li></ol>')
