@@ -189,7 +189,7 @@ JS_F = r"""
     var top='<div class="fl-church">'+logo+'<span>'+church+'</span></div>';
     var icon='<div class="fl-icon">'+ICON[e.icon]+'</div>';
     var kick=val('kicker')?'<div class="fl-kicker">'+esc(val('kicker'))+'</div>':'';
-    var title='<h2 class="fl-title">'+nl(val('title'))+'</h2>';
+    var title='<div class="fl-title" role="heading" aria-level="2">'+nl(val('title'))+'</div>';
     var verse=val('verse')?'<div class="fl-verse">“'+esc(val('verse'))+'”'+(val('ref')?'<cite>'+esc(val('ref'))+'</cite>':'')+'</div>':'';
     var info='';if(val('date'))info+='<div><b>일시</b><span>'+esc(val('date'))+'</span></div>';if(val('place'))info+='<div><b>장소</b><span>'+esc(val('place'))+'</span></div>';
     info=info?'<div class="fl-info">'+info+'</div>':'';

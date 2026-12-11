@@ -3199,15 +3199,6 @@
   </url>
   <!-- TODAY-END -->
 
-  <!-- FLYER-START -->
-  <url>
-    <loc>https://crossero.com/flyer/</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- FLYER-END -->
-
   <!-- TEACH-START -->
   <url>
     <loc>https://crossero.com/teachers/</loc>
@@ -3246,4 +3237,13 @@
     <priority>0.7</priority>
   </url>
   <!-- TEACH-END -->
+
+  <!-- FLYER-START -->
+  <url>
+    <loc>https://crossero.com/flyer/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- FLYER-END -->
 </urlset>
