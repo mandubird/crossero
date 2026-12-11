@@ -3330,4 +3330,7 @@
     <priority>0.8</priority>
   </url>
   <!-- TODAY-END -->
+<!-- CHURCHPAGE-START -->
+<url><loc>https://crossero.com/c/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<!-- CHURCHPAGE-END -->
 </urlset>

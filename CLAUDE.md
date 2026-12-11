@@ -6,6 +6,14 @@
 
 개발 기록은 DEVLOG.md 에 날짜별로 남긴다(무엇을, 왜, 어디를 바꿨는지). 다른 Claude 창·AI 도구도 이 두 파일을 먼저 읽는다.
 
+## 교회 초대 QR 페이지 (/c/) — 2026-12-12 브랜치 feat/church-page (main 아님)
+- 생성: `python3 build_church.py && python3 site_chrome.py`. 보기 화면 스크립트 원본은 church_page_js.py(CHURCH_JS, VIEW_CSS), 절기·견본은 build_church.SEASONS/sample().
+- 주소: /c/ 만들기·고치기, /c/<6글자> 교회 페이지(vercel.json rewrites → /c/view/index.html), /c/sample 견본. 고치기 링크 = /c/#e=<주소>.<토큰64>, 열면 주소창에서 지움.
+- 저장: Supabase 오호플 프로젝트의 crossero_church_pages 표 + crossero_church_{create,get,owner_get,update,delete} 함수. 스키마는 supabase/crossero_church_pages.sql(여러 번 돌려도 됨).
+  표는 anon이 직접 못 만짐. 토큰은 sha256만 저장. 문제 페이지는 대시보드에서 hidden=true. 함수가 아직 없으면 만들기 화면에 '저장 기능을 준비하고 있어요'가 뜬다.
+- 이 휴대폰에서 만든 페이지 목록은 localStorage `crs_church_mine`(토큰 포함), 쓰던 글은 `crs_church_v1`.
+- 받지 않는 것: 교인 이름·개인 번호. 링크는 https만, 카톡은 pf.kakao.com·open.kakao.com만.
+
 ## 교회 행사 전단지 만들기 (/flyer/) — 2026-12-12 공개
 - 생성기 `build_flyer.py` → `flyer/index.html`, QR 이미지 `images/flyer/qr-<행사>.svg`. 고친 뒤에는 `python3 build_flyer.py && python3 site_chrome.py` 순서로 돌린다
   (site_chrome을 안 돌리면 아래쪽 메뉴 CSS가 빠져 링크가 줄글처럼 깨진다).

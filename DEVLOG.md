@@ -2,6 +2,21 @@
 
 새 기록을 위에 추가한다. 형식: 날짜 · 무엇을 · 왜 · 바꾼 파일.
 
+## 2026-12-12 교회 초대 QR 페이지 (/c/) — 브랜치 feat/church-page 미리보기, main 아님 (만두 '올려줘' 기다림)
+- 무엇을: 교회 이름·예배 시간·주소·문의 전화만 바꾸면 교회 초대 페이지(crossero.com/c/<6글자>)와 QR이 생기는 도구. 인쇄 뒤에도 같은 QR로 내용을 고친다.
+  절기 6개(언제나 초대·성탄·새해·사순절부활절·주일학교성경학교·추수감사)를 고르면 인사말·말씀(개역한글)이 바뀜. 행사 알리기, 카톡 채널, 링크 1개, 색 5개는 선택.
+  저장 뒤: 초대 카드 10장(90×50mm) 인쇄, A4 포스터, QR 그림 PNG 저장(물티슈·현수막 업체, 캔바용), 고치기 링크(카톡 공유), 몇 번 열렸는지, 지우기.
+- 왜: 조사(mandu-plans plans/church-qr/2026-12-12-placement-research.md) 결과 — 매주 주보는 무료 주보 앱이 차지, 비어 있는 곳은 '교회 밖 사람에게 건네는 종이'(전도지·초대 카드·전도 물티슈·주일학교 부모 안내).
+  그 종이는 한 번 찍으면 못 바꾸니 '고칠 수 있는 고정 QR'이 핵심. 만드는 사람(작은 교회 목사·전도사·교사)이 휴대폰만으로, 아이디 없이 쓰게 함.
+- 저장: Supabase, 오호플과 같은 프로젝트(qvfhqesqjymofstbfkfu). 표·함수 이름은 모두 crossero_ 로 시작. SQL은 supabase/crossero_church_pages.sql.
+  방문자는 표를 직접 못 읽고 못 씀(RLS 켜고 정책 없음 + 권한 회수). 함수 5개(create/get/owner_get/update/delete)로만 드나듦. 고치기 토큰 64글자는 sha256만 저장. 한 시간에 새 페이지 30개까지.
+  교인 개인정보는 받지 않음(교회가 공개하려는 정보만). 링크는 https만, 카톡은 pf.kakao.com·open.kakao.com만. 보기 화면은 noindex·no-referrer, 글은 textContent로만 넣음. 신고는 /feedback/, 숨기기는 대시보드에서 hidden=true.
+- 주소: vercel.json rewrites 로 /c/<6글자> → /c/view/index.html. /c/sample 은 서버 없이 견본.
+- 확인: 로컬 PostgreSQL 16에 SQL을 두 번 넣고 anon 권한으로 시험(직접 읽기·쓰기 거부, 틀린 토큰 고치기·지우기 실패, 이름 없음·너무 김·배열 거부, 31번째 생성 'busy', 숨긴 페이지 안 보임).
+  jsdom으로 만들기→저장→인쇄 2종→고치기→보기→다른 기기에서 고치기 링크→틀린 토큰→견본→없는 주소→스크립트 넣기 시도→지우기 흐름을 진짜 SQL 함수에 붙여 확인.
+- 아직 안 한 것: Supabase에 SQL 넣기(만두 확인 뒤), 절기팩·이용권과 묶기(무료/유료 선은 만두 결정), 사진 넣기, 실제 휴대폰 스캔·인쇄 확인, 홈·교사 허브·전단지 연결.
+- 바꾼 파일: build_church.py(새), church_page_js.py(새), c/index.html·c/view/index.html·c/church.js(생성), c/qrcode.js(MIT, mission과 같은 것), supabase/crossero_church_pages.sql(새), vercel.json(rewrites), sitemap.xml(CHURCHPAGE 구간), CLAUDE.md.
+
 ## 2026-12-12 성탄~설 교회 절기팩 5,000원 (/church-pack/) — 2026-12-12 main에 합쳐 공개 (만두 '절기팩 올려줘')
 - 무엇을: 기존 이용권 흐름(계좌 입금 → 구글 신청서 → 이메일 코드)을 그대로 쓰는 절기팩 판매 페이지. 2027-02-08까지 무제한 인쇄.
   auth.js LONG_PASS에 "CRS-S1-"(until 날짜로 끝나는 이용권) 한 줄과 끝나는 날 계산만 더함. 다른 이용권은 그대로.

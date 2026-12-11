@@ -63,5 +63,15 @@
       "destination": "/list.html",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/c/:slug([a-z0-9]{6})",
+      "destination": "/c/view/index.html"
+    },
+    {
+      "source": "/c/:slug([a-z0-9]{6})/",
+      "destination": "/c/view/index.html"
+    }
   ]
 }
