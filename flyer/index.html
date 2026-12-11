@@ -148,6 +148,7 @@ body:not(.has-pass).has-name .cn-lock{display:block}
 .fl-foot{margin-top:auto;padding-top:calc(var(--k)*5mm);display:flex;align-items:center;gap:calc(var(--k)*3.5mm);text-align:left;font-size:calc(var(--k)*9pt);color:#555;line-height:1.5;align-self:stretch;justify-content:center}
 .fl-foot img{width:calc(var(--k)*19mm);height:calc(var(--k)*19mm);background:#fff;padding:calc(var(--k)*1mm);border-radius:calc(var(--k)*1mm)}
 .fl-foot b{color:#222}
+.st-a .fl-icon,.st-c .fl-icon{margin-top:auto}.fl-cut{margin-top:auto!important}.fl-cut+.fl-foot{margin-top:0}
 .no-qr .fl-foot img,.no-qr .fl-qrt{display:none}.no-brand .fl-brand{display:none}.no-qr.no-brand .fl-foot{display:none}
 /* 디자인 A 클래식 */
 .st-a{background:var(--c3)}.st-a:before{content:"";position:absolute;inset:calc(var(--k)*7mm);border:calc(var(--k)*1.6mm) double var(--c1);border-radius:calc(var(--k)*1mm)}
@@ -166,7 +167,7 @@ body:not(.has-pass).has-name .cn-lock{display:block}
 .st-b .fl-body,.st-b .fl-contact{max-width:none}
 .st-b .fl-foot{justify-content:flex-start}
 /* 디자인 C 포근 */
-.st-c{background:radial-gradient(circle at 20% 15%,var(--c3) 0,var(--c3) 30%,transparent 31%),radial-gradient(circle at 85% 80%,var(--c3) 0,var(--c3) 26%,transparent 27%),linear-gradient(160deg,var(--c3),#fff 55%,var(--c3))}
+.st-c{background:radial-gradient(circle at 12% 10%,color-mix(in srgb,var(--c2) 28%,#fff) 0,color-mix(in srgb,var(--c2) 28%,#fff) 22%,transparent 22.5%),radial-gradient(circle at 92% 88%,color-mix(in srgb,var(--c1) 20%,#fff) 0,color-mix(in srgb,var(--c1) 20%,#fff) 25%,transparent 25.5%),var(--c3)}
 .st-c .fl-in{padding:calc(var(--k)*10mm)}
 .st-c .fl-card{background:#fff;border-radius:calc(var(--k)*7mm);border:.6mm solid var(--c3);box-shadow:0 0 0 calc(var(--k)*1.5mm) rgba(255,255,255,.6);width:100%;flex:1;display:flex;flex-direction:column;align-items:center;padding:calc(var(--k)*9mm) calc(var(--k)*11mm) calc(var(--k)*6mm);box-sizing:border-box}
 .st-c .fl-icon{width:calc(var(--k)*26mm);height:calc(var(--k)*26mm);color:var(--c1);margin-top:calc(var(--k)*3mm)}
