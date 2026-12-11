@@ -64,6 +64,7 @@
 - [송구영신 카운트다운](https://crossero.com/verse/new-year/countdown/): 12월 31일 예배 화면용 새해 카운트다운과 새해 말씀 뽑기 연결
 - [새해 말씀 뽑기](https://crossero.com/verse/new-year/): 새해·송구영신에 맞는 구절을 뽑아 카드로 저장·인쇄
 - [송구영신 진행 가이드](https://crossero.com/verse/new-year/guide/): 송구영신예배에서 새해 말씀 뽑기를 진행하는 순서와 준비
+- [송구영신·신년 예배 순서와 대본](https://crossero.com/newyear/): 송구영신예배·신년감사예배·가정 신년예배 순서 예시, 시편 90편·예레미야애가 3장·이사야 43장·요한계시록 21장 낭독 대본, 감사·결단 고백문, 3~4분 송구영신 스킷 대본, 무료 인쇄
 - [말씀카드 갤러리](https://crossero.com/cards/): 새해·성탄·위로 등 성경 구절 카드 이미지 샘플
 - [성경공부 가이드](https://crossero.com/guide/): 성경 읽기, 소그룹, 주일학교, 교회 행사 실용 안내 글
 - [말씀 뽑기, 해도 될까요?](https://crossero.com/guide/bible-verse-drawing-guide/): 말씀 뽑기를 문맥과 함께 건강하게 쓰는 법
