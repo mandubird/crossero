@@ -19,6 +19,15 @@
 - 이 휴대폰에서 만든 페이지 목록은 localStorage `crs_church_mine`(토큰 포함), 쓰던 글은 `crs_church_v2`(예전 `crs_church_v1`도 읽음).
 - 받지 않는 것: 교인 이름·개인 번호. 링크는 https만, 카톡은 pf.kakao.com·open.kakao.com만.
 
+## 어린양 칭찬 스티커 · 선생님 자료실 (/teachers/stickers/) — 2026-12-12 브랜치 feat-stickers (main 아님)
+- 생성: `python3 build_stickers.py && python3 site_chrome.py` (페이지만). PDF·PNG까지: `python3 build_stickers.py --assets` — cairosvg(pip)와 Pretendard 글꼴(fontconfig 설치)이 필요.
+- 그림: lamb_art.py(어린양 부품·소품, 모두 코드로 그린 원본), stickers_data.py(12종 = 6종류 × 2, 글자·종류·그림 조합), sticker_svg.py(원형 스티커 한 장). 기준 그림은 만두가 보낸 2027 어린양(images/stickers/lamb-2027.png, 출석판 머리 그림) — 크림 양털·빨간 목도리·연두 포인트·진한 갈색 테두리를 지킨다. 다른 캐릭터를 닮게 그리지 않는다.
+- 결과물: teachers/stickers/*.pdf(40mm 24개, 22mm 70개, 칭찬판 10·20·30칸, 2027 출석판), lamb-stickers-png.zip, images/stickers/png(-notext)/*.png(투명 1000px), images/og/stickers.png. 칸 지름 22.8~26mm = 22mm 스티커가 들어감.
+- 칭찬판·출석판은 페이지에서 이름·반·'다 모으면'을 넣어 인쇄(<template>의 SVG, .f-name/.f-class/.f-goal/.f-church/.f-brand). 무료 1장, 이용권이면 명단 전체·표시 숨기기. 이름은 localStorage crs_stk_v1.
+- 출석판 특별한 날(SPECIAL_2027): 새해 첫 주일 1/3, 설날 2/7(연휴 2/6~9), 부활절 3/28, 어린이주일 5/2, 추수감사 11/21(교회마다 다름), 한 해 마무리 12/26. 2028판은 sundays(2028)와 새 표시를 더한다.
+- 반응 버튼: 페이지에 RX 자리(teach 묶음, p:/teachers/stickers/)와 RXJS, rx.js(feat-react 브랜치와 같은 파일)를 넣었다. 서버 함수(supabase/crossero_rx.sql)가 없으면 버튼이 안 보인다. feat-react가 main에 합쳐지면 site_chrome이 RX 자리를 다시 만든다.
+- 다음 후보(만두 결정 대기): 유료 Vol.1(50종) 여부·가격, 실물 시트(계획은 mandu-plans plans/goods/2026-12-12-lamb-praise-stickers.md).
+
 ## 교회 행사 전단지 만들기 (/flyer/) — 2026-12-12 공개
 - 생성기 `build_flyer.py` → `flyer/index.html`, QR 이미지 `images/flyer/qr-<행사>.svg`. 고친 뒤에는 `python3 build_flyer.py && python3 site_chrome.py` 순서로 돌린다
   (site_chrome을 안 돌리면 아래쪽 메뉴 CSS가 빠져 링크가 줄글처럼 깨진다).

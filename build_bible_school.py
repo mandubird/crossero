@@ -379,6 +379,7 @@ def page():
            ("🧩", "주일학교 성경 퍼즐", "저학년도 푸는 쉬운 낱말 퍼즐", "/teachers/sunday-school-puzzles.html"),
            ("🎯", "성경 퀴즈 게임", "화면에 띄워 함께 푸는 퀴즈", "/quiz/"),
            ("🧠", "성경 암송 챌린지", "빈칸 가리기로 말씀 외우기", "/memorize/"),
+           ("🐑", "어린양 칭찬 스티커", "출석·암송·참여 칭찬 스티커와 칭찬판", "/teachers/stickers/"),
            ("⛪", "성탄~설 교회 절기팩", "겨울 절기 인쇄물을 우리 교회 이름으로", "/church-pack/")]
     relh = '<div class="r-grid">' + "".join(f'<a class="r-card" href="{u}" data-ga="bschool_related" data-ga-label="{esc(u)}"><i>{i}</i><b>{esc(n)}</b><span>{esc(d)}</span></a>' for i, n, d, u in rel) + "</div>"
     body = f"""<main class="r-wrap">
