@@ -8,13 +8,15 @@
   저장 뒤: 초대 카드 10장(90×50mm) 인쇄, A4 포스터, QR 그림 PNG 저장(물티슈·현수막 업체, 캔바용), 고치기 링크(카톡 공유), 몇 번 열렸는지, 지우기.
 - 왜: 조사(mandu-plans plans/church-qr/2026-12-12-placement-research.md) 결과 — 매주 주보는 무료 주보 앱이 차지, 비어 있는 곳은 '교회 밖 사람에게 건네는 종이'(전도지·초대 카드·전도 물티슈·주일학교 부모 안내).
   그 종이는 한 번 찍으면 못 바꾸니 '고칠 수 있는 고정 QR'이 핵심. 만드는 사람(작은 교회 목사·전도사·교사)이 휴대폰만으로, 아이디 없이 쓰게 함.
-- 저장: Supabase, 오호플과 같은 프로젝트(qvfhqesqjymofstbfkfu). 표·함수 이름은 모두 crossero_ 로 시작. SQL은 supabase/crossero_church_pages.sql.
+- 저장: Supabase, 십자가로세로 전용 프로젝트 'crossero'(iorlddiciajmjczjrhxc, 서울, 무료 플랜, 만두의 gmail 쪽 Supabase 계정). 처음엔 오호플 프로젝트에 넣을 생각이었으나 그 프로젝트가 다른 계정에 있어 새로 만듦(만두 선택). 표·함수 이름은 모두 crossero_ 로 시작. SQL은 supabase/crossero_church_pages.sql.
   방문자는 표를 직접 못 읽고 못 씀(RLS 켜고 정책 없음 + 권한 회수). 함수 5개(create/get/owner_get/update/delete)로만 드나듦. 고치기 토큰 64글자는 sha256만 저장. 한 시간에 새 페이지 30개까지.
   교인 개인정보는 받지 않음(교회가 공개하려는 정보만). 링크는 https만, 카톡은 pf.kakao.com·open.kakao.com만. 보기 화면은 noindex·no-referrer, 글은 textContent로만 넣음. 신고는 /feedback/, 숨기기는 대시보드에서 hidden=true.
 - 주소: vercel.json rewrites 로 /c/<6글자> → /c/view/index.html. /c/sample 은 서버 없이 견본.
 - 확인: 로컬 PostgreSQL 16에 SQL을 두 번 넣고 anon 권한으로 시험(직접 읽기·쓰기 거부, 틀린 토큰 고치기·지우기 실패, 이름 없음·너무 김·배열 거부, 31번째 생성 'busy', 숨긴 페이지 안 보임).
   jsdom으로 만들기→저장→인쇄 2종→고치기→보기→다른 기기에서 고치기 링크→틀린 토큰→견본→없는 주소→스크립트 넣기 시도→지우기 흐름을 진짜 SQL 함수에 붙여 확인.
-- 아직 안 한 것: Supabase에 SQL 넣기(만두 확인 뒤), 절기팩·이용권과 묶기(무료/유료 선은 만두 결정), 사진 넣기, 실제 휴대폰 스캔·인쇄 확인, 홈·교사 허브·전단지 연결.
+- 같은 날 Supabase 연결: 만두가 crossero 프로젝트를 만들고(DB 비밀번호는 만두만 앎) SQL을 SQL Editor에서 실행. anon 권한 확인 = 표 직접 접근 false, RLS true, check·hash 함수 false, 나머지 5개 true.
+  church_page_js.py 의 SB 주소·publishable 키를 새 프로젝트 것으로 바꿈(publishable 키는 브라우저용 공개 키라 저장소에 둬도 됨; secret 키는 어디에도 안 씀).
+- 아직 안 한 것: 절기팩·이용권과 묶기(무료/유료 선은 만두 결정), 사진 넣기, 실제 휴대폰 스캔·인쇄 확인, 홈·교사 허브·전단지 연결.
 - 같은 날 고침 (만두 피드백 "시각적으로 뭘 하라는 건지 모르겠다, QR이 먼저 보이고 전도 물티슈 같은 예시 그림"): 만들기 화면 맨 위에 첫 화면 구역을 넣음.
   찍을 수 있는 진짜 견본 QR(/c/sample) → 찍으면 열리는 휴대폰 화면 → 전도 물티슈 라벨·초대 카드·전단지·현수막 목업 4개(직접 그린 CSS, 남의 사진 없음, 목업 속 QR도 같은 견본 QR) → 3단계 안내 → '지금 만들기' 버튼. 입력 칸은 그 아래.
   같은 문제가 /mission/(브랜치 feat/mission-qr, 보류)에도 있음 — 다시 열면 같은 방식으로 첫 화면에 예시를 먼저 둘 것.

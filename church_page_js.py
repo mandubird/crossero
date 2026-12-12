@@ -3,7 +3,7 @@
 
 CHURCH_JS = r"""/* 십자가로세로 교회 초대 페이지 공용 스크립트 (build_church.py 가 만든다. 직접 고치지 말 것) */
 (function(){
-var SB={url:'https://qvfhqesqjymofstbfkfu.supabase.co',key:'sb_publishable_-VQtmA76QQk70fU5pF5Jvg_uv5yhFJO'};
+var SB={url:'https://iorlddiciajmjczjrhxc.supabase.co',key:'sb_publishable_YcU9bUP-k6yPsStKg403Tw_7KFU4P2s'};
 var COLORS=['#1f5fa8','#0b6e4f','#a3283a','#6b3fa0','#b0611a'];
 var SEASONS=__SEASONS__;
 var SAMPLE=__SAMPLE__;

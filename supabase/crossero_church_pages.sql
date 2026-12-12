@@ -1,5 +1,5 @@
 -- 십자가로세로 교회 초대 페이지 (crossero.com/c/<6글자>) 저장소
--- 넣는 곳: 오호플과 같은 Supabase 프로젝트 (qvfhqesqjymofstbfkfu). 이름이 모두 crossero_ 로 시작해서 오호플 것과 섞이지 않는다.
+-- 넣는 곳: 십자가로세로 전용 Supabase 프로젝트 "crossero" (iorlddiciajmjczjrhxc, 서울). 2026-12-12 만듦.
 -- 넣는 법: Supabase 대시보드 > SQL Editor 에 이 파일 전체를 붙여 넣고 Run. 여러 번 돌려도 같은 결과.
 -- 지키는 것:
 --   * 방문자(anon)는 표를 직접 읽거나 쓰지 못한다 (RLS 켜고 정책 없음 + 권한 회수). 아래 함수로만 드나든다.
