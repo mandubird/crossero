@@ -507,7 +507,7 @@ function wCopy(t,ok){function done(){wToast(ok||'복사했어요');}
   $('wDown').onclick=function(){setShift(S.shift-1);};$('wUp').onclick=function(){setShift(S.shift+1);};$('wReset').onclick=function(){setShift(0);};
   var tm;$('wSrc').addEventListener('input',function(){var v=this.value;clearTimeout(tm);tm=setTimeout(function(){S.src=v;render();},150);});
   // 가사는 남기지 않는다: 칸을 떠나면 코드 줄만 남긴 글로 바꾼다
-  $('wSrc').addEventListener('blur',function(){if(!P.n)return;var clean=WC.text(P.lines,0,S.orig==null?0:S.orig,'real','auto');if(P.dropped){S.src=clean;this.value=clean;render();}});
+  $('wSrc').addEventListener('blur',function(){if(!P.n)return;var clean=WC.text(P.lines,0,S.orig==null?0:S.orig,'real','auto');if(P.dropped){var d=P.dropped;S.src=clean;this.value=clean;render();wToast('코드가 아닌 줄 '+d+'줄은 지우고 코드만 남겼어요');}});
   $('wClear').onclick=function(){S.src='';S.title='';S.shift=0;S.auto=true;$('wSrc').value='';$('wTitle').value='';render();};
   $('wOrig').onchange=function(){if(this.value===''){S.auto=true;}else{S.auto=false;S.orig=+this.value;}S.shift=0;render();};
   $('wTitle').addEventListener('input',function(){S.title=this.value.slice(0,40);render();});
