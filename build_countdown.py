@@ -68,7 +68,7 @@ __FW__
   var first=true;
   if(qs.get('c'))$('cdChurch').textContent=qs.get('c').slice(0,24);
   function p(n){return n<10?'0'+n:''+n}
-  function tick(){var ms=T-Date.now();if(ms<=0){if(!w.classList.contains('done')){w.classList.add('done');if(window.crsFireworks)crsFireworks(first?6000:15000);if(window.crsTrack)window.crsTrack('cd_zero');}first=false;return;}first=false;
+  function tick(){var ms=T-Date.now();if(ms<=0){if(!w.classList.contains('done')){w.classList.add('done');if(window.crsFireworks)crsFireworks(first?6000:15000,1);if(window.crsTrack)window.crsTrack('cd_zero');}first=false;return;}first=false;
     var s=Math.ceil(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
     $('cdTime').textContent=(d>0?d+'일 ':'')+(d>0||h>0?p(h)+':':'')+p(m)+':'+p(sec);
     $('cdSub').textContent=d>0?'2027년 새해까지 남은 시간':'새해까지 남은 시간';}
