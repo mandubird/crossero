@@ -3337,14 +3337,26 @@
   </url>
   <!-- READPLANS-END -->
 
-  <!-- TODAY-START -->
+  <!-- CHURCHPACK-START -->
   <url>
-    <loc>https://crossero.com/today/</loc>
+    <loc>https://crossero.com/church-pack/</loc>
     <lastmod>2026-12-12</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- CHURCHPACK-END -->
+
+  <!-- FLYER-START -->
+  <url>
+    <loc>https://crossero.com/flyer/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- TODAY-END -->
+  <!-- FLYER-END -->
+<!-- CHURCHPAGE-START -->
+<url><loc>https://crossero.com/c/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<!-- CHURCHPAGE-END -->
 
   <!-- TEACH-START -->
   <url>
@@ -3385,24 +3397,12 @@
   </url>
   <!-- TEACH-END -->
 
-  <!-- CHURCHPACK-START -->
+  <!-- TODAY-START -->
   <url>
-    <loc>https://crossero.com/church-pack/</loc>
+    <loc>https://crossero.com/today/</loc>
     <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <!-- CHURCHPACK-END -->
-
-  <!-- FLYER-START -->
-  <url>
-    <loc>https://crossero.com/flyer/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- FLYER-END -->
-<!-- CHURCHPAGE-START -->
-<url><loc>https://crossero.com/c/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<!-- CHURCHPAGE-END -->
+  <!-- TODAY-END -->
 </urlset>
