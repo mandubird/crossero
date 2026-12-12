@@ -116,7 +116,7 @@ def frame_end(s):
     top = y + 60
     d.rounded_rectangle([140, top, W - 140, top + 230], radius=32, fill=(0, 52, 120))
     d.text((W / 2, top + 80), BRAND_URL, font=get_font(84), fill="white", anchor="mm")
-    d.text((W / 2, top + 170), '검색창에 "십자가로세로"', font=get_font(42), fill=(210, 225, 255), anchor="mm")
+    d.text((W / 2, top + 170), f'검색창에 "{s.get("end_search", "십자가로세로")}"', font=get_font(42), fill=(210, 225, 255), anchor="mm")
     ch = _char(280)
     if ch:
         img.paste(ch, ((W - ch.width) // 2, top + 290), ch)

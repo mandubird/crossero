@@ -34,6 +34,7 @@ from shorts_lib import (W, H, BRAND_URL, apply_brand_watermark, draw_badge,
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # SHORTS_SETS=more 이면 more_sets.json → output/more (하루 2편 추가분, 2026-12-12)
+# SHORTS_SETS=extra 이면 extra_sets.json → output/extra (낮 12시 따로 넣는 소개 쇼츠, 2026-12-12)
 _SET_NAME = os.environ.get("SHORTS_SETS", "daily")
 SETS_PATH = os.path.join(HERE, f"{_SET_NAME}_sets.json")
 OUT_DIR = os.path.join(HERE, "output", _SET_NAME)
@@ -462,8 +463,77 @@ def seq_images(s):
     return seq, cues, _tail(seq, t, s)
 
 
+# ---------- stickers (어린양 칭찬 스티커 소개, 2026-12-12 추가) ----------
+STK_DIR = os.path.join(HERE, "assets", "stickers")
+
+
+def _stk(n, w):
+    im = Image.open(os.path.join(STK_DIR, f"lamb_{n:02d}.png")).convert("RGBA")
+    return im.resize((w, w), Image.LANCZOS)
+
+
+def frame_stk_hook(s):
+    img = _bg(s)
+    d = ImageDraw.Draw(img)
+    draw_badge(d, s["hook"], 250, fill=s["accent"], font_size=54)
+    _lines(d, s["prompt"], 330, 66, gap=10)
+    w, gap = 180, 12   # 3줄이 1125 안에서 끝나 워터마크(1152~)와 겹치지 않음
+    x0 = (W - (4 * w + 3 * gap)) // 2
+    for i in range(12):
+        r, c = divmod(i, 4)
+        im = _stk(i + 1, w)
+        img.paste(im, (x0 + c * (w + gap), 548 + r * (w + gap)), im)
+    return apply_brand_watermark(img)
+
+
+def frame_stk_pair(s, i, g):
+    img = _bg(s)
+    d = ImageDraw.Draw(img)
+    draw_badge(d, f"{i + 1}. {g['name']}", 250, fill=s["accent"], font_size=56)
+    _lines(d, g["when"], 350, 62, gap=12)
+    w = 440
+    x0 = (W - (2 * w + 40)) // 2
+    for k, n in enumerate(g["n"]):
+        im = _stk(n, w)
+        img.paste(im, (x0 + k * (w + 40), 560), im)
+    return apply_brand_watermark(img)
+
+
+def frame_stk_boards(s):
+    img = _bg(s)
+    d = ImageDraw.Draw(img)
+    draw_badge(d, s["boards_badge"], 250, fill=s["accent"], font_size=54)
+    _lines(d, s["boards_text"], 340, 60, gap=12)
+    h = 640
+    ims = []
+    for name in ["board_praise20", "board_att2027"]:
+        b = Image.open(os.path.join(STK_DIR, name + ".png")).convert("RGB")
+        ims.append(b.resize((int(b.width * h / b.height), h), Image.LANCZOS))
+    gap = 40
+    x = (W - sum(b.width for b in ims) - gap) // 2
+    for b in ims:
+        img.paste(b, (x, 500))
+        x += b.width + gap
+    return apply_brand_watermark(img)
+
+
+def seq_stickers(s):
+    seq, cues, t = [], [], 0.0
+    cues.append((t, "ding"))
+    seq.append((frame_stk_hook(s), 2.6))
+    t += 2.6
+    for i, g in enumerate(s["groups"]):
+        cues.append((t, "ding"))
+        seq.append((frame_stk_pair(s, i, g), 1.5))
+        t += 1.5
+    cues.append((t, "ding"))
+    seq.append((frame_stk_boards(s), 2.4))
+    t += 2.4
+    return seq, cues, _tail(seq, t, s)
+
+
 BUILDERS = {"quiz3": seq_quiz3, "ox": seq_ox, "verse": seq_verse, "chooser": seq_chooser, "crossword": seq_crossword,
-            "chat": seq_chat, "images": seq_images}
+            "chat": seq_chat, "images": seq_images, "stickers": seq_stickers}
 
 
 def render(s):

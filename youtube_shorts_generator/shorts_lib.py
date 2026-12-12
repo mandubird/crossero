@@ -428,6 +428,7 @@ def make_youtube_meta(quiz):
 # 쇼츠 설명·댓글의 URL은 클릭되지 않는다(YouTube 고객센터 13748639, 스팸·사기 방지).
 # 그래서 고정댓글은 주소 대신 '십자가로세로 ○○' 검색어와 채널 프로필 링크로 안내한다.
 PIN_KEYWORDS = [  # 긴 경로부터 맞춘다
+    ("/teachers/stickers/", "십자가로세로 칭찬 스티커"),
     ("/greetings/new-year/images.html", "십자가로세로 새해 이미지"),
     ("/greetings/new-year/", "십자가로세로 새해 인사말"),
     ("/greetings/year-end/", "십자가로세로 연말 인사말"),
