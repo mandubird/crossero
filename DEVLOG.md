@@ -8,6 +8,7 @@
 - 링크 넣은 곳: 전체 메뉴 '퍼즐·교사 자료'에 📱 교회 초대 QR, 새 자료 띠(교사·홈)에 한 칸씩, 교사 허브 카드, 절기팩 성탄절 자료 줄과 첫 안내 문장, 전단지 QR 체크 아래 안내.
 - 바꾼 파일: build_church.py, site_chrome.py, build_teacher_hub.py, build_church_pack.py, build_flyer.py, 생성된 페이지들(메뉴 한 줄씩).
 - /mission/(feat/mission-qr)은 합치지 않음(보류).
+- 실서버 확인(만두 Chrome): crossero.com/c/ 새 4단계 화면·견본 정상, 시험 페이지 만들어 저장 → 보이는 주소 crossero.com/c/<주소>, 고치기 링크 https://crossero.com/c/#e=…, QR을 브라우저 BarcodeDetector로 읽으니 https://crossero.com/c/<주소>(견본 QR도 crossero.com/c/sample). 방문자 페이지 성탄 디자인·전화 버튼 정상. 시험 페이지 지움(get null), 브라우저 목록·초안도 지움. /teachers/·/church-pack/·/flyer/·홈에 /c/ 링크 확인.
 
 ## 2026-12-12 교회 초대 QR: 4단계 만들기 + 디자인 3종 + 방문자 버튼 + 관리 비밀번호 (브랜치 feat/church-page, main 아님)
 - 왜: 만두 검토 "기능은 좋은데 페이지 제작 도구 느낌, 입력칸이 길다, 디자인이 하나, 방문자에게 지도·길찾기·전화가 필요, 수정 링크를 잃어버리면 어떻게 다시 찾나". 성탄 전에 쓸 것만 함(미니 홈페이지·주보·헌금·구독·통계는 안 함).
