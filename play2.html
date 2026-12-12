@@ -598,6 +598,20 @@ header h1#dynamicTitle{font-size:16px;font-weight:400;margin:1em 0;color:inherit
 @keyframes peek-blink{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.peek{animation:none}.peek-b{animation:none}}
 @media (max-width:640px){.peek{top:auto;bottom:16px}.peek img{width:46px}.peek-b{font-size:12px;padding:5px 8px;margin-bottom:26px}}
+.cdb{display:none}.cdb-card{display:none}
+@media (max-width:1279px){.cdb.on{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#162038,#2b4170);color:#fff;padding:9px 10px 9px 14px;font-size:14px;line-height:1.35}
+.cdb a{flex:1;display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;color:#fff;text-decoration:none;min-width:0}
+.cdb b{font-variant-numeric:tabular-nums;font-weight:800;color:#ffe08a;letter-spacing:.02em}
+.cdb u{text-decoration:none;font-weight:700;white-space:nowrap;background:#ffffff26;border-radius:12px;padding:2px 9px;font-size:13px}
+.cdb-x{border:0;background:none;color:#c9d6ee;font-size:20px;line-height:1;padding:4px 6px;cursor:pointer;flex:none}}
+@media (min-width:1280px){.cdb-card.on{display:block;position:fixed;right:max(14px,calc(50% - 410px - 196px));top:248px;width:170px;z-index:80;background:radial-gradient(circle at 50% 20%,#2b4170,#162038);border-radius:16px;padding:14px 10px 12px;text-align:center;box-shadow:0 6px 18px rgba(22,32,56,.35)}
+.cdb-card a{display:block;color:#fff;text-decoration:none}
+.cdb-card span{display:block;font-size:12.5px;color:#c9d6ee;letter-spacing:.04em}
+.cdb-card b{display:block;font-size:19px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.cdb-card small{display:block;font-size:11.5px;color:#9fb0d2;margin-bottom:9px}
+.cdb-card i{display:block;font-style:normal;font-weight:700;font-size:12.5px;background:#ffe08a;color:#162038;border-radius:14px;padding:6px 0}
+.cdb-card .cdb-x{position:absolute;right:4px;top:2px;border:0;background:none;font-size:18px;line-height:1;color:#9fb0d2;cursor:pointer;padding:2px 6px}}
+@media print{.cdb,.cdb-card{display:none!important}}
 @media (max-width:640px){.sm-grid,.hh-grid{grid-template-columns:repeat(2,1fr)}.fnav{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>

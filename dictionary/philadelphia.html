@@ -116,6 +116,20 @@
 @keyframes peek-blink{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.peek{animation:none}.peek-b{animation:none}}
 @media (max-width:640px){.peek{top:auto;bottom:16px}.peek img{width:46px}.peek-b{font-size:12px;padding:5px 8px;margin-bottom:26px}}
+.cdb{display:none}.cdb-card{display:none}
+@media (max-width:1279px){.cdb.on{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#162038,#2b4170);color:#fff;padding:9px 10px 9px 14px;font-size:14px;line-height:1.35}
+.cdb a{flex:1;display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;color:#fff;text-decoration:none;min-width:0}
+.cdb b{font-variant-numeric:tabular-nums;font-weight:800;color:#ffe08a;letter-spacing:.02em}
+.cdb u{text-decoration:none;font-weight:700;white-space:nowrap;background:#ffffff26;border-radius:12px;padding:2px 9px;font-size:13px}
+.cdb-x{border:0;background:none;color:#c9d6ee;font-size:20px;line-height:1;padding:4px 6px;cursor:pointer;flex:none}}
+@media (min-width:1280px){.cdb-card.on{display:block;position:fixed;right:max(14px,calc(50% - 410px - 196px));top:248px;width:170px;z-index:80;background:radial-gradient(circle at 50% 20%,#2b4170,#162038);border-radius:16px;padding:14px 10px 12px;text-align:center;box-shadow:0 6px 18px rgba(22,32,56,.35)}
+.cdb-card a{display:block;color:#fff;text-decoration:none}
+.cdb-card span{display:block;font-size:12.5px;color:#c9d6ee;letter-spacing:.04em}
+.cdb-card b{display:block;font-size:19px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.cdb-card small{display:block;font-size:11.5px;color:#9fb0d2;margin-bottom:9px}
+.cdb-card i{display:block;font-style:normal;font-weight:700;font-size:12.5px;background:#ffe08a;color:#162038;border-radius:14px;padding:6px 0}
+.cdb-card .cdb-x{position:absolute;right:4px;top:2px;border:0;background:none;font-size:18px;line-height:1;color:#9fb0d2;cursor:pointer;padding:2px 6px}}
+@media print{.cdb,.cdb-card{display:none!important}}
 @media (max-width:640px){.sm-grid,.hh-grid{grid-template-columns:repeat(2,1fr)}.fnav{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -131,6 +145,7 @@
   <a href="/today/" class="nav-item">오늘의 말씀</a>
 </nav>
 <!--SUBNAV--><div class="subnav"><div class="subnav-in"><a class="sn-chip" href="/dictionary/">전체</a><a class="sn-chip on" href="/dictionary/places/">📍 성경 지명</a><a class="sn-chip" href="/dictionary/people/">👤 성경 인물</a><a class="sn-chip" href="/dictionary/events/">📜 성경 사건</a><a class="sn-chip" href="/dictionary/terms/">✝️ 신앙 용어</a><a class="sn-chip" href="/dictionary/books/">📚 66권 요약</a><a class="sn-chip" href="/dictionary/timeline/">⏳ 연대표</a><a class="sn-chip" href="/dictionary/genealogy/">👪 가계도</a><a class="sn-chip" href="/dictionary/verses/">📖 구절로 찾기</a><a class="sn-chip" href="/dictionary/map/">🗺️ 성경 지도</a></div></div><!--/SUBNAV-->
+<!--CDB--><div class="cdb" id="cdbBar" hidden><a href="/verse/new-year/countdown/" data-ga="countdown_banner_click" data-ga-label="top_bar"><span>🎆 2027 새해까지 <b id="cdbT1"></b></span><u>송구영신 카운트다운 ›</u></a><button class="cdb-x" type="button" aria-label="닫기">×</button></div><aside class="cdb-card" id="cdbCard" hidden aria-label="송구영신 카운트다운"><button class="cdb-x" type="button" aria-label="닫기">×</button><a href="/verse/new-year/countdown/" data-ga="countdown_banner_click" data-ga-label="pc_right"><span>🎆 2027 새해까지</span><b id="cdbT2"></b><small>한국 시간 1월 1일 0시</small><i>송구영신 카운트다운 →</i></a></aside><script>(function(){var end=Date.UTC(2026,11,31,15,0,0),bar=document.getElementById("cdbBar"),card=document.getElementById("cdbCard");if(!bar||!card)return;try{if(sessionStorage.getItem("cdbOff"))return}catch(e){}if(Date.now()>=end)return;var t1=document.getElementById("cdbT1"),t2=document.getElementById("cdbT2");function p(n){return(n<10?"0":"")+n}function tick(){var s=Math.floor((end-Date.now())/1000);if(s<=0){off();return}var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,v=(d>0?d+"일 ":"")+p(h)+":"+p(m)+":"+p(x);t1.textContent=v;t2.textContent=v}var iv;function off(){clearInterval(iv);bar.hidden=true;card.hidden=true;bar.classList.remove("on");card.classList.remove("on")}function close(){off();try{sessionStorage.setItem("cdbOff","1")}catch(e){}}var xs=document.querySelectorAll(".cdb-x");for(var i=0;i<xs.length;i++)xs[i].addEventListener("click",close);tick();bar.hidden=false;card.hidden=false;bar.classList.add("on");card.classList.add("on");iv=setInterval(tick,1000)})();</script><!--/CDB-->
 
 <main class="wrap">
 <div class="crumb"><a href="/">홈</a> › <a href="/dictionary/">성경사전</a> › <a href="/dictionary/places/">성경 지명</a> › 빌라델비아</div>
