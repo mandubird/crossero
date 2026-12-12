@@ -2,6 +2,17 @@
 
 새 기록을 위에 추가한다. 형식: 날짜 · 무엇을 · 왜 · 바꾼 파일.
 
+## 2026-12-12 (추가) 쇼츠 하루 2편으로 늘리기 계획 (49편 제작, 업로드는 만두 허락 후)
+- 왜: 만두 요청 "지금 예약 시간과 12시간 차이 나게, 인사말 서비스로 1월 중순까지 추가 쇼츠". 기존 매일 쇼츠가 20:00이라 새 칸은 **08:00(한국 시간)**. 1/1~1/15는 20:00 칸도 이어서 채워 하루 2편.
+- 무엇: 오전 8시 34편(12/13~1/15) + 저녁 8시 15편(1/1~1/15) = 49편.
+  - 오전: 새 인사말·문구 모음(crossero.com/greetings/, feat-greetings 브랜치)으로 안내. 받는 사람별 카톡 인사 3개(chat 21편), 양띠 이미지 5종 고르기(images 4편), 인사에 붙이는 말씀 빈칸(verse), 새해·성탄 상식 OX·퀴즈. 1/3·1/10 주일은 새해 말씀 뽑기(verse/new-year/).
+  - 저녁(1월): 통독(reading/, reading/2027/), 교회 초대 QR(c/), 행사 전단지(flyer/), 오늘의 말씀(today/), 가로세로 3편. 통독 첫 2주에 맞춰 창세기 문제 위주.
+- 확인한 사실: 2027 = 정미년(양띠, 천간 정=불=붉은 양), 2027 설날 = 2월 6일(토, 한국천문연구원 음양력). 모든 성경 문장은 data/bible에서 대조(build_more_sets.py의 check()가 틀리면 멈춤). 수 1:9는 개역한글 "마음을 강하게 하고 담대히 하라". 창 1:16은 '두 큰 광명'이라 해·달 문제는 뺌. 화면 글꼴(Pretendard)에 한자가 없어 화면 글에서는 한자를 뺌.
+- 바꾼 파일: `youtube_shorts_generator/generate_daily.py`(chat·images 형식 추가, `SHORTS_SETS=more`면 more_sets.json → output/more), `youtube_shorts_generator/build_more_sets.py`(49편 데이터 생성, 저장소 루트에 greetings_data.py 필요), `more_sets.json`, `images/greetings/2027-*.jpg`(feat-greetings와 같은 파일).
+- 만들기: `python3 youtube_shorts_generator/build_more_sets.py` 후 `cd youtube_shorts_generator && SHORTS_SETS=more CROSSERO_FONT=... python3 generate_daily.py`.
+- 확인표(영상 미리보기 포함): https://claude.ai/artifact/8EUQ8HB5bmmGcBRMHimo6F
+- 남은 일: 만두 "예약해줘" → 채널이 십자가로세로인지 확인 → 08:00/20:00(GMT+0900) 예약 → 스튜디오 목록 확인 → 이 기록에 영상 ID. greetings 페이지가 12/13 08:00 전에 공개돼 있어야 함. 하루 업로드 한도에 걸리면 이틀로 나눠 올림.
+
 ## 2026-12-12 (추가) 매일 쇼츠 16편 예약 완료
 - 만두 허락("예약해줘") 후 십자가로세로 채널(UCSxRJ2gACzTJVAXtM5mpn4w)에 16편 모두 예약 공개, 한국 시간 20:00. 앞서 예약한 3편(12/14·12/17·12/28)과 합쳐 12/13~12/31 매일 1편.
 - 설정: 제목·설명·태그 16개, 아동용 아님, 연령 제한 아니요, 유료 프로모션 아니요, AI 사용 아니요, 언어 한국어, 시간대 현지 시간(GMT+0900). `daily_sets.json`의 각 `yt`에 `video_id`, `status: scheduled` 기록.

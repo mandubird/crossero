@@ -33,8 +33,10 @@ from shorts_lib import (W, H, BRAND_URL, apply_brand_watermark, draw_badge,
                         draw_centered_text, get_font)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SETS_PATH = os.path.join(HERE, "daily_sets.json")
-OUT_DIR = os.path.join(HERE, "output", "daily")
+# SHORTS_SETS=more 이면 more_sets.json → output/more (하루 2편 추가분, 2026-12-12)
+_SET_NAME = os.environ.get("SHORTS_SETS", "daily")
+SETS_PATH = os.path.join(HERE, f"{_SET_NAME}_sets.json")
+OUT_DIR = os.path.join(HERE, "output", _SET_NAME)
 FRAMES_DIR = os.path.join(HERE, "_frames", "daily")
 SUB = gs.FPS_SUB
 
@@ -302,7 +304,7 @@ def frame_cw_a(s, upto):
     w = s["words"][upto]
     y += 60
     d.text((W / 2, y), f"{w['dir']} {w['num']}. {w['ans']}", font=get_font(64), fill="white", anchor="mm")
-    d.text((W / 2, y + 80), w["ref"] + " (개역한글)", font=get_font(42), fill=s["accent"], anchor="mm")
+    d.text((W / 2, y + 80), w["ref"] + (" (개역한글)" if w.get("bible", True) else ""), font=get_font(42), fill=s["accent"], anchor="mm")
     return apply_brand_watermark(img)
 
 
@@ -317,7 +319,151 @@ def seq_crossword(s):
     return seq, cues, _tail(seq, t, s)
 
 
-BUILDERS = {"quiz3": seq_quiz3, "ox": seq_ox, "verse": seq_verse, "chooser": seq_chooser, "crossword": seq_crossword}
+# ---------- chat (카톡 말풍선 인사 3개, 2026-12-12 추가) ----------
+CHAT_PANEL = (178, 199, 217)      # 카톡 채팅방 배경 비슷한 회청색
+CHAT_BUBBLE = (254, 229, 0)       # 노란 말풍선
+CHAT_TOP, CHAT_BOTTOM = 560, 1140  # 워터마크(y 1152~1220, 오른쪽)를 피한다
+
+
+def _wrap(d, text, font, maxw):
+    """단어 단위로 줄바꿈하고, 한 단어가 너무 길면 글자 단위로 자른다."""
+    lines, cur = [], ""
+    for word in text.split(" "):
+        test = (cur + " " + word).strip()
+        if d.textlength(test, font=font) <= maxw:
+            cur = test
+            continue
+        if cur:
+            lines.append(cur)
+        cur = ""
+        for ch in word:
+            if d.textlength(cur + ch, font=font) > maxw and cur:
+                lines.append(cur)
+                cur = ""
+            cur += ch
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def _chat_base(s, n, total):
+    img = _bg(s)
+    d = ImageDraw.Draw(img)
+    _badge(d, s, f"{s['theme']} · 복사해서 보내요")
+    _lines(d, s["prompt"], 350, 66, gap=14)
+    d.rounded_rectangle([70, CHAT_TOP, W - 70, CHAT_BOTTOM], radius=36, fill=CHAT_PANEL)
+    d.text((W - 110, CHAT_TOP + 40), f"{n} / {total}", font=get_font(40), fill="#334155", anchor="rm")
+    draw_centered_text(d, "문구 복사: 검색창에 '십자가로세로 인사말'", 1290, get_font(46), fill=s["accent"])
+    return img, d
+
+
+def _chat_label(d, m, n):
+    f = get_font(40)
+    txt = f"{n}. {m['label']}"
+    tw = d.textlength(txt, font=f)
+    d.rounded_rectangle([110, CHAT_TOP + 14, 110 + tw + 48, CHAT_TOP + 70], radius=28, fill=(255, 255, 255))
+    d.text((134, CHAT_TOP + 42), txt, font=f, fill="#0f172a", anchor="lm")
+
+
+def frame_chat(s, i, typing):
+    msgs = s["messages"]
+    m = msgs[i]
+    img, d = _chat_base(s, i + 1, len(msgs))
+    _chat_label(d, m, i + 1)
+    top = CHAT_TOP + 110
+    if typing:
+        d.rounded_rectangle([140, top, 400, top + 120], radius=40, fill=CHAT_BUBBLE)
+        for k in range(3):
+            cx = 205 + k * 65
+            d.ellipse([cx - 16, top + 44, cx + 16, top + 76], fill="#78716c")
+        return apply_brand_watermark(img)
+    maxw = W - 2 * 140 - 2 * 44
+    for size in (54, 50, 46, 42, 38):
+        f = get_font(size)
+        lines = _wrap(d, m["text"], f, maxw)
+        lh = int(size * 1.42)
+        if top + len(lines) * lh + 70 <= CHAT_BOTTOM - 20:
+            break
+    bw = max(d.textlength(l, font=f) for l in lines) + 88
+    bh = len(lines) * lh + 60
+    d.rounded_rectangle([140, top, 140 + bw, top + bh], radius=36, fill=CHAT_BUBBLE)
+    d.polygon([(140, top + 40), (110, top + 30), (140, top + 70)], fill=CHAT_BUBBLE)
+    y = top + 30
+    for l in lines:
+        d.text((184, y), l, font=f, fill="#1c1917")
+        y += lh
+    return apply_brand_watermark(img)
+
+
+def seq_chat(s):
+    seq, cues, t = [], [], 0.0
+    for i, m in enumerate(s["messages"]):
+        seq.append((frame_chat(s, i, True), 0.7))
+        t += 0.7
+        cues.append((t, "ding"))
+        dur = round(min(5.5, 2.2 + len(m["text"]) / 25), 2)
+        seq.append((frame_chat(s, i, False), dur))
+        t += dur
+    s.setdefault("result_title", "몇 번 보낼래요?")
+    s.setdefault("result_sub", "댓글로 번호만 남겨 주세요")
+    return seq, cues, _tail(seq, t, s)
+
+
+# ---------- images (새해 이미지 고르기, 2026-12-12 추가) ----------
+IMG_DIR = os.path.join(os.path.dirname(HERE), "images", "greetings")
+
+
+def _load_img(key, w):
+    im = Image.open(os.path.join(IMG_DIR, f"2027-{key}.jpg")).convert("RGB")
+    return im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+
+
+def frame_img_grid(s, remaining, progress):
+    img = _bg(s)
+    d = ImageDraw.Draw(img)
+    _badge(d, s, s.get("hook") or f"{s['theme']} · 골라 보세요")
+    _lines(d, s["prompt"], 340, 66, gap=14)
+    tw, th, gap = 240, 300, 24
+    rows = [s["items"][:3], s["items"][3:]]
+    y = 530
+    n = 0
+    for row in rows:
+        x = (W - (len(row) * tw + (len(row) - 1) * gap)) / 2
+        for it in row:
+            n += 1
+            im = _load_img(it["key"], tw).crop((0, 0, tw, th))
+            img.paste(im, (int(x), y))
+            d.rounded_rectangle([x + 10, y + 10, x + 70, y + 70], radius=14, fill=s["accent"])
+            d.text((x + 40, y + 41), str(n), font=get_font(44), fill="#0f172a", anchor="mm")
+            x += tw + gap
+        y += th + 18
+    _timer(d, s, W / 2, 1300, 66, remaining, progress, th=10, font=66)
+    return apply_brand_watermark(img)
+
+
+def frame_img_one(s, i):
+    it = s["items"][i]
+    img = _bg(s)
+    d = ImageDraw.Draw(img)
+    draw_badge(d, f"{i + 1}. {it['name']}", 250, fill=s["accent"], font_size=54)
+    im = _load_img(it["key"], 620)
+    img.paste(im, ((W - im.width) // 2, 340))   # 340 ~ 1115, 워터마크(1152~) 위에서 끝남
+    draw_centered_text(d, it["sub"], 1270, get_font(46), fill="#e2e8f0")
+    return apply_brand_watermark(img)
+
+
+def seq_images(s):
+    seq, cues, t = [], [], 0.0
+    t = _countdown(seq, cues, t, 3, lambda sec, p: frame_img_grid(s, sec, p))
+    for i in range(len(s["items"])):
+        cues.append((t, "ding"))
+        seq.append((frame_img_one(s, i), 1.8))
+        t += 1.8
+    return seq, cues, _tail(seq, t, s)
+
+
+BUILDERS = {"quiz3": seq_quiz3, "ox": seq_ox, "verse": seq_verse, "chooser": seq_chooser, "crossword": seq_crossword,
+            "chat": seq_chat, "images": seq_images}
 
 
 def render(s):
