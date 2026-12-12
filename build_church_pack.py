@@ -80,6 +80,7 @@ FAQ = [
     ("절기팩은 언제까지 쓸 수 있나요?", f"산 날부터 {PACK_UNTIL_TEXT}(설 연휴)까지예요. 성탄, 송구영신, 새해 통독, 겨울성경학교, 설 가정예배를 한 번에 준비할 수 있어요."),
     ("사순절·부활절까지 쓰고 싶어요.", "6개월 이용권(10,000원)이나 1년 이용권(20,000원)을 고르시면 사순절·부활절과 가정의 달 자료까지 같은 기능으로 쓸 수 있어요."),
     ("교회에서 여러 사람이 써도 되나요?", "같은 교회 안이라면 사무실 컴퓨터와 담당 선생님 휴대폰처럼 여러 기기에 같은 코드를 넣어 쓸 수 있어요. 코드는 기기마다 한 번씩 입력해요."),
+    ("부활절 어린양 스티커팩도 들어 있나요?", "네. 절기팩을 사시면 부활절 어린양 스티커팩(따로 사면 2,900원) 코드도 함께 보내 드려요. 스티커 파일은 기간이 끝난 뒤에도 같은 코드로 다시 받을 수 있어요."),
     ("자동으로 다시 결제되나요?", "아니요. 기간이 끝나면 그대로 끝나고, 자동 결제는 없어요."),
     ("결제는 어떻게 하나요?", "계좌로 입금하고 신청서를 쓰시면, 입금을 확인한 뒤 이메일로 이용 코드를 보내 드려요. 코드는 후원 페이지의 코드 입력 칸에 넣으면 바로 열려요."),
 ]
@@ -126,10 +127,11 @@ def buy_html():
         how = (f'<ol class="cp-steps"><li><b>입금</b><span>{(esc(BANK) + " (" + esc(BANK_NAME) + ")") if BANK else "이용권 전용 사업자 계좌 준비 중 (공개 전에 들어갑니다)"}</span></li>'
                f'<li><b>신청서 쓰기</b><span>이용권 종류에서 <b>{esc(PACK_NAME)}</b>을 골라 주세요</span>'
                f'<a class="r-btn main cp-buy" href="{FORM_URL}" target="_blank" rel="noopener" data-ga="church_pack_buy" data-ga-label="form">🎫 신청서 쓰기 →</a></li>'
-               '<li><b>코드 받기</b><span>입금을 확인하면 이메일로 이용 코드를 보내 드려요. <a href="/support.html#code-section">코드 넣는 곳</a></span></li></ol>')
+               '<li><b>코드 받기</b><span>입금을 확인하면 이메일로 이용 코드와 부활절 어린양 스티커팩 코드를 함께 보내 드려요. <a href="/support.html#code-section">이용 코드 넣는 곳</a> · <a href="/teachers/stickers/easter/">스티커팩 받는 곳</a></span></li></ol>')
     rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td></tr>" for a, b, c in PASSES)
     return (f'<div class="cp-buybox" id="buy"><div class="cp-price"><small>{esc(PACK_NAME)}</small><b>{price}</b>'
-            f'<span>지금부터 {esc(PACK_UNTIL_TEXT)}까지 · 인쇄 무제한 · 자동 결제 없음</span></div>{how}'
+            f'<span>지금부터 {esc(PACK_UNTIL_TEXT)}까지 · 인쇄 무제한 · 자동 결제 없음</span>'
+            '<span class="cp-gift">🎁 덤: <a href="/teachers/stickers/easter/">부활절 어린양 스티커팩</a>(2,900원) 함께 드려요</span></div>{how}'
             '<p class="cp-have" id="cpHave" hidden></p></div>'
             '<details class="cp-other"><summary>다른 기간 이용권 보기</summary>'
             f'<table class="r-table"><thead><tr><th>기간</th><th>금액</th><th>인쇄</th></tr></thead><tbody>{rows}</tbody></table>'
@@ -138,6 +140,7 @@ def buy_html():
 
 
 CSS = """
+.cp-price .cp-gift{display:block;margin:-4px 0 12px;font-size:14px;color:#5a3d00;background:#fff3c4;border-radius:10px;padding:6px 10px}.cp-price .cp-gift a{color:#7a4a00;font-weight:700}
 .cp-hero{background:linear-gradient(135deg,#0b3d73,#1d5fa8);color:#fff;border-radius:18px;padding:24px 20px;margin:6px 0 18px}
 .cp-hero h1{color:#fff;margin:4px 0 8px}.cp-hero p{margin:0;font-size:16px;line-height:1.8;opacity:.95;word-break:keep-all}
 .cp-hero .k{display:inline-block;background:#ffd43b;color:#5a3d00;font-weight:800;font-size:13px;border-radius:14px;padding:3px 10px}

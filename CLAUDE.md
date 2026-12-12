@@ -22,8 +22,8 @@
 ## 부활절 어린양 스티커팩 (/teachers/stickers/easter/) — 2026-12-12 공개·판매, 2,900원, 코드 잠금
 - 페이지: `python3 build_stickers_easter.py && python3 site_chrome.py` (글자·가격·파일 목록은 easter_pack_data.py, 계좌·신청서는 build_church_pack.BANK/BANK_NAME/FORM_URL을 그대로 씀).
 - 잠금: 원본 PDF·PNG와 그림 코드(easter_art.py)는 이 공개 저장소에 두지 않는다. 비공개 저장소 mandu-plans의 tools/easter-pack/make_pack.py가 파일을 AES-GCM으로 암호화해 teachers/stickers/easter/f/*.bin과 keys.json(살아 있는 코드마다 파일 키를 PBKDF2로 잠근 것)을 만든다. 페이지의 pack.js가 브라우저 안에서 코드로 키를 풀어 내려받게 한다. 코드는 서버로 보내지 않는다. 미리보기 그림은 '견본' 표시가 있는 것만(images/stickers/easter/*_mark.jpg).
-- 코드 형식: CRS-E1-XXXX-XXXX-XXXX (12글자, 헷갈리는 0·O·1·I·L 없음). auth.js 이용권과 별개 — 기존 이용권·절기팩 코드로는 열리지 않음(묶을지는 만두 결정 대기).
-- **코드 발급(만두)**: ① 입금·신청서 확인 → ② mandu-plans/tools/easter-pack/codes.txt에서 메모 없는 코드 하나를 이메일로 보냄 → ③ 그 줄 끝에 `# [발송] 날짜 이름` 메모. 메모만 다는 건 다시 만들 필요 없음.
+- 코드 형식: CRS-E1-XXXX-XXXX-XXXX (12글자, 헷갈리는 0·O·1·I·L 없음). auth.js 이용권과 별개. 2026-12-12 결정(만두가 Claude 의견에 맡김): **절기팩(CRS-S1) 구매자에게는 E1 코드를 하나 더 보내 포함**, 1일·7일·1개월 이용권(D1/D7/M1)으로는 안 열림. S1 코드로 바로 열지 않은 이유: S1은 발급하면 공개 auth.js에 그대로 적혀서 누구나 볼 수 있으니, 그걸로 열면 잠금이 없어짐. 그래서 E1 코드를 따로 보낸다.
+- **코드 발급(만두)**: ① 입금·신청서 확인 → ② mandu-plans/tools/easter-pack/codes.txt에서 메모 없는 코드 하나를 이메일로 보냄 → ③ 그 줄 끝에 `# [발송] 날짜 이름` 메모. 메모만 다는 건 다시 만들 필요 없음. **절기팩을 판 때도** S1 코드와 함께 E1 코드 하나를 같은 메일로 보내고 `# [발송] 날짜 이름 (절기팩 포함)`으로 메모.
 - **코드가 모자라거나 끌 때(Claude)**: mandu-plans/tools/easter-pack에서 `python3 make_pack.py --crossero <crossero 경로> --new 20` (끄기는 codes.txt 줄 앞에 # 후 --new 없이) → crossero의 teachers/stickers/easter/f/와 images/stickers/easter/, images/og/stickers-easter.png가 바뀜 → crossero main에 올림. 실행마다 파일 키가 새로 바뀌고 이미 보낸 코드는 계속 열린다.
 - 한계: 코드를 받은 사람이 코드나 내려받은 파일을 남에게 넘기는 것은 막을 수 없다(어떤 디지털 판매도 같음). 2026-12-12 이전 미리보기 브랜치 feat-easter-stk의 옛 커밋에는 잠그기 전 파일이 있었음 — 브랜치는 지움.
 
@@ -33,7 +33,7 @@
 - 결과물: teachers/stickers/*.pdf(40mm 24개, 22mm 70개, 칭찬판 10·20·30칸, 2027 출석판), lamb-stickers-png.zip, images/stickers/png(-notext)/*.png(투명 1000px), images/og/stickers.png. 칸 지름 22.8~26mm = 22mm 스티커가 들어감.
 - 칭찬판·출석판은 페이지에서 이름·반·'다 모으면'을 넣어 인쇄(<template>의 SVG, .f-name/.f-class/.f-goal/.f-church/.f-brand). 무료 1장, 이용권이면 명단 전체·표시 숨기기. 이름은 localStorage crs_stk_v1.
 - 출석판 특별한 날(SPECIAL_2027): 새해 첫 주일 1/3, 설날 2/7(연휴 2/6~9), 부활절 3/28, 어린이주일 5/2, 추수감사 11/21(교회마다 다름), 한 해 마무리 12/26. 2028판은 sundays(2028)와 새 표시를 더한다.
-- 반응 버튼: 페이지에 RX 자리(teach 묶음, p:/teachers/stickers/)와 RXJS, rx.js(feat-react 브랜치와 같은 파일)를 넣었다. 서버 함수(supabase/crossero_rx.sql)가 없으면 버튼이 안 보인다. feat-react가 main에 합쳐지면 site_chrome이 RX 자리를 다시 만든다. '써 보신 선생님' 안내(#stRxHead)는 버튼이 보일 때만 나온다. 유료 방향은 디지털만(실물 시트는 만두가 접음, 2026-12-12): 절기 스티커팩 2,900원·절기팩 포함 제안, 만두 결정 대기 — 계획은 mandu-plans plans/goods/2026-12-12-lamb-praise-stickers.md.
+- 반응 버튼: 페이지에 RX 자리(teach 묶음, p:/teachers/stickers/)와 RXJS, rx.js(feat-react 브랜치와 같은 파일)를 넣었다. 서버 함수(supabase/crossero_rx.sql)가 없으면 버튼이 안 보인다. feat-react가 main에 합쳐지면 site_chrome이 RX 자리를 다시 만든다. '써 보신 선생님' 안내(#stRxHead)는 버튼이 보일 때만 나온다. 유료 방향은 디지털만(실물 시트는 만두가 접음, 2026-12-12): 부활절 스티커팩 2,900원 판매 중, 절기팩에 포함 — 계획은 mandu-plans plans/goods/2026-12-12-lamb-praise-stickers.md.
 - 다음 후보(만두 결정 대기): 유료 Vol.1(50종) 여부·가격, 실물 시트(계획은 mandu-plans plans/goods/2026-12-12-lamb-praise-stickers.md).
 
 ## 교회 행사 전단지 만들기 (/flyer/) — 2026-12-12 공개
@@ -74,10 +74,11 @@
 ## 성탄~설 교회 절기팩 (/church-pack/) — 2026-12-12 공개
 - 생성: `python3 build_church_pack.py && python3 site_chrome.py`. 결제는 기존 흐름(계좌 입금 → 구글 신청서 → 이메일 코드). 계좌·신청서 주소·가격표는 support.html과 같게 유지.
 - 코드: auth.js LONG_PASS "CRS-S1-" { until } — 발급한 코드를 ISSUED_LONG_CODES에 적으면 until 날 자정까지 무제한. 다음 절기팩(예: 사순절~부활절)은 같은 방식으로 새 접두어와 until을 더한다.
+- 절기팩에 부활절 어린양 스티커팩 포함(2026-12-12): 구매 칸·코드 받기 단계·FAQ에 표시. 발급할 때 S1 코드와 E1 코드(mandu-plans/tools/easter-pack/codes.txt)를 같이 보낸다.
 - 절기 달력은 SEASONS (시작·끝 MM-DD, 주소가 None이면 '준비 중'), 절기팩 밖 칸은 OUT_OF_PACK. 새 자료를 열면 None을 주소로 바꾼다.
 - BUY_MODE "form"(기본) / "link"(BUY_URL 결제 링크). SELLER(사업자 정보)·REFUND가 비어 있으면 판매자 정보 칸은 안 보인다. 2026-12-12 만두 결정: 사업자 정보 표시는 지금은 하지 않고 수익이 늘면 다시 검토(전자상거래법 제10조 첫 화면 표시 의무와 매출 기준 없음은 안내함). 넣을 때는 별도 사업용 전화·이메일을 검토.
 - 실제 구매 금액은 1천~3천원대(2026-02~12 신청서). 사업자등록·통신판매업 신고가 된 사업자(블루루반)가 있음(2026-12-12 만두). 사업자 세부 정보는 이 공개 저장소에 적지 않는다. 결제 서비스 가입·약관 동의는 대표자 본인이 한다.
-- 계좌: 이용권은 사업자(블루루반) 계좌(support.html의 <!--PASS-BANK--> <!--PASS-HOLDER--> 와 build_church_pack.BANK/BANK_NAME, BANK_NAME = 실제 예금주 표시. 구글 신청서 설명의 입금 계좌와 같게), 후원은 김민규 계좌(대가 없음). 1일권은 인쇄 10회. 구글 신청서(편집은 만두 계정)에 절기팩 항목 있음.
+- 계좌: 이용권은 사업자(블루루반) 계좌(support.html의 <!--PASS-BANK--> <!--PASS-HOLDER--> 와 build_church_pack.BANK/BANK_NAME, BANK_NAME = 실제 예금주 표시. 구글 신청서 설명의 입금 계좌와 같게), 후원은 김민규 계좌(대가 없음). 1일권은 인쇄 10회. 구글 신청서(편집은 만두 계정)에 절기팩 항목 있음. 부활절 어린양 스티커팩 항목은 2026-12-12 추가.
 
 
 ## 인사말·문구 모음 (/greetings/) — 2026-12-12 공개(main, 만두 "올려줘")
