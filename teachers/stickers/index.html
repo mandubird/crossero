@@ -310,8 +310,8 @@ body:not(.has-pass).has-name .cn-lock{display:block}
 </div>
 <div class="st-tools"><button type="button" class="main" id="stPrint">🖨️ 인쇄하기</button><span id="stCount" style="align-self:center;font-size:14px;color:#556"></span></div>
 <div id="stStage"><div id="stPaper"></div></div>
-<h2>써 보신 선생님, 어땠나요?</h2>
-<p class="r-p">더 많은 어린양 스티커(절기·성경 인물·퍼즐)를 준비하고 있어요. 아래 버튼으로 알려 주시면 다음 스티커에 반영할게요.</p>
+<div id="stRxHead" hidden><h2>써 보신 선생님, 어땠나요?</h2>
+<p class="r-p">아래 버튼으로 알려 주시면 다음 어린양 스티커를 고를 때 참고할게요.</p></div>
 <!--RX--><div class="rx" data-item="p:/teachers/stickers/" data-set="teach" hidden></div><!--/RX-->
 <h2>함께 쓰면 좋은 자료</h2>
 <div class="r-grid"><a class="r-card" href="/church-pack/" data-ga="stk_related" data-ga-label="/church-pack/"><i>📅</i><b>성탄~설 교회 절기팩</b><span>겨울 절기 인쇄물을 우리 교회 이름으로 · 5,000원</span></a><a class="r-card" href="/teachers/sunday-school-puzzles.html" data-ga="stk_related" data-ga-label="/teachers/sunday-school-puzzles.html"><i>🧩</i><b>주일학교 성경 퍼즐</b><span>다 풀면 ‘성경 퍼즐 완성!’ 스티커</span></a><a class="r-card" href="/teachers/bible-school/" data-ga="stk_related" data-ga-label="/teachers/bible-school/"><i>⛺</i><b>겨울성경학교 진행 꾸러미</b><span>진행표·공과·퀴즈·수료증</span></a><a class="r-card" href="/memorize/" data-ga="stk_related" data-ga-label="/memorize/"><i>🧠</i><b>성경 암송 챌린지</b><span>외우면 ‘말씀을 배웠어요’ 스티커</span></a><a class="r-card" href="/worksheet/" data-ga="stk_related" data-ga-label="/worksheet/"><i>📝</i><b>성경 활동지 만들기</b><span>빈칸 채우기·단어 찾기</span></a><a class="r-card" href="/flyer/?e=winter" data-ga="stk_related" data-ga-label="/flyer/?e=winter"><i>🖨️</i><b>교회 행사 전단지</b><span>겨울성경학교 안내·신청서</span></a></div>
@@ -328,6 +328,7 @@ body:not(.has-pass).has-name .cn-lock{display:block}
 </footer>
 <script src="/ga-events.js"></script><script src="/subscribe.js"></script><script src="/auth.js"></script>
 <script>
+(function(){var h=document.getElementById('stRxHead'),b=document.querySelector('.rx[data-item="p:/teachers/stickers/"]');if(!h||!b)return;var f=function(){h.hidden=b.hidden;};f();if(window.MutationObserver)new MutationObserver(f).observe(b,{attributes:true,attributeFilter:['hidden']});})();
 (function(){
   var KEY='crs_stk_v1';
   function $(i){return document.getElementById(i);}

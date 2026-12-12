@@ -288,6 +288,7 @@ CSS = """
 """
 
 JS = r"""
+(function(){var h=document.getElementById('stRxHead'),b=document.querySelector('.rx[data-item="p:/teachers/stickers/"]');if(!h||!b)return;var f=function(){h.hidden=b.hidden;};f();if(window.MutationObserver)new MutationObserver(f).observe(b,{attributes:true,attributeFilter:['hidden']});})();
 (function(){
   var KEY='crs_stk_v1';
   function $(i){return document.getElementById(i);}
@@ -422,8 +423,8 @@ def page():
 </div>
 <div class="st-tools"><button type="button" class="main" id="stPrint">🖨️ 인쇄하기</button><span id="stCount" style="align-self:center;font-size:14px;color:#556"></span></div>
 <div id="stStage"><div id="stPaper"></div></div>
-<h2>써 보신 선생님, 어땠나요?</h2>
-<p class="r-p">더 많은 어린양 스티커(절기·성경 인물·퍼즐)를 준비하고 있어요. 아래 버튼으로 알려 주시면 다음 스티커에 반영할게요.</p>
+<div id="stRxHead" hidden><h2>써 보신 선생님, 어땠나요?</h2>
+<p class="r-p">아래 버튼으로 알려 주시면 다음 어린양 스티커를 고를 때 참고할게요.</p></div>
 <!--RX--><div class="rx" data-item="p:/teachers/stickers/" data-set="teach" hidden></div><!--/RX-->
 <h2>함께 쓰면 좋은 자료</h2>
 {relh}
