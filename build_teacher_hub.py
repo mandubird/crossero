@@ -178,6 +178,7 @@ def hub():
 <h2>교사를 위한 글</h2>
 <div class="cards">
   <a class="card" href="/teachers/bible-school/"><b>겨울·여름성경학교 진행 꾸러미 <small style="color:#d6336c">NEW</small></b><span>주제 3가지 · 하루·이틀 진행표 · 교사용 공과 · 퀴즈쇼 · 암송 카드 · 수료증</span></a>
+  <a class="card" href="/worship/chords/"><b>찬양 코드 조옮김 · 콘티표 <small style="color:#d6336c">NEW</small></b><span>코드만 넣으면 키·카포·숫자 코드가 바뀌고, 곡 순서·전환 코드를 A4 콘티표로</span></a>
   <a class="card" href="/teachers/encouragement.html"><b>가르치다 지칠 때 - 주일학교 교사를 위한 격려</b><span>번아웃, 인정, 동역자에 대한 이야기</span></a>
   <a class="card" href="/church-bulletin-puzzle.html"><b>교회·주일학교 활용 가이드</b><span>주보·공과·소그룹 활용법, 시범 이용 신청</span></a>
   <a class="card" href="/flyer/"><b>교회 행사 전단지 만들기</b><span>성탄·송구영신·신년 특새·겨울성경학교 안내문, 글자만 바꿔 인쇄</span></a>
