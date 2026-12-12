@@ -63,6 +63,13 @@
 - 계좌: 이용권은 사업자(블루루반) 계좌(support.html의 <!--PASS-BANK--> <!--PASS-HOLDER--> 와 build_church_pack.BANK/BANK_NAME, BANK_NAME = 실제 예금주 표시. 구글 신청서 설명의 입금 계좌와 같게), 후원은 김민규 계좌(대가 없음). 1일권은 인쇄 10회. 구글 신청서(편집은 만두 계정)에 절기팩 항목 있음.
 
 
+## 인사말·문구 모음 (/greetings/) — 2026-12-12 브랜치 feat-greetings (main 아님)
+- 생성: `python3 build_greetings.py && python3 site_chrome.py`. 문구 greetings_data.py (MSG = (상황 ny/ye, 받는 사람 키들, 말투 p/w/m/f, 문구)), 페이지 설정 build_greetings.PAGES.
+- 문구는 모두 직접 쓴다(다른 사이트 문구 금지). ○○ = 이름 자리. 신앙 표시는 받는 사람에 pastor/church 가 있거나 FAITH_STARTS 로 시작하는 문구.
+- 말씀(VERSES)은 빌드 때 BIBLE.csv와 대조(틀리면 빌드 오류). 새 구절도 개역한글 원문 그대로.
+- 이미지: `GREET_FONT_DIR=<Pretendard 폴더> python3 gen_greeting_images.py` (맥은 글꼴 지정 없이). 그림은 모두 코드로 그림, 외부 사진·무료 이미지 안 씀.
+- 다음 묶음: 설날(2027-01 공개 목표, 띠 이야기는 설에 더 정확), 생일·기념일, 위로·조문, 직장. OCC/MSG/PAGES/SOON 에 더한다. 2027년 말에는 '2027' 문구와 이미지·VERSES를 다음 해로.
+
 ## 송구영신 카운트다운 홍보 띠 (2026-12-12)
 - site_chrome.py `cdb_html()`: 모바일은 메뉴 아래 띠, PC(1280px+)는 오른쪽 옆면 카드. `CDB_END_UTC` 이후 JS가 숨김(2027-01-01 0시 KST).
 - 제외 페이지: verse/new-year/countdown/, quiet/, play.html, play2.html. 다음 해에는 CDB_END_UTC와 '2027' 문구만 바꿔 재사용.

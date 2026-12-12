@@ -2,6 +2,26 @@
 
 새 기록을 위에 추가한다. 형식: 날짜 · 무엇을 · 왜 · 바꾼 파일.
 
+## 2026-12-12 인사말·문구 모음 (/greetings/) — 미리보기 브랜치 feat-greetings (main 아님, 만두 '올려줘' 기다리는 중)
+- 계기: 만두가 연말·새해·명절·경조사 인사 문구를 받는 사람별로 골라 복사하는 기능과 2027 양띠 이미지를 요청. 무료로 운영(검색으로 일반 방문자를 데려오는 입구).
+- 첫 묶음 범위: 2027 새해 인사 74개 + 12월·연말 인사 34개 = 108개(모두 직접 씀, 다른 인사말 사이트 문구를 옮기지 않음), 양띠 이미지 5종, 검색 의도별 페이지.
+  다음 묶음(설날 2027-01, 생일·기념일, 위로·조문, 직장)은 greetings_data.OCC/MSG + build_greetings.PAGES 에 더한다. 허브의 '준비 중' 칸 = SOON.
+  안 한 것: 댓글·'응원 한마디' 게시판, Supabase, 광고·유료 기능(만두·코디네이터 결정).
+- 페이지 9쪽: /greetings/ 허브, /greetings/new-year/ (받는 사람·말투·길이 거르기 전체), /greetings/year-end/ (12월·연말),
+  /greetings/new-year/{boss,client,parents,friends,church}.html, /greetings/new-year/images.html.
+- 기능: 문구나 '복사'를 누르면 복사(클립보드, 안 되면 예전 방식). 보내기 기능 없음. '받는 분 이름' 칸에 쓰면 문구 속 ○○ 자리에 들어감(localStorage crs_greet_name).
+  '말씀 한 줄 붙이기'(개역한글 9구절, 빌드 때 BIBLE.csv와 대조)를 고르면 복사할 때 문구 아래에 붙음. 주소 ?to=boss&tone=p&len=s 로 미리 고를 수 있음.
+  GA 이벤트: greet_copy(label=문구 id), greet_filter, greet_img_save, greet_img_share, greet_nav, greet_related, greet_hub.
+- 페이지 이름은 검색어 조사 기준: 키자드(네이버 검색량 표) 기준 12월인사말·연하장·송년회인사말·새해인사말 순으로 많음 → '12월·연말 인사말', '새해 인사말', '모바일 연하장' 표현을 제목·설명에 씀.
+  네이버 자동완성은 이 환경에서 막혀 확인 못 함.
+- 이미지: gen_greeting_images.py 가 직접 그림(외부 사진 없음). 1080×1350 세로 jpg + 540px 미리보기, og 이미지 images/og/greetings.jpg.
+  귀여운 양(빨간 목도리 = 정미년 붉은 양), 양떼 언덕 해돋이, 근하신년 카드, 눈 내린 새 아침(애가 3:23), 목자와 양(시 23:1). 띠는 음력 설(2027-02-07) 기준이라는 안내를 페이지에 넣음.
+  이 컴퓨터(클라우드)에서는 Pretendard 글꼴(OFL, npm pretendard)로 그렸음: GREET_FONT_DIR=<폴더> python3 gen_greeting_images.py. 맥에서는 글꼴 지정 없이 AppleSDGothicNeo. 한자는 글꼴에 없어 안 씀.
+- 연결: 공용 푸터 '말씀·묵상'에 '💌 새해·연말 인사말', 홈 NEW 띠 맨 앞, 송구영신 카운트다운 아래 링크, 송구영신 진행 가이드 버튼, /newyear/ 위쪽 버튼, llms.txt(build_map_page.py), sitemap(GREETINGS 구간).
+- 바꾼 파일: greetings_data.py·build_greetings.py·gen_greeting_images.py(새), greetings/*, images/greetings/*, images/og/greetings.jpg, site_chrome.py, build_countdown.py, build_newyear_guide.py, build_newyear_service.py, build_map_page.py,
+  verse/new-year/countdown/index.html, verse/new-year/guide/index.html, newyear/index.html, llms.txt, sitemap.xml, CLAUDE.md, 공용 푸터가 들어간 전체 html(site_chrome).
+- 확인 못 한 것: 아이폰 사파리에서 '저장' 버튼 동작(길게 눌러 저장 안내를 붙임), 카톡 안 브라우저에서 복사·공유.
+
 ## 2026-12-12 교회 초대 QR 공개 (feat/church-page → main, 만두 "올려줘")
 - main에 합침(오늘 main에 먼저 들어간 성경학교·읽기표·후원 오리·카운트다운 띠와 함께). DEVLOG 겹침만 손으로 풀었고 나머지는 자동 병합.
 - QR·공유·고치기 링크 주소를 location.origin 대신 https://crossero.com 으로 고정(build_church.py SITE). 이유: 만두가 미리보기에서 만든 QR을 찍으니 vercel.app 미리보기 주소로 감.

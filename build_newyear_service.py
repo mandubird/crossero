@@ -92,6 +92,7 @@ def render_hub():
     out.append('<a class="cta" href="/newyear/watchnight-order.html" data-ga="newyear_cta_order">🕛 송구영신예배 순서 바로 보기<small>밤 10시 50분 시작 · 카운트다운 · 말씀 뽑기 · 서로 축복까지</small></a>')
     out.append('<a class="cta" href="/verse/new-year/guide/" style="background:linear-gradient(135deg,#16294f,#2c4a8a)" data-ga="newyear_cta_guide">🎴 새해 말씀 뽑기 진행 가이드<small>말씀카드 수량 계산 · 30분 진행 순서 · 무료 인쇄</small></a>')
     out.append('<a class="cta" href="/flyer/?e=newyear" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)" data-ga="newyear_cta_flyer">🖨️ 송구영신예배 안내 전단지<small>교회 이름만 바꿔 주보 삽입용·A4로 인쇄</small></a>')
+    out.append('<a class="cta" href="/greetings/new-year/" style="background:linear-gradient(135deg,#c2410c,#9a3412)" data-ga="newyear_cta_greet">💌 2027 새해 인사말 모음<small>목사님·성도·가족에게 보낼 문구 복사 · 양띠 새해 이미지</small></a>')
     for g, slugs in GROUPS:
         out.append(f"<h2>{esc(g)}</h2>")
         out.extend(card(BY[s]) for s in slugs)
