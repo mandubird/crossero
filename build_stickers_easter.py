@@ -74,7 +74,7 @@ def page():
            '<span>40mm·22mm A4 PDF + 투명 PNG 24장 · 한 번 사면 계속 다시 받기 · 자동 결제 없음</span></div>'
            '<p class="es-incl">🎁 <a href="/church-pack/">성탄~설 교회 절기팩</a>(5,000원)을 사시면 이 스티커팩 코드도 함께 보내 드려요.</p>'
            f'<ol class="es-steps"><li><b>입금</b><span>{bank} · {price}</span></li>'
-           f'<li><b>신청서 쓰기</b><span>이용권 종류에서 <b>{PACK_NAME}</b>을 골라 주세요(목록에 없으면 남기는 말에 적어 주세요).</span>'
+           f'<li><b>신청서 쓰기</b><span>이용권 종류에서 <b>{PACK_NAME}</b>을 골라 주세요.</span>'
            f'<a class="r-btn main" href="{CP.FORM_URL}" target="_blank" rel="noopener" data-ga="easter_pack_buy" data-ga-label="form">🎫 신청서 쓰기 →</a></li>'
            '<li><b>코드 받기</b><span>입금을 확인하면 이메일로 코드(CRS-E1-…)를 보내 드려요. 아래 칸에 넣으면 바로 내려받아요.</span></li></ol></div>')
     dl = "".join(f'<button type="button" data-f="{b}" data-n="{esc(n)}" data-ga="easter_pack_download" data-ga-label="{b}">{esc(lbl)}</button>' for b, n, lbl in P.FILES)

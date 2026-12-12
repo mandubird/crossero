@@ -131,7 +131,7 @@ def buy_html():
     rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td></tr>" for a, b, c in PASSES)
     return (f'<div class="cp-buybox" id="buy"><div class="cp-price"><small>{esc(PACK_NAME)}</small><b>{price}</b>'
             f'<span>지금부터 {esc(PACK_UNTIL_TEXT)}까지 · 인쇄 무제한 · 자동 결제 없음</span>'
-            '<span class="cp-gift">🎁 덤: <a href="/teachers/stickers/easter/">부활절 어린양 스티커팩</a>(2,900원) 함께 드려요</span></div>{how}'
+            f'<span class="cp-gift">🎁 덤: <a href="/teachers/stickers/easter/">부활절 어린양 스티커팩</a>(2,900원) 함께 드려요</span></div>{how}'
             '<p class="cp-have" id="cpHave" hidden></p></div>'
             '<details class="cp-other"><summary>다른 기간 이용권 보기</summary>'
             f'<table class="r-table"><thead><tr><th>기간</th><th>금액</th><th>인쇄</th></tr></thead><tbody>{rows}</tbody></table>'
