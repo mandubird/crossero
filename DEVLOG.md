@@ -2,6 +2,28 @@
 
 새 기록을 위에 추가한다. 형식: 날짜 · 무엇을 · 왜 · 바꾼 파일.
 
+## 2026-12-12 (추가) 매일 쇼츠 16편 예약 완료
+- 만두 허락("예약해줘") 후 십자가로세로 채널(UCSxRJ2gACzTJVAXtM5mpn4w)에 16편 모두 예약 공개, 한국 시간 20:00. 앞서 예약한 3편(12/14·12/17·12/28)과 합쳐 12/13~12/31 매일 1편.
+- 설정: 제목·설명·태그 16개, 아동용 아님, 연령 제한 아니요, 유료 프로모션 아니요, AI 사용 아니요, 언어 한국어, 시간대 현지 시간(GMT+0900). `daily_sets.json`의 각 `yt`에 `video_id`, `status: scheduled` 기록.
+  - 12/13 verse → https://youtube.com/shorts/PBMPRGHO7H0
+  - 12/15 ox → https://youtube.com/shorts/lunFq_I7ofY
+  - 12/16 play → https://youtube.com/shorts/2umaG-hV75A
+  - 12/18 cw → https://youtube.com/shorts/RdQSRAe-B_U
+  - 12/19 reading → https://youtube.com/shorts/_pOr6LsbDBA
+  - 12/20 verse → https://youtube.com/shorts/zNF1fTd2KyM
+  - 12/21 bethlehem → https://youtube.com/shorts/scZ4fqfCCwo
+  - 12/22 ox → https://youtube.com/shorts/2PY_7jJk87U
+  - 12/23 flyer → https://youtube.com/shorts/cQB-o567JeU
+  - 12/24 eve → https://youtube.com/shorts/RstP7-qdflA
+  - 12/25 cw → https://youtube.com/shorts/07C0ZPN2x4E
+  - 12/26 reading → https://youtube.com/shorts/eipFprGwMgc
+  - 12/27 verse → https://youtube.com/shorts/Ndnmx2a6xyE
+  - 12/29 ox → https://youtube.com/shorts/LPMZ3hv1xlk
+  - 12/30 newyear → https://youtube.com/shorts/X1yq6BjIFzo
+  - 12/31 eve → https://youtube.com/shorts/Cn6RDjY7Dmw
+- 실수와 고친 점: d1219_reading이 날짜 입력이 안 먹어 12/13로 잡혔다가 동영상 세부정보에서 12/19로 고침. 이후 예약 버튼 전에 날짜·시간·시간대를 확인하는 단계를 넣음.
+- 다음: 고정댓글은 각 영상 공개 후 만두가 말할 때 `pinned_comment`로 단다. 공개 48시간·7일 뒤 분석.
+
 ## 2026-12-12 (추가) 매일 쇼츠 16편 (12/13~12/31) 만들기 — 업로드는 만두 허락 후
 
 만두 요청: "쇼츠 하루에 하나씩, 12월 말까지. 교회 절기 잘 체크하고, 주 단위로 같은/비슷한 콘텐츠 반복."
