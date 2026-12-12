@@ -36,7 +36,7 @@
 ## 유튜브 쇼츠 (youtube_shorts_generator/)
 - 절기 쇼츠: `generate_season.py` + `season_sets.json`(문제, 제목·설명·태그·고정댓글·예약 시간). 0초부터 문제가 보이는 20초 퀴즈. 자세한 이유는 DEVLOG 2026-12-12.
 - 매일 쇼츠(2026-12-13~31): `generate_daily.py` + `daily_sets.json`. 요일마다 같은 형식(일 말씀 빈칸 · 월 퀴즈 · 화 OX · 수 자료 고르기 · 목 말씀 퀴즈 · 금 미니 가로세로 · 토 통독). 1월에 이어 갈 때도 요일 틀은 유지하고 문제만 새로 쓴다. 성경 문장은 data/bible에서 확인하고 쓴다.
-- 하루 2편 추가분(2026-12-13~2027-01-15, 08:00 + 1월 20:00): `build_more_sets.py` → `more_sets.json`, `SHORTS_SETS=more python3 generate_daily.py`. 형식 chat(카톡 인사 3개)·images(양띠 이미지 고르기) 추가. 화면 글에 한자·이모지 금지(글꼴에 없음). 자세한 내용 DEVLOG 2026-12-12. 49편 모두 예약 완료(영상 ID: `more_uploads.json`). 1/16부터는 하루 1편(20:00)만 남으니, 이어서 채울 때는 08:00 칸부터.
+- 하루 2편 추가분(2026-12-13~2027-01-15, 08:00 + 1월 20:00): `build_more_sets.py` → `more_sets.json`, `SHORTS_SETS=more python3 generate_daily.py`. 형식 chat(카톡 인사 3개)·images(양띠 이미지 고르기) 추가. 화면 글에 한자·이모지 금지(글꼴에 없음). 자세한 내용 DEVLOG 2026-12-12. 49편 모두 예약 완료(영상 ID: `more_uploads.json`). 2027-01-16부터는 예약된 쇼츠가 없으니 그 전에 다음 묶음을 만든다(08:00·20:00 두 칸).
 - 퍼즐 퀴즈 쇼츠: `generate_batch.py`(주 3편, shorts_state.json은 만두 맥에만 있음).
 - 채널: 만두 Chrome의 구글 계정 안 브랜드 채널 '십자가로세로'. 오호아재·테라스페이스와 채널이 다르니 업로드 전 채널 이름 확인.
 - 예약 공개 영상은 공개 전 댓글이 막혀 있어서 고정댓글은 공개 후에 단다.
