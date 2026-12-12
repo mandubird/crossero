@@ -2,7 +2,7 @@
 
 새 기록을 위에 추가한다. 형식: 날짜 · 무엇을 · 왜 · 바꾼 파일.
 
-## 2026-12-12 성경 읽기표 고르기 (/reading/plans/, /reading/mcheyne/, /reading/90days/, /reading/nt/) — 미리보기 브랜치 feat/reading-plans (만두 '1번 2번 하자', 공개는 '올려줘' 뒤)
+## 2026-12-12 성경 읽기표 고르기 (/reading/plans/, /reading/mcheyne/, /reading/90days/, /reading/nt/) — 2026-12-12 main에 합쳐 공개 (만두 '1번 2번 하자' → '올려줘', 브랜치 feat/reading-plans)
 - 무엇을: 1년 1독(기존)·맥체인·90일·신약 하루 1장을 비교하고 두 가지 질문(통독 경험·하루 시간)으로 골라 주는 페이지와, 읽기표 3개(날짜별 전체 표, 오늘 분량, 날짜별 체크, 시작일 바꾸기, A4 인쇄, 이용권이면 교회 이름 인쇄). 각 줄을 누르면 개역한글 본문(/bible/?b=&c=, 장 안 절 범위면 vf·vt)으로 간다.
 - 왜: 블로그 「나는 크리스천입니다」의 2010년대 인기 중심이 읽기표 글(약 15편)이었고, 지금 crossero는 1년 1독 한 가지 순서만 있음. 12월 말~1월이 가장 찾는 때라 12/26 전 공개 목표. 근거: mandu-plans plans/blog/2026-12-12-crossero-service-picks.md
 - 맥체인 데이터: 1842년 원본(저작권 문제 없음)을 옮긴 공개 자료 두 곳(github speric/mcheyne-api plan.json, willswire/mcheyne PlanConstants.swift)을 365일 × 4곳 모두 대조 — 범위가 모두 같고 표기만 다름('12:22ff' / '12:22-51'). 개역한글 장·절 수 검사 통과, 모든 장이 빠짐없이 들어감(구약 1번, 신약·시편 2번). 시편은 '편'으로 표기. reading_plans_data.py 맨 아래 __main__ 으로 다시 검사 가능.
@@ -13,6 +13,19 @@
 - 바꾼 파일: reading_plans_data.py(새), build_reading_plans.py(새), reading/plans·mcheyne·90days·nt/index.html(새), build_reading.py, build_church_pack.py, site_chrome.py, llms.txt, sitemap.xml, 푸터가 들어간 전체 html(푸터 한 줄).
 - 다시 만들 때: python3 build_reading_plans.py && python3 site_chrome.py
 - 확인 못 한 것: 실제 프린터 인쇄, 아이폰 사파리 인쇄.
+
+## 2026-12-12 겨울·여름성경학교 진행 꾸러미 (/teachers/bible-school/) — 2026-12-12 main에 합쳐 공개 (만두 '1번 2번 하자' → '올려줘', 브랜치 feat/bible-school)
+- 무엇을: 주제 3가지(빛의 자녀 엡 5:8 · 선한 목자 예수님 요 10:11 · 말씀은 내 발의 등 시 119:105)를 고르고 하루·이틀을 고르면, 그 주제에 맞춘 진행표(교사 단톡 붙여넣기 복사), 준비 체크리스트, 교사용 공과 3과(개역한글 본문 원문·핵심 한 문장·분반 질문 3개·활동), 성경 퀴즈쇼 10문제(정답·구절), 암송 카드(A4 8장), 수료증 만들기가 한 페이지에 나온다. 부분별 A4 인쇄.
+- 왜: 블로그 「나는 크리스천입니다」에서 성경학교 자료 글이 꾸준히 읽혔고, 1월은 겨울성경학교 시기. crossero에는 활동지·퍼즐·전단지는 있지만 '하루를 어떻게 진행하나'를 묶은 곳이 없었다. 근거: mandu-plans plans/blog/2026-12-12-crossero-service-picks.md
+- 수익: 수료증은 이름 하나 한 장 무료. 이용권(절기팩 포함)이면 명단 전체 한꺼번에 인쇄(최대 200장) · 교회 로고 · 아래 '십자가로세로' 표시 숨기기. 절기팩 달력 '겨울성경학교' 칸의 첫 자료와 '이용권으로' 문구에 넣음. 진행표·공과 등 인쇄물의 교회 이름은 기존처럼 이용권일 때만 찍힘(.cname).
+- 검증: build_bible_school.py check() 가 주제 말씀을 BIBLE.csv와 글자 그대로, 퀴즈 정답 낱말이 표시한 절 본문에 들어 있는지 대조하고 다르면 멈춘다. 찬양은 저작권 때문에 곡·가사를 싣지 않고 교회가 쓰는 찬양을 쓰라고 안내.
+- 개인정보: 아이 이름은 localStorage crs_bs_v1 에만 저장, 서버 전송 없음, '이름 지우기' 버튼.
+- 검색: 질문형 제목·'결론부터' 요약·Article·FAQPage(7문)·BreadcrumbList JSON-LD, sitemap BSCHOOL 구간, llms.txt 한 줄.
+- 노출: 교사 허브(요약 문장 + NEW 카드), 절기팩 달력, 전단지 겨울성경학교 '함께 쓰기 좋은 자료' 첫 카드. 공용 푸터는 바꾸지 않음(읽기표 브랜치와 충돌 피함).
+- 바꾼 파일: bible_school_data.py(새), build_bible_school.py(새), teachers/bible-school/index.html(새), build_church_pack.py, build_flyer.py, build_teacher_hub.py, church-pack/index.html, flyer/index.html, teachers/index.html, llms.txt, sitemap.xml
+- 다시 만들 때: python3 build_bible_school.py && python3 site_chrome.py
+- 확인 못 한 것: 실제 프린터 인쇄, 아이폰 사파리에서 수료증 여러 장 인쇄.
+
 ## 2026-12-12 성탄 성극 대본 6편 추가 + '우리 부서에 맞는 대본 찾기' — 2026-12-12 main에 합쳐 공개 (만두 '올려줘', 브랜치 feat-xmas-plays)
 - 계기: 만두가 인터넷에서 모은 성탄 성극 대본 파일 23개(08~30번, 01~07번은 받지 못함)를 보내며 업데이트하자고 함.
 - 판단: 받은 원문은 올리지 않음. 여러 편에 다른 교회 이름·공연 연도·극본가·방송 정보·'출판된 대본 일부 수정' 문구가 있고(1990~2000년대 작품이라 저작권이 살아 있음), 한 편은 어린이 실명이 적혀 있음. 사이트 허브의 '다른 사이트 대본을 옮긴 것이 아님' 약속과도 맞지 않음.

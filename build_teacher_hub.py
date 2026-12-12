@@ -154,7 +154,7 @@ def hub():
 <div class="sub">퍼즐, 성경사전, 게시글을 한 번에 검색하세요</div>
 <div class="summary">이번 주 공과에 쓸 자료를 빨리 찾고 싶은 교사와 리더를 위해 만들었습니다. 본문 이름이나 인물, 주제를 입력하면 퍼즐·사전·게시글에서 한꺼번에 찾아 줍니다. 예) 다윗, 요나, 십계명, 로마서</div>
 
-<div class="summary" style="margin-top:12px">교사 허브에서 찾을 수 있는 자료: 성경 가로세로 퍼즐 {len(PUZZLES)}개(책별·인물별·주제별), 인물·지명·사건 사전 {len(ENTRIES)}항목, 성경 66권 요약, 퍼즐 해설 게시글 230여 개입니다. 학년(유치부·초등부·중고등부·청년·장년)에 맞춰 고르려면 아래 대상별 모음을 이용하세요. 성탄 시즌에는 <a href="/christmas/">성탄 성극 대본·소품·활동지</a>도 함께 쓰실 수 있습니다.</div>
+<div class="summary" style="margin-top:12px">교사 허브에서 찾을 수 있는 자료: 성경 가로세로 퍼즐 {len(PUZZLES)}개(책별·인물별·주제별), 인물·지명·사건 사전 {len(ENTRIES)}항목, 성경 66권 요약, 퍼즐 해설 게시글 230여 개입니다. 학년(유치부·초등부·중고등부·청년·장년)에 맞춰 고르려면 아래 대상별 모음을 이용하세요. 성탄 시즌에는 <a href="/christmas/">성탄 성극 대본·소품·활동지</a>도 함께 쓰실 수 있습니다. 겨울·여름성경학교를 준비한다면 <a href="/teachers/bible-school/">성경학교 진행 꾸러미</a>(진행표·공과·퀴즈·수료증)부터 보세요.</div>
 {HELPER}
 <div id="hub-search" style="margin:18px 0 6px;">
   <input id="q" type="search" placeholder="인물·책·주제 검색 (예: 다윗, 시편, 십계명)" aria-label="자료 검색" style="width:100%;padding:14px 16px;border:2px solid #bcd3f0;border-radius:12px;font-size:16px;">
@@ -177,6 +177,7 @@ def hub():
 <p>한 주 수업을 이렇게 구성할 수 있습니다. ① 도입: <a href="/quiz/">성경 퀴즈</a> 5문제 ② 본문: 오늘 본문을 함께 읽기 ③ 활동: <a href="/worksheet/">활동지</a>의 빈칸 채우기·단어 찾기 ④ 마무리: <a href="/memorize/">암송 챌린지</a>로 한 구절 외우기. 모든 자료는 가입 없이 무료로 쓸 수 있고, 교회 이름을 넣어 인쇄하는 기능은 이용권 안내를 참고하세요.</p>
 <h2>교사를 위한 글</h2>
 <div class="cards">
+  <a class="card" href="/teachers/bible-school/"><b>겨울·여름성경학교 진행 꾸러미 <small style="color:#d6336c">NEW</small></b><span>주제 3가지 · 하루·이틀 진행표 · 교사용 공과 · 퀴즈쇼 · 암송 카드 · 수료증</span></a>
   <a class="card" href="/teachers/encouragement.html"><b>가르치다 지칠 때 - 주일학교 교사를 위한 격려</b><span>번아웃, 인정, 동역자에 대한 이야기</span></a>
   <a class="card" href="/church-bulletin-puzzle.html"><b>교회·주일학교 활용 가이드</b><span>주보·공과·소그룹 활용법, 시범 이용 신청</span></a>
   <a class="card" href="/flyer/"><b>교회 행사 전단지 만들기</b><span>성탄·송구영신·신년 특새·겨울성경학교 안내문, 글자만 바꿔 인쇄</span></a>

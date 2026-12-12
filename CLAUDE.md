@@ -28,10 +28,15 @@
 - 저작권 원칙: 다른 교회·작가·방송·출판 대본은 원문도, 장면 순서를 그대로 따른 각색도 올리지 않는다. 쓸 수 있는 것은 성경 본문(개역한글), 저작권이 끝난 원작(예: 안데르센 1845, 헨리 반 다이크 1895)의 줄거리를 바탕으로 새로 쓴 글, 역사 기록(1818 '고요한 밤')뿐. 찬양 가사는 옛 찬송 제목만 적고 최근 곡 가사는 싣지 않는다.
 - 숫자 '19편'이 들어간 곳: build_christmas(자동), build_season, build_church_pack, build_newyear_service, build_flyer, build_map_page(llms.txt)와 그 결과 html. 대본 수가 바뀌면 같이 고친다.
 
-## 성경 읽기표 고르기 (/reading/plans/ 외 3쪽) — 2026-12-12 미리보기(feat/reading-plans)
+## 성경 읽기표 고르기 (/reading/plans/ 외 3쪽) — 2026-12-12 공개(main, 만두 "올려줘")
 - 생성: `python3 build_reading_plans.py && python3 site_chrome.py`. 데이터 reading_plans_data.py (맥체인 365일 영문 원표 MCHEYNE_EN → 한글 라벨·본문 링크, 90일·신약은 절 수 균형 분배).
 - 맥체인 표는 공개 자료 두 곳을 대조한 것. 고치지 말고, 고칠 일이 있으면 원 자료를 다시 대조할 것. `python3 reading_plans_data.py`로 빠진 장·절 수 검사.
 - 읽기표를 더할 때: PLANS(build_reading_plans.py)에 한 줄, DAYS에 데이터, 페이지 함수 하나, update_sitemap의 urls.
+
+## 성경학교 진행 꾸러미 (/teachers/bible-school/) — 2026-12-12 공개(main, 만두 "올려줘")
+- 생성: `python3 build_bible_school.py && python3 site_chrome.py`. 내용은 bible_school_data.py (THEMES: 주제 말씀·공과 3과·퀴즈 10문제, DAY1/DAY2A/DAY2B 진행표, PREP 체크리스트).
+- 말씀·퀴즈 정답은 생성 때 BIBLE.csv와 자동 대조(check). 주제를 더할 때도 개역한글 원문 그대로 적고, 퀴즈 정답은 그 절에 실제로 있는 낱말로.
+- 찬양 곡·가사는 싣지 않는다(저작권). 수료증 이용권 기능: 명단 일괄 인쇄·로고·표시 숨기기. 무료는 첫 이름 1장.
 
 ## 송구영신·신년 예배 자료 (/newyear/)
 - 생성: `python3 build_newyear_service.py && python3 site_chrome.py`. 내용은 newyear_service_data.py (kind: order 예배 순서 / reading 개역한글 낭독 / confess 고백문 / skit 스킷, 상상 대사는 True 표시 → ✱).

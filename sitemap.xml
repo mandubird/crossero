@@ -3322,33 +3322,6 @@
   </url>
   <!-- TODAY-END -->
 
-  <!-- READPLANS-START -->
-  <url>
-    <loc>https://crossero.com/reading/plans/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://crossero.com/reading/mcheyne/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://crossero.com/reading/90days/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://crossero.com/reading/nt/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- READPLANS-END -->
-
   <!-- READING-START -->
   <url>
     <loc>https://crossero.com/reading/</loc>
@@ -3393,4 +3366,40 @@
     <priority>0.7</priority>
   </url>
   <!-- CHURCHPACK-END -->
+
+  <!-- BSCHOOL-START -->
+  <url>
+    <loc>https://crossero.com/teachers/bible-school/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- BSCHOOL-END -->
+
+  <!-- READPLANS-START -->
+  <url>
+    <loc>https://crossero.com/reading/plans/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/reading/mcheyne/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/reading/90days/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/reading/nt/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- READPLANS-END -->
 </urlset>
