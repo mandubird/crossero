@@ -5,7 +5,7 @@
 ## 2026-12-12 어린양 칭찬 스티커 공개(main, 만두 👍 '공개할까요?'에 동의)
 - feat-stickers를 main에 합침 → https://crossero.com/teachers/stickers/ 공개.
 - 공개 전 정리: '더 많은 어린양 스티커(절기·성경 인물·퍼즐)를 준비하고 있어요' 문구는 정해진 계획이 아니라서 뺌. '써 보신 선생님, 어땠나요?' 안내는 반응 버튼이 실제로 보일 때만 나오게 함(서버 SQL 전에는 버튼이 숨겨져 안내만 남는 걸 막음).
-- 정하지 않은 것: 3,900원 단독 팩은 만들지 않음. 절기팩에 묶을지는 만두 결정 대기. 실물 시트는 선생님 시험 뒤(mandu-plans plans/goods/2026-12-12-lamb-praise-stickers.md).
+- 정하지 않은 것: 3,900원 단독 팩은 만들지 않음. 실물 시트는 만두 판단으로 접고 디지털만(절기 스티커팩 2,900원 제안, 결정 대기 — mandu-plans plans/goods/2026-12-12-lamb-praise-stickers.md).
 - 바꾼 파일: build_stickers.py, teachers/stickers/index.html.
 
 ## 2026-12-12 어린양 칭찬 스티커 12종 + 선생님 자료실 (/teachers/stickers/) — 미리보기 브랜치 feat-stickers

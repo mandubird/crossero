@@ -25,7 +25,7 @@
 - 결과물: teachers/stickers/*.pdf(40mm 24개, 22mm 70개, 칭찬판 10·20·30칸, 2027 출석판), lamb-stickers-png.zip, images/stickers/png(-notext)/*.png(투명 1000px), images/og/stickers.png. 칸 지름 22.8~26mm = 22mm 스티커가 들어감.
 - 칭찬판·출석판은 페이지에서 이름·반·'다 모으면'을 넣어 인쇄(<template>의 SVG, .f-name/.f-class/.f-goal/.f-church/.f-brand). 무료 1장, 이용권이면 명단 전체·표시 숨기기. 이름은 localStorage crs_stk_v1.
 - 출석판 특별한 날(SPECIAL_2027): 새해 첫 주일 1/3, 설날 2/7(연휴 2/6~9), 부활절 3/28, 어린이주일 5/2, 추수감사 11/21(교회마다 다름), 한 해 마무리 12/26. 2028판은 sundays(2028)와 새 표시를 더한다.
-- 반응 버튼: 페이지에 RX 자리(teach 묶음, p:/teachers/stickers/)와 RXJS, rx.js(feat-react 브랜치와 같은 파일)를 넣었다. 서버 함수(supabase/crossero_rx.sql)가 없으면 버튼이 안 보인다. feat-react가 main에 합쳐지면 site_chrome이 RX 자리를 다시 만든다. '써 보신 선생님' 안내(#stRxHead)는 버튼이 보일 때만 나온다. 단독 유료 스티커팩·절기팩 묶음은 아직 정하지 않음(만두 결정).
+- 반응 버튼: 페이지에 RX 자리(teach 묶음, p:/teachers/stickers/)와 RXJS, rx.js(feat-react 브랜치와 같은 파일)를 넣었다. 서버 함수(supabase/crossero_rx.sql)가 없으면 버튼이 안 보인다. feat-react가 main에 합쳐지면 site_chrome이 RX 자리를 다시 만든다. '써 보신 선생님' 안내(#stRxHead)는 버튼이 보일 때만 나온다. 유료 방향은 디지털만(실물 시트는 만두가 접음, 2026-12-12): 절기 스티커팩 2,900원·절기팩 포함 제안, 만두 결정 대기 — 계획은 mandu-plans plans/goods/2026-12-12-lamb-praise-stickers.md.
 - 다음 후보(만두 결정 대기): 유료 Vol.1(50종) 여부·가격, 실물 시트(계획은 mandu-plans plans/goods/2026-12-12-lamb-praise-stickers.md).
 
 ## 교회 행사 전단지 만들기 (/flyer/) — 2026-12-12 공개
