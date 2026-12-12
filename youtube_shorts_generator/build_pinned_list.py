@@ -3,7 +3,7 @@
 python3 build_pinned_list.py [html_out]
 - PINNED_COMMENTS.md (저장소 개발 문서, 날짜·시간·제목·링크·고정댓글)
 - html_out을 주면 복사 버튼이 있는 붙여넣기 페이지도 만든다.
-데이터: season_sets.json, daily_sets.json (yt.video_id), more_sets.json + more_uploads.json.
+데이터: season_sets.json, daily_sets.json (yt.video_id), more_sets.json + more_uploads.json, extra_sets.json(yt.video_id 있는 것만).
 """
 import json, sys, html
 from pathlib import Path
@@ -26,6 +26,12 @@ def load():
         if not u:
             continue
         rows.append(dict(id=s["id"], vid=u["video_id"], date=u["date"], time=u["time_kst"], title=s["yt"]["title"], pin=s["yt"]["pinned_comment"]))
+    for s in json.loads((HERE / "extra_sets.json").read_text()):
+        yt = s["yt"]
+        if not yt.get("video_id"):
+            continue
+        d, t = yt["schedule_kst"].split()
+        rows.append(dict(id=s["id"], vid=yt["video_id"], date=d, time=t, title=yt["title"], pin=yt["pinned_comment"]))
     rows.sort(key=lambda r: (r["date"], r["time"]))
     return rows
 

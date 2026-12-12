@@ -2,12 +2,13 @@
 
 새 기록을 위에 추가한다. 형식: 날짜 · 무엇을 · 왜 · 바꾼 파일.
 
-## 2026-12-12 (추가) 어린양 칭찬 스티커 소개 쇼츠 1편 (예약 전, 만두 확인 대기)
+## 2026-12-12 (추가) 어린양 칭찬 스티커 소개 쇼츠 1편 예약 완료
 - 왜: 만두 요청 "이것도 쇼츠로 하나 올려야겠네. 적당한 시점에 추가해서 업로드 해놔" (교사 자료 /teachers/stickers/ 어린양 칭찬 스티커 12종·칭찬판·2027 출석판).
 - 시점: 2026-12-29(화) 12:00 KST 제안. 08:00·20:00 칸은 1/15까지 모두 차 있어 낮 12시로 따로 넣음. 새해 첫 주일(1/3) 새 반 시작 5일 전이라 A4 라벨지를 사서 인쇄할 시간이 있음.
 - 영상(18초): 0초 "주일학교 칭찬 스티커 · 무료 인쇄" + 12종 격자 → 두 장씩 6묶음(칭찬·기도·말씀·참여·사랑·출석) → 칭찬판·2027 출석판 → "제일 필요한 스티커는?" 댓글 번호 유도 → 끝 화면 검색어 "십자가로세로 칭찬 스티커". 그림은 페이지의 lamb-stickers-png.zip(글자있음)과 PDF 판을 그대로 씀.
 - 만들기: `SHORTS_SETS=extra CROSSERO_FONT=<Pretendard-ExtraBold> python3 generate_daily.py` → output/extra/x1229_stickers.mp4. 형식 `stickers`(generate_daily.py), 데이터 `extra_sets.json`, 그림 `assets/stickers/`. generate_season.py 끝 화면 검색어를 세트별(end_search)로 바꿀 수 있게 함. PIN_KEYWORDS에 /teachers/stickers/ 추가.
-- 상태: 공개 게시라 만두가 제목·설명·태그·고정댓글 전문을 보고 허락한 뒤 예약 업로드. 업로드 후 영상 ID를 extra_sets.json에 적고 PINNED_COMMENTS.md·붙여넣기 페이지를 다시 만든다.
+- 상태: 만두가 제목·설명·태그·고정댓글 전문을 보고 "웅" → 십자가로세로 채널(UCSxRJ2gACzTJVAXtM5mpn4w)에 2026-12-29 12:00 GMT+0900 예약 완료. https://youtube.com/shorts/0r7PbkIkE9s (스튜디오 공개 상태 '예약됨' 확인). 태그 16개, 아동용 아님, 연령 제한·유료 프로모션·AI 아니요, 한국어.
+- 영상 ID는 extra_sets.json의 yt.video_id. build_pinned_list.py가 extra_sets.json도 읽게 바꿔 PINNED_COMMENTS.md(69편)와 붙여넣기 페이지(같은 주소) 다시 만듦. 고정댓글은 12/29 공개 뒤 붙여넣기.
 
 ## 2026-12-12 (추가) 쇼츠 고정댓글에서 주소 빼고 검색어로
 - 왜: 만두 지적 "쇼츠는 고정댓글에 링크 못 넣잖아". YouTube 고객센터(support.google.com/youtube/answer/13748639): 스팸·사기 방지로 쇼츠 댓글·설명의 URL은 클릭되지 않음. 클릭되는 곳은 채널 프로필 링크(최대 14개), 쇼츠 '관련 동영상' 링크 등.
