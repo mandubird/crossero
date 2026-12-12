@@ -59,7 +59,7 @@ EVENTS = [
 # 행사별 '함께 쓰기 좋은 자료' (전단지를 만든 사람이 몰랐던 서비스로 이어지게)
 REL = {
     "xmas": [("🧩", "성탄 성경 퍼즐", "가족·주일학교가 함께 푸는 성탄 낱말 퍼즐", "/christmas/puzzles.html"),
-             ("🎭", "성탄 성극 대본", "어린이·청년 발표회용 대본 13편", "/christmas/"),
+             ("🎭", "성탄 성극 대본", "어린이·청년 발표회용 대본 19편", "/christmas/"),
              ("⭐", "성탄 말씀 뽑기", "초청 손님께 드릴 성탄 말씀카드", "/verse/christmas/")],
     "newyear": [("🎴", "새해 말씀 뽑기", "송구영신예배 말씀카드 뽑기와 인쇄", "/verse/new-year/"),
                 ("🕛", "송구영신예배 순서와 대본", "순서 예시·낭독·고백문·스킷", "/newyear/"),
@@ -91,7 +91,8 @@ F_CSS = """
 .fl-wrap{max-width:1100px;margin:0 auto;padding:22px 16px 40px;color:#222;text-align:left}
 .fl-wrap h1{font-size:26px;line-height:1.4;margin:6px 0 8px;color:#0b3d73;word-break:keep-all}
 .fl-wrap h2{font-size:20px;margin:26px 0 10px;color:#0b3d73;word-break:keep-all}
-.fl-cols{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:22px;align-items:start}
+.fl-cols{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:22px;align-items:start}
+.fl-cols>*{min-width:0}
 .fl-lab{display:block;font-size:13px;font-weight:700;color:#0b3d73;margin:12px 0 5px}
 .fl-ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .fl-ev button{border:1px solid #bcd3f0;background:#fff;color:#0b3d73;border-radius:12px;padding:9px 10px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;text-align:left;min-height:52px}
@@ -161,7 +162,7 @@ F_CSS = """
 .st-c .fl-kicker{background:var(--c2);color:#fff;border-radius:99px;padding:calc(var(--k)*1.2mm) calc(var(--k)*5mm);letter-spacing:.06em}
 .st-c .fl-info{border:0;background:var(--c3);border-radius:calc(var(--k)*4mm);padding:calc(var(--k)*4mm) calc(var(--k)*5mm)}
 .fl-wrap .fl-empty{padding:30px;text-align:center;color:#778}
-@media(max-width:860px){.fl-cols{grid-template-columns:1fr}.fl-side{position:static}}
+@media(max-width:860px){.fl-cols{grid-template-columns:minmax(0,1fr)}.fl-side{position:static}}
 @media print{
   html,body{background:#fff!important;margin:0!important;padding:0!important}
   .fl-wrap{max-width:none;padding:0;margin:0}.fl-cols{display:block}.fl-side{position:static}
@@ -330,7 +331,7 @@ def page():
 </div>
 <div id="flLogoBox"><label class="fl-lab" for="flLogo">교회 로고 (이용권)</label><input type="file" id="flLogo" accept="image/*"> <button class="r-mini" type="button" id="flLogoDel">로고 빼기</button></div>
 <div class="fl-note" id="flPassOn" style="display:none;color:#1f7a3a;font-weight:700">🎫 이용권 사용 중이에요. 교회 로고 넣기와 아래쪽 표시 숨기기를 쓸 수 있어요.</div>
-<div class="fl-lock" id="flLock">🔒 <b>교회 로고 넣기</b>와 <b>아래쪽 표시 숨기기</b>는 <a href="/support.html#pass">이용권</a> 기능이에요. 나머지는 모두 무료로 쓸 수 있어요.</div>
+<div class="fl-lock" id="flLock">🔒 <b>교회 로고 넣기</b>와 <b>아래쪽 표시 숨기기</b>는 <a href="/support.html#pass">이용권</a> 기능이에요. 나머지는 모두 무료로 쓸 수 있어요. 성탄부터 설까지 쓰는 <a href="/church-pack/" data-ga="church_pack_link" data-ga-label="flyer">교회 절기팩(5,000원)</a>도 있어요.</div>
 <button class="r-btn main" type="button" id="flPrint" data-ga="flyer_print_click" style="width:100%;margin-top:12px">🖨️ 인쇄하기 · PDF 저장</button>
 <p class="fl-note">인쇄 창에서 <b>배경 그래픽 켜기</b>, 여백 <b>없음</b>, 배율 <b>100%</b>로 맞춰 주세요. 주보 삽입용은 A4 가로로 두 장이 나오니 가운데 점선을 따라 자르세요.</p>
 </div>

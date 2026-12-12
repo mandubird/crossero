@@ -3,7 +3,7 @@
 import json
 import os
 
-from christmas_data import SCRIPTS
+from christmas_data import SCRIPTS, FILTER, NEW_2026
 from verse_lib import KO_BOOKS, load_text
 from shop_links import shop_block
 
@@ -19,13 +19,50 @@ CSS = """<style>
 .ln.dir .sp{color:#7b8794}.ln.dir .tx{color:#7b8794;font-style:italic}.fic{color:#c2410c;font-size:12px;margin-left:3px}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.pbtn{border:0;background:#c2410c;color:#fff;font-weight:700;border-radius:20px;padding:9px 18px;cursor:pointer;font-size:14px;font-family:inherit}
 .note2{font-size:13px;color:#7b6a58;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;margin:12px 0;line-height:1.7}
+.cx-new{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#dc2626;border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.cx-find{background:#fff;border:2px solid #fed7aa;border-radius:14px;padding:12px 14px;margin:16px 0}.cx-find b.t{display:block;font-size:16px;color:#9a3412;margin-bottom:4px}
+.cx-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.cx-row span{font-size:13px;color:#667;width:44px;flex:none}
+.cx-chip{border:1px solid #e5d3c2;background:#fff;border-radius:16px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:inherit;color:#333}
+.cx-chip.on{background:#c2410c;border-color:#c2410c;color:#fff;font-weight:700}.cx-cnt{font-size:13.5px;color:#556;margin-top:6px}
 @media(max-width:600px){.ln{flex-direction:column;gap:2px}.ln .sp{flex:none}}
 @media print{.nav,.subnav,footer,.site-more,.peek,.pg-side,.pg-pill,.btnrow,.fbbox,.crumb,.support-band,.fnav{display:none!important}body{background:#fff}.script{border:0}}
 </style>"""
 
-AGE_GROUPS = [("유치부·유년부", ["first-christmas", "annunciation", "little-shepherd"]), ("초등부", ["bethlehem-inn", "shepherds-night", "wise-men", "simeon-anna"]),
-              ("청소년·청년·장년·가정", ["reading-luke2", "reading-matthew2", "interview"]),
+AGE_GROUPS = [("유치부·유년부", ["stable-friends", "first-christmas", "annunciation", "little-shepherd"]),
+              ("초등부", ["bethlehem-inn", "shepherds-night", "wise-men", "flight-to-egypt", "match-girl", "simeon-anna"]),
+              ("청소년·청년·장년·가정", ["fourth-wise-man", "ten-virgins", "silent-night-story", "reading-luke2", "reading-matthew2", "interview"]),
               ("짧은 스킷(촌극) 3~4분", ["gift-shop-skit", "busy-christmas-skit", "empty-chair-skit"])]
+FINDER = """<div class="cx-find" id="cxFind"><b class="t">🔎 우리 부서에 맞는 대본 찾기</b>
+<div class="cx-row" data-k="age"><span>대상</span><button class="cx-chip on" data-v="">전체</button><button class="cx-chip" data-v="유치부">유치부</button><button class="cx-chip" data-v="유년부">유년부(초1~3)</button><button class="cx-chip" data-v="초등부">초등부(초4~6)</button><button class="cx-chip" data-v="청소년">중고등부</button><button class="cx-chip" data-v="청년·장년">청년·장년</button></div>
+<div class="cx-row" data-k="cast"><span>인원</span><button class="cx-chip on" data-v="">전체</button><button class="cx-chip" data-v="1-4">4명 이하</button><button class="cx-chip" data-v="5-8">5~8명</button><button class="cx-chip" data-v="9-99">9명 이상</button></div>
+<div class="cx-row" data-k="time"><span>시간</span><button class="cx-chip on" data-v="">전체</button><button class="cx-chip" data-v="1-5">5분 이하</button><button class="cx-chip" data-v="6-9">6~9분</button><button class="cx-chip" data-v="10-99">10분 이상</button></div>
+<div class="cx-cnt" id="cxCnt">대본 __N__편 모두 보는 중</div></div>
+<script>
+(function(){
+  var st={age:"",cast:"",time:""},box=document.getElementById("cxFind");
+  function rng(v){var p=v.split("-");return [+p[0],+p[1]];}
+  function apply(){
+    var cards=document.querySelectorAll(".cx-grp .cx-card"),n=0;
+    cards.forEach(function(c){
+      var ok=true;
+      if(st.age&&("|"+c.dataset.ages+"|").indexOf("|"+st.age+"|")<0)ok=false;
+      if(ok&&st.cast){var r=rng(st.cast);if(+c.dataset.cmax<r[0]||+c.dataset.cmin>r[1])ok=false;}
+      if(ok&&st.time){var t=rng(st.time),m=+c.dataset.min;if(m<t[0]||m>t[1])ok=false;}
+      c.style.display=ok?"":"none";if(ok)n++;
+    });
+    document.querySelectorAll(".cx-grp").forEach(function(g){var any=[].some.call(g.querySelectorAll(".cx-card"),function(c){return c.style.display!=="none";});g.style.display=any?"":"none";});
+    var all=!st.age&&!st.cast&&!st.time;
+    document.getElementById("cxCnt").textContent=all?"대본 "+cards.length+"편 모두 보는 중":"조건에 맞는 대본 "+n+"편";
+    document.getElementById("cxNone").style.display=n?"none":"";
+  }
+  box.addEventListener("click",function(e){
+    var b=e.target.closest(".cx-chip");if(!b)return;
+    var row=b.parentNode;row.querySelectorAll(".cx-chip").forEach(function(x){x.classList.remove("on");});b.classList.add("on");
+    st[row.dataset.k]=b.dataset.v;apply();
+    if(window.crsTrack)window.crsTrack("christmas_finder",{k:row.dataset.k,v:b.dataset.v||"all"});
+  });
+})();
+</script>"""
 GUIDE_FAQ = [
     ("성탄 연극 대본이나 스킷드라마로도 쓸 수 있나요?", "네. 성극 대본은 성탄 연극 대본으로 그대로 쓸 수 있습니다. 짧은 순서가 필요하면 3~4분짜리 스킷(성탄 선물 가게, 바쁜 성탄 준비, 빈 의자 하나)을 쓰거나 5분짜리 '첫 성탄 이야기'를 올려 보세요."),
     ("성탄절 성극은 언제부터 준비하면 되나요?", "보통 공연 4주 전에 대본을 정하고, 3주 전 배역을 확정해 읽기 연습을 시작하며, 1주 전에 의상과 소품을 포함한 리허설을 하면 여유 있게 마칠 수 있습니다."),
@@ -117,8 +154,8 @@ def render_all(ctx):
     # ----- 허브
     path = "/christmas/"
     title = "성탄절 성극 대본 · 성탄 연극 대본 - 성탄 발표회, 어린이 주일학교 | 십자가로세로"
-    desc = "성탄절 성극·성탄 연극·성탄 발표회 대본 13편(유치부·초등부·청소년·가정 낭독극·짧은 스킷)과 준비 가이드, 소품 도안, 성탄 활동지를 무료로 제공합니다. 교회와 주일학교에서 인쇄해 쓸 수 있는 성경 기반 어린이 성극 대본입니다."
-    faq = GUIDE_FAQ + [("이 대본은 어디서 가져온 건가요?", "십자가로세로가 직접 작성했거나 저작권이 만료된 개역한글 성경 본문을 그대로 사용한 대본입니다. 다른 사이트의 대본을 옮긴 것이 아닙니다."),
+    desc = f"성탄절 성극·성탄 연극·성탄 발표회 대본 {len(SCRIPTS)}편(유치부·초등부·청소년·청년 대화극·가정 낭독극·짧은 스킷)과 준비 가이드, 소품 도안, 성탄 활동지를 무료로 제공합니다. 교회와 주일학교에서 인쇄해 쓸 수 있는 성경 기반 어린이 성극 대본입니다."
+    faq = GUIDE_FAQ + [("이 대본은 어디서 가져온 건가요?", "십자가로세로가 직접 작성했거나 저작권이 만료된 개역한글 성경 본문을 그대로 사용한 대본입니다. '성냥팔이 소녀'(안데르센, 1845)와 '네 번째 박사 알타반'(헨리 반 다이크, 1895)은 저작권이 끝난 원작의 줄거리를 바탕으로 새로 썼습니다. 다른 사이트나 교회의 대본을 옮긴 것이 아닙니다."), ("인원이나 시간에 맞는 대본을 빨리 찾을 수 있나요?", "대본 목록 위의 '우리 부서에 맞는 대본 찾기'에서 대상(유치부~장년), 인원, 시간을 누르면 맞는 대본만 남습니다."),
                        ("교회에서 인쇄해서 써도 되나요?", "교회·주일학교·가정에서의 비상업적 사용은 자유롭게 인쇄해 쓰셔도 됩니다. 판매나 재배포는 하지 말아 주세요.")]
     ld = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>\n" for x in (
         {"@context": "https://schema.org", "@type": "CollectionPage", "name": "성탄절 성극 대본 모음", "description": desc, "inLanguage": "ko", "url": SITE + path,
@@ -127,17 +164,22 @@ def render_all(ctx):
     out = [head(title, desc, path, ld).replace("</head>", CSS + "\n</head>", 1), '<main class="wrap">']
     out.append('<div class="crumb"><a href="/">홈</a> › 성탄 성극</div>')
     out.append('<h1>🎭 성탄절 성극 대본 모음</h1><div class="sub">크리스마스 성극, 이렇게 준비해 보세요</div>')
-    out.append('<div class="summary">성탄절 성극 대본 10편과 3~4분 스킷 3편을 연령별로 모았습니다. 모두 성경 본문을 바탕으로 십자가로세로가 직접 작성했거나 개역한글 본문을 그대로 낭독하도록 구성했습니다. 교회 주일학교와 가정 예배에서 인쇄해 사용하세요.</div>')
+    out.append(f'<div class="summary">성탄절 성극 대본 {len(SCRIPTS) - 3}편과 3~4분 스킷 3편을 연령별로 모았습니다. 모두 성경 본문을 바탕으로 십자가로세로가 직접 작성했거나 개역한글 본문을 그대로 낭독하도록 구성했습니다. 아래에서 대상·인원·시간을 누르면 우리 부서에 맞는 대본만 골라 볼 수 있습니다.</div>')
     out.append('<a class="cta" href="/christmas/guide.html" data-ga="christmas_guide">📋 성극 준비 가이드 보기<small>일정, 배역, 소품, 무대, 연습 팁 한눈에</small></a>')
     out.append('<a class="cta" href="/christmas/puzzles.html" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)" data-ga="christmas_puzzles">🧩 성탄 가로세로 퍼즐<small>탄생·목자·박사·마리아와 요셉·상식 퍼즐 온라인으로 풀기</small></a>')
     out.append('<a class="cta" href="/christmas/activities.html" style="background:linear-gradient(135deg,#059669,#047857)" data-ga="christmas_acts">🎨 성탄 활동지 인쇄하기<small>색칠·미로·낱말 찾기·빈칸 채우기·OX 퀴즈 PDF 무료</small></a>')
     out.append('<a class="cta" href="/newyear/" style="background:linear-gradient(135deg,#16294f,#2c4a8a)" data-ga="christmas_to_newyear">🎆 송구영신·신년 예배 순서와 대본<small>순서 예시 · 성경 낭독 · 고백문 · 3~4분 스킷</small></a>')
     out.append('<a class="cta" href="/christmas/props.html" style="background:linear-gradient(135deg,#c2410c,#9a3412)" data-ga="christmas_props">✂️ 소품 도안 인쇄하기<small>별·왕관·양 머리띠·천사 날개·구유 등 A4 PDF 무료</small></a>')
+    out.append(FINDER.replace("__N__", str(len(SCRIPTS))))
     for gname, slugs in AGE_GROUPS:
-        out.append(f'<h2>{gname}</h2>')
+        out.append(f'<div class="cx-grp"><h2>{gname}</h2>')
         for sl in slugs:
             s = by_slug[sl]
-            out.append(f'<a class="cx-card" href="/christmas/{sl}.html" data-ga="christmas_script" data-ga-label="{sl}"><b>{esc(s["title"])}</b><em>{s["minutes"]}분 · {esc(s["cast_n"])}</em><span>{esc(s["sub"])} — {esc(s["summary"][:70])}…</span></a>')
+            ages, cmin, cmax = FILTER[sl]
+            new = '<i class="cx-new">NEW</i>' if sl in NEW_2026 else ""
+            out.append(f'<a class="cx-card" href="/christmas/{sl}.html" data-ga="christmas_script" data-ga-label="{sl}" data-ages="{"|".join(ages)}" data-cmin="{cmin}" data-cmax="{cmax}" data-min="{s["minutes"]}"><b>{esc(s["title"])}</b>{new}<em>{s["minutes"]}분 · {esc(s["cast_n"])} · {esc(" ".join(ages))}</em><span>{esc(s["sub"])} — {esc(s["summary"][:70])}…</span></a>')
+        out.append('</div>')
+    out.append('<p id="cxNone" class="note2" style="display:none">조건에 꼭 맞는 대본이 없어요. 인원은 해설이 여러 역을 맡거나 무리 역(양·별·천사)을 늘려 맞출 수 있으니, 인원 조건을 \'전체\'로 바꿔 보세요.</p>')
     out.append('<div class="note2">✱ 표시는 성경에 없는 상상 대사입니다. 성경 본문과 구별해 소개해 주세요. 대본은 교회·주일학교·가정에서 비상업적으로 인쇄해 쓰실 수 있고, 판매나 재배포는 하지 말아 주세요.</div>')
     out.append('<h2>함께 보면 좋은 자료</h2><div class="cards">'
                '<a class="card" href="/newyear/" data-ga="christmas_to_newyear"><b>🎆 송구영신·신년 예배 대본</b><span>순서·낭독·고백문·스킷</span></a>'
@@ -293,7 +335,7 @@ def render_all(ctx):
     out.append("<h2>주제별 성탄 퍼즐</h2>")
     for k, t, lv, d_ in PZ:
         out.append(f'<a class="cx-card" href="/play.html?id={k}" data-ga="christmas_puzzle" data-ga-label="{k}"><b>{esc(t)}</b><em>{lv}</em><span>{esc(d_)} — 퍼즐 풀기 →</span></a>')
-    out.append('<h2>함께 쓰면 좋은 자료</h2><div class="cards"><a class="card" href="/christmas/"><b>🎭 성탄 성극 대본</b><span>13편</span></a><a class="card" href="/christmas/activities.html"><b>🎨 성탄 활동지</b><span>색칠·미로·퀴즈</span></a><a class="card" href="/christmas/props.html"><b>✂️ 소품 도안</b><span>별·왕관·구유</span></a><a class="card" href="/verse/christmas/"><b>⭐ 성탄 말씀 뽑기</b><span>말씀카드</span></a><a class="card" href="/flyer/?e=xmas" data-ga="christmas_to_flyer"><b>🖨️ 성탄 초청 전단지</b><span>교회 이름 넣어 인쇄</span></a></div>')
+    out.append('<h2>함께 쓰면 좋은 자료</h2><div class="cards"><a class="card" href="/christmas/"><b>🎭 성탄 성극 대본</b><span>'+str(len(SCRIPTS))+'편</span></a><a class="card" href="/christmas/activities.html"><b>🎨 성탄 활동지</b><span>색칠·미로·퀴즈</span></a><a class="card" href="/christmas/props.html"><b>✂️ 소품 도안</b><span>별·왕관·구유</span></a><a class="card" href="/verse/christmas/"><b>⭐ 성탄 말씀 뽑기</b><span>말씀카드</span></a><a class="card" href="/flyer/?e=xmas" data-ga="christmas_to_flyer"><b>🖨️ 성탄 초청 전단지</b><span>교회 이름 넣어 인쇄</span></a></div>')
     out.append('<h2>자주 묻는 질문</h2><div class="faq">' + "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq) + "</div>")
     out.append("</main>")
     out.append(tail())
