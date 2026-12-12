@@ -177,6 +177,7 @@ def hub():
 <p>한 주 수업을 이렇게 구성할 수 있습니다. ① 도입: <a href="/quiz/">성경 퀴즈</a> 5문제 ② 본문: 오늘 본문을 함께 읽기 ③ 활동: <a href="/worksheet/">활동지</a>의 빈칸 채우기·단어 찾기 ④ 마무리: <a href="/memorize/">암송 챌린지</a>로 한 구절 외우기. 모든 자료는 가입 없이 무료로 쓸 수 있고, 교회 이름을 넣어 인쇄하는 기능은 이용권 안내를 참고하세요.</p>
 <h2>교사를 위한 글</h2>
 <div class="cards">
+  <a class="card" href="/teachers/stickers/"><b>어린양 칭찬 스티커·칭찬판 <small style="color:#d6336c">NEW</small></b><span>칭찬·기도·말씀·참여·사랑·출석 12종 · A4 스티커 용지 · 2027 출석판 무료 인쇄</span></a>
   <a class="card" href="/teachers/bible-school/"><b>겨울·여름성경학교 진행 꾸러미 <small style="color:#d6336c">NEW</small></b><span>주제 3가지 · 하루·이틀 진행표 · 교사용 공과 · 퀴즈쇼 · 암송 카드 · 수료증</span></a>
   <a class="card" href="/teachers/encouragement.html"><b>가르치다 지칠 때 - 주일학교 교사를 위한 격려</b><span>번아웃, 인정, 동역자에 대한 이야기</span></a>
   <a class="card" href="/church-bulletin-puzzle.html"><b>교회·주일학교 활용 가이드</b><span>주보·공과·소그룹 활용법, 시범 이용 신청</span></a>
