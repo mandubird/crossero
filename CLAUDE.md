@@ -13,7 +13,7 @@
   표는 anon이 직접 못 만짐. 토큰은 sha256만 저장. 문제 페이지는 대시보드에서 hidden=true. 함수가 아직 없으면 만들기 화면에 '저장 기능을 준비하고 있어요'가 뜬다.
 - 만들기 화면 4단계(① 교회 정보 ② 초대 문구 = build_church.SEASONS, 각 문구에 어울리는 디자인 ③ 디자인 ④ 완성). 디자인 3종은 church_page_js.py DESIGNS·VIEW_CSS(.cv-basic/.cv-xmas/.cv-newface), 데이터 키 d.
 - 보기 화면 아래 따라다니는 버튼 줄(.cv-quick): 전화·네이버 지도·카카오맵·카톡. 지도는 주소 검색 링크(유료 API 없음). 빈 칸이면 버튼 없음.
-- 관리 비밀번호: supabase/crossero_church_pw.sql(set_pw, pw_login, owner_get has_pw). pw_login 성공 = 새 고치기 토큰 발급(예전 링크 무효), 5번 틀리면 30분 잠금.
+- 관리 비밀번호: supabase/crossero_church_pw.sql(set_pw, pw_login, owner_get has_pw) — crossero 프로젝트에 넣음(2026-12-12). pw_login 성공 = 새 고치기 토큰 발급(예전 링크 무효), 5번 틀리면 30분 잠금.
 - 이 휴대폰에서 만든 페이지 목록은 localStorage `crs_church_mine`(토큰 포함), 쓰던 글은 `crs_church_v2`(예전 `crs_church_v1`도 읽음).
 - 받지 않는 것: 교인 이름·개인 번호. 링크는 https만, 카톡은 pf.kakao.com·open.kakao.com만.
 

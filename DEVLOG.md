@@ -11,12 +11,17 @@
 - 교회 페이지(보기 화면): 디자인 키 d = basic | xmas(진초록 머리·눈 점·금색 별) | newface(살구색 둥근 머리·'처음 오신 분, 환영해요' 배지). 예전 페이지(d 없음)는 basic.
   화면 아래에 따라다니는 버튼 줄(position:sticky): 📞 전화 걸기(tel:) · 🗺️ 네이버 지도 · 🧭 카카오맵 · 💬 카톡 문의. 빈 칸이면 그 버튼은 없음.
   지도는 주소로 검색하는 링크(map.naver.com/p/search/…, map.kakao.com/link/search/…)라 유료 지도 API가 없다. 좌표가 없어서 길찾기 화면으로 바로 가지는 못하고, 지도가 열린 뒤 '길찾기'를 한 번 누르게 안내함.
-- 관리 비밀번호(가입 없이 다시 찾기): supabase/crossero_church_pw.sql (2단계, 아직 Supabase에 안 넣음, 만두 확인 기다림).
+- 관리 비밀번호(가입 없이 다시 찾기): supabase/crossero_church_pw.sql (2단계, 만두 "넣어줘" 뒤 같은 날 crossero 프로젝트 SQL Editor에서 실행 = Success).
   칸 3개(pw_hash bcrypt / pw_fails / pw_locked_until) + 함수 set_pw(주소, 고치기토큰, 비밀번호)·pw_login(주소, 비밀번호) + owner_get 이 has_pw 도 돌려줌.
   pw_login 이 맞으면 새 고치기 토큰을 발급(예전 고치기 링크는 그때부터 무효). 5번 연속 틀리면 그 페이지는 30분 잠금(고치기 링크는 계속 됨). 틀린 주소·비밀번호 없음·틀린 비밀번호는 모두 같은 답(null).
   만들기 화면 위쪽 '이미 만든 페이지가 있나요?'에서 주소+비밀번호로 들어옴. 함수가 없으면 '곧 열려요'만 보이고 나머지는 그대로 동작.
 - 확인: 로컬 PostgreSQL 16에 두 SQL을 두 번씩 넣고 anon으로 시험(짧은 비밀번호 거부, 틀린 토큰으로 못 정함, bcrypt $2a$08 저장, 보기 함수·표 직접 읽기로 비밀번호 안 나감, 비밀번호로 들어오면 예전 토큰 무효·새 토큰 동작, 5번 틀리면 locked, 잠겨도 고치기 링크로 수정됨).
   jsdom 47개 항목(단계 이동, 문구→디자인 연동, 버튼 숨김, 저장, 공유, 인쇄, 비밀번호 정하기·로그인·예전 링크 무효, 위험한 글, 예전 데이터) 통과.
+- 같은 날 비밀번호 SQL을 실제 crossero 프로젝트에 넣음(만두 "넣어줘"). anon 권한: set_pw·pw_login·owner_get·get true, hash false, 표 직접 읽기 false, pw 칸 3개 생김.
+  미리보기(window.CH.rpc)에서 시험 페이지 2개로 확인: 비밀번호 전 저장·고치기 정상(has_pw false), 짧은 비밀번호 pw_rule, 틀린 토큰 false, 정하기 true,
+  보기·owner_get 어디에도 해시 안 나옴, 틀린 비밀번호·없는 주소 null, 맞으면 새 토큰(예전 토큰 owner_get null), 5번 틀린 뒤 맞는 비밀번호 = locked, 잠긴 동안 고치기 링크로 수정 true.
+  화면: 잠김 문구 정상, 주소+비밀번호로 들어오면 '들어왔어요'+새 링크 안내+4단계 완성 화면. 375px 폭(iframe)으로 만들기 1·3·4단계, 견본, 방문자 페이지 확인.
+  시험 페이지 2개 지움(틀린 토큰 삭제 false 확인), 표 0행. 브라우저에 남은 시험용 내 페이지 목록·초안도 지움.
 - 바꾼 파일: church_page_js.py, build_church.py, c/index.html·c/view/index.html·c/church.js(생성), supabase/crossero_church_pw.sql(새), CLAUDE.md.
 
 ## 2026-12-12 교회 초대 QR 페이지 (/c/) — 브랜치 feat/church-page 미리보기, main 아님 (만두 '올려줘' 기다림)

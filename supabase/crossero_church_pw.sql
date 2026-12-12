@@ -1,5 +1,5 @@
 -- 십자가로세로 교회 초대 페이지: 관리 비밀번호 (2단계). crossero_church_pages.sql 다음에 실행.
--- 넣는 곳: 십자가로세로 전용 Supabase 프로젝트 "crossero" (iorlddiciajmjczjrhxc). 여러 번 돌려도 같은 결과.
+-- 넣는 곳: 십자가로세로 전용 Supabase 프로젝트 "crossero" (iorlddiciajmjczjrhxc). 여러 번 돌려도 같은 결과. 2026-12-12 실행함.
 -- 하는 일:
 --   * 표에 칸 3개 추가: pw_hash(비밀번호를 bcrypt로 바꾼 값, 원문은 저장 안 함), pw_fails(연속으로 틀린 횟수), pw_locked_until(잠금 끝나는 시각).
 --   * 함수 2개 추가 (방문자 anon 이 부를 수 있음):
