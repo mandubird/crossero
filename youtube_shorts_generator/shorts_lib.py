@@ -422,3 +422,42 @@ def make_youtube_meta(quiz):
         + (f" #{book}" if book else "")
     )
     return title, description
+
+
+# ── 쇼츠 고정댓글: 링크 대신 검색어 ─────────────────────────────
+# 쇼츠 설명·댓글의 URL은 클릭되지 않는다(YouTube 고객센터 13748639, 스팸·사기 방지).
+# 그래서 고정댓글은 주소 대신 '십자가로세로 ○○' 검색어와 채널 프로필 링크로 안내한다.
+PIN_KEYWORDS = [  # 긴 경로부터 맞춘다
+    ("/greetings/new-year/images.html", "십자가로세로 새해 이미지"),
+    ("/greetings/new-year/", "십자가로세로 새해 인사말"),
+    ("/greetings/year-end/", "십자가로세로 연말 인사말"),
+    ("/greetings/", "십자가로세로 인사말"),
+    ("/christmas/puzzles.html", "십자가로세로 성탄 퍼즐"),
+    ("/christmas/", "십자가로세로 성탄 성극"),
+    ("/verse/christmas/", "십자가로세로 성탄 말씀"),
+    ("/verse/new-year/", "십자가로세로 새해 말씀"),
+    ("/reading/", "십자가로세로 성경 통독"),
+    ("/today/", "십자가로세로 오늘의 말씀"),
+    ("/flyer/", "십자가로세로 교회 전단지"),
+    ("/newyear/", "십자가로세로 송구영신"),
+    ("/c/", "십자가로세로 교회 초대"),
+    ("/", "십자가로세로"),
+]
+
+
+def pin_keyword(url):
+    path = "/" + url.split("crossero.com/", 1)[-1] if "crossero.com" in url else url
+    for p, kw in PIN_KEYWORDS:
+        if path.startswith(p):
+            return kw
+    return "십자가로세로"
+
+
+def pin_without_link(pin):
+    """'… 검색창에 '…' 👉 https://crossero.com/…' 꼴을 클릭 없는 검색 안내로 바꾼다."""
+    import re
+    m = re.search(r"\s*(검색창에 '[^']*'\s*)?👉\s*(https?://\S+)\s*$", pin)
+    if not m:
+        return pin
+    kw = pin_keyword(m.group(2))
+    return pin[:m.start()].rstrip() + f" 네이버·유튜브에서 '{kw}' 검색하면 바로 나와요 🔎 (채널 프로필 링크로도 들어갈 수 있어요)"

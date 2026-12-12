@@ -1,6 +1,9 @@
 """(2026-12-12) 하루 2편 추가 쇼츠 (오전 8시 12/13~1/15 + 저녁 8시 1/1~1/15) 데이터 만들기.
 실행: python3 youtube_shorts_generator/build_more_sets.py  (greetings_data.py가 저장소 루트에 있어야 함)
 결과: youtube_shorts_generator/more_sets.json  (형식은 daily_sets.json 과 같음 + chat·images 형식)"""
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from shorts_lib import pin_without_link
 import json, sys
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -53,7 +56,7 @@ def mk(id, when, type, sty, theme, hook, title, lead, body, link_label, path, ba
     d += "\n\n" + hashtags + " #십자가로세로"
     assert len(title) <= 100, title
     s["yt"] = {"title": title, "description": d, "tags": tags(base, tg),
-               "pinned_comment": pin + f" 👉 {U}{path}", "schedule_kst": when, "settings": dict(SET)}
+               "pinned_comment": pin_without_link(pin + f" 👉 {U}{path}"), "schedule_kst": when, "settings": dict(SET)}
     return s
 
 S = []

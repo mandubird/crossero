@@ -32,7 +32,7 @@ def load():
 
 def md(rows):
     out = ["# 십자가로세로 쇼츠 고정댓글 목록", "",
-           "영상이 공개된 뒤(예약 시간 이후) 쇼츠에 아래 댓글을 달고 고정한다. 예약 중에는 댓글이 막혀 있다.",
+           "영상이 공개된 뒤(예약 시간 이후) 쇼츠에 아래 댓글을 달고 고정한다. 예약 중에는 댓글이 막혀 있다. 쇼츠 댓글·설명의 주소는 클릭되지 않으므로(YouTube 고객센터 13748639) 주소 대신 검색어와 채널 프로필 링크로 안내한다.",
            "만드는 법: `python3 youtube_shorts_generator/build_pinned_list.py` (데이터를 바꾸면 다시 실행).", ""]
     for r in rows:
         out += [f"## {r['date']} {r['time']} · {r['id']}", f"- 제목: {r['title']}",
@@ -82,7 +82,7 @@ footer{padding:24px 16px 40px;color:var(--mute);font-size:14px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style></head><body>
 <header><div class="w"><h1>쇼츠 고정댓글 붙여넣기</h1>
-<p>십자가로세로 예약 쇼츠 __N__편의 고정댓글입니다. 영상이 공개된 뒤 쇼츠를 열고, 복사한 댓글을 붙여넣은 다음 점 세 개 메뉴에서 '고정'을 누르면 됩니다. 예약 중에는 댓글이 막혀 있어요.</p>
+<p>십자가로세로 예약 쇼츠 __N__편의 고정댓글입니다. 영상이 공개된 뒤 쇼츠를 열고, 복사한 댓글을 붙여넣은 다음 점 세 개 메뉴에서 '고정'을 누르면 됩니다. 예약 중에는 댓글이 막혀 있어요. 쇼츠 댓글의 주소는 눌리지 않아서, 댓글은 검색어로 안내합니다.</p>
 <div class="bar"><button id="today" class="on">지금 달 차례</button><button id="all">전체 보기</button></div>
 <div class="stat" id="stat"></div></div></header>
 <main class="w" id="list"></main>
