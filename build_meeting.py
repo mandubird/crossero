@@ -64,7 +64,7 @@ CSS = """
 .m-card{display:block;border:1px solid #dbe6f3;border-radius:14px;padding:14px 16px;text-decoration:none;color:#222;background:#fff}
 .m-card b{display:block;font-size:17px;color:#0b3d73;margin:4px 0}.m-card span{font-size:14px;color:#556;line-height:1.6}
 .m-now{background:#0b3d73;color:#fff;border-radius:14px;padding:16px 18px;margin:0 0 16px}.m-now a{color:#ffd43b;font-weight:700}
-.peek,.pg-pill,.pg-side{display:none!important}
+.pg-pill,.pg-side{display:none!important}
 @media(max-width:560px){.m-wrap h1{font-size:22px}.m-grid{grid-template-columns:1fr}.m-verse{font-size:19px}}
 @media print{.m-btn,nav,footer,.m-done{display:none!important}.m-step{break-inside:avoid}}
 """
