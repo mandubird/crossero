@@ -2,6 +2,62 @@
 
 새 기록을 위에 추가한다. 형식: 날짜 · 무엇을 · 왜 · 바꾼 파일.
 
+## 2026-12-12 (추가) 쇼츠 하루 2편 49편 예약 완료
+- 만두 허락(👍) 후 십자가로세로 채널(UCSxRJ2gACzTJVAXtM5mpn4w)에 49편 모두 예약 공개. 오전 8시 34편(12/13~1/15) + 저녁 8시 15편(1/1~1/15), 시간대 현지 시간(GMT+0900). 기존 저녁 8시 매일 쇼츠와 합쳐 1/1~1/15는 하루 2편.
+- 설정: 제목·설명·태그 16개, 아동용 아님, 연령 제한 아니요, 유료 프로모션 아니요, AI 사용 아니요, 언어 한국어. 예약 버튼 전에 날짜·시간·시간대를 확인(틀리면 멈춤).
+- 확인: 스튜디오 Shorts 목록에서 49편 모두 '예약됨', 날짜가 표와 같음(2026-12-12 확인). 하루 업로드 한도에는 걸리지 않음.
+- 영상 ID는 `youtube_shorts_generator/more_uploads.json`(build_more_sets.py가 more_sets.json을 다시 만들어도 지워지지 않게 따로 둠).
+  - 12/13 08:00 m1213_verse → https://youtube.com/shorts/PpBDXtbbWeM
+  - 12/14 08:00 m1214_chat → https://youtube.com/shorts/SIgmV3y4zHE
+  - 12/15 08:00 m1215_ox → https://youtube.com/shorts/v2qeqKtUrNA
+  - 12/16 08:00 m1216_chat → https://youtube.com/shorts/ddMEAU8_ciY
+  - 12/17 08:00 m1217_quiz → https://youtube.com/shorts/H5GINfiHBgQ
+  - 12/18 08:00 m1218_img → https://youtube.com/shorts/yvxC6KmKD70
+  - 12/19 08:00 m1219_chat → https://youtube.com/shorts/_A75bl5dH9Y
+  - 12/20 08:00 m1220_verse → https://youtube.com/shorts/s_e-fbcSESU
+  - 12/21 08:00 m1221_chat → https://youtube.com/shorts/ewBAW83M0pI
+  - 12/22 08:00 m1222_ox → https://youtube.com/shorts/yB4BsjbD-ns
+  - 12/23 08:00 m1223_chat → https://youtube.com/shorts/x1yrDU19hmg
+  - 12/24 08:00 m1224_chat → https://youtube.com/shorts/hp-x2nrgzjM
+  - 12/25 08:00 m1225_img → https://youtube.com/shorts/mlcAEewja5I
+  - 12/26 08:00 m1226_chat → https://youtube.com/shorts/YPNfTNNY0Ok
+  - 12/27 08:00 m1227_verse → https://youtube.com/shorts/ZUyQ_rr9ylA
+  - 12/28 08:00 m1228_chat → https://youtube.com/shorts/Cr9rB2BKW6k
+  - 12/29 08:00 m1229_ox → https://youtube.com/shorts/QsOL7dKQ8t4
+  - 12/30 08:00 m1230_chat → https://youtube.com/shorts/iJayrtwW40c
+  - 12/31 08:00 m1231_chat → https://youtube.com/shorts/Z2TDatlxt5o
+  - 01/01 08:00 m0101_chat → https://youtube.com/shorts/juI6l99TQs8
+  - 01/01 20:00 e0101_cw → https://youtube.com/shorts/ro3u0mOaTWM
+  - 01/02 08:00 m0102_img → https://youtube.com/shorts/lvmDHRXghho
+  - 01/02 20:00 e0102_reading → https://youtube.com/shorts/OQgYiL6By2M
+  - 01/03 08:00 m0103_verse → https://youtube.com/shorts/0zV5y8SF_-Y
+  - 01/03 20:00 e0103_verse → https://youtube.com/shorts/PtcInSDFOWw
+  - 01/04 08:00 m0104_chat → https://youtube.com/shorts/cRbgTTB8zrM
+  - 01/04 20:00 e0104_quiz → https://youtube.com/shorts/9-8NZnw3u7A
+  - 01/05 08:00 m0105_chat → https://youtube.com/shorts/sTW_eaFtvtY
+  - 01/05 20:00 e0105_ox → https://youtube.com/shorts/OWWDoTgBQ5o
+  - 01/06 08:00 m0106_chat → https://youtube.com/shorts/KU_yqUuAFPk
+  - 01/06 20:00 e0106_qr → https://youtube.com/shorts/dctFEajHnqs
+  - 01/07 08:00 m0107_chat → https://youtube.com/shorts/PapaHTS5ro8
+  - 01/07 20:00 e0107_quiz → https://youtube.com/shorts/ozDv9QW1QhI
+  - 01/08 08:00 m0108_chat → https://youtube.com/shorts/mEEoJLMqmB8
+  - 01/08 20:00 e0108_cw → https://youtube.com/shorts/TilsocvWYrk
+  - 01/09 08:00 m0109_chat → https://youtube.com/shorts/aK331ZW7_4c
+  - 01/09 20:00 e0109_quiz → https://youtube.com/shorts/LogYQY5Ag8o
+  - 01/10 08:00 m0110_verse → https://youtube.com/shorts/xfSxTurQj4k
+  - 01/10 20:00 e0110_verse → https://youtube.com/shorts/eggtx9t5qUw
+  - 01/11 08:00 m0111_chat → https://youtube.com/shorts/0sjpwB7S0sw
+  - 01/11 20:00 e0111_quiz → https://youtube.com/shorts/zEv6d5Kwims
+  - 01/12 08:00 m0112_chat → https://youtube.com/shorts/dzCELjcSTEs
+  - 01/12 20:00 e0112_ox → https://youtube.com/shorts/P7t-tWP3Xro
+  - 01/13 08:00 m0113_chat → https://youtube.com/shorts/sHyv6ZSEeYY
+  - 01/13 20:00 e0113_flyer → https://youtube.com/shorts/mN5GwyNv8KQ
+  - 01/14 08:00 m0114_chat → https://youtube.com/shorts/nQVkKBWWwRM
+  - 01/14 20:00 e0114_quiz → https://youtube.com/shorts/J58ve5Vi-RI
+  - 01/15 08:00 m0115_img → https://youtube.com/shorts/vHouBROUScE
+  - 01/15 20:00 e0115_cw → https://youtube.com/shorts/nknOlDrXdvI
+- 다음: 고정댓글은 각 영상 공개 후 만두가 "댓글 달아줘" 할 때 more_uploads.json의 `pinned_comment`에 기록. 1월 중순 이후 칸은 공개 48시간·7일 뒤 분석 보고 정함.
+
 ## 2026-12-12 (추가) 쇼츠 하루 2편으로 늘리기 계획 (49편 제작, 업로드는 만두 허락 후)
 - 왜: 만두 요청 "지금 예약 시간과 12시간 차이 나게, 인사말 서비스로 1월 중순까지 추가 쇼츠". 기존 매일 쇼츠가 20:00이라 새 칸은 **08:00(한국 시간)**. 1/1~1/15는 20:00 칸도 이어서 채워 하루 2편.
 - 무엇: 오전 8시 34편(12/13~1/15) + 저녁 8시 15편(1/1~1/15) = 49편.
@@ -11,7 +67,7 @@
 - 바꾼 파일: `youtube_shorts_generator/generate_daily.py`(chat·images 형식 추가, `SHORTS_SETS=more`면 more_sets.json → output/more), `youtube_shorts_generator/build_more_sets.py`(49편 데이터 생성, 저장소 루트에 greetings_data.py 필요), `more_sets.json`, `images/greetings/2027-*.jpg`(feat-greetings와 같은 파일).
 - 만들기: `python3 youtube_shorts_generator/build_more_sets.py` 후 `cd youtube_shorts_generator && SHORTS_SETS=more CROSSERO_FONT=... python3 generate_daily.py`.
 - 확인표(영상 미리보기 포함): https://claude.ai/artifact/8EUQ8HB5bmmGcBRMHimo6F
-- 남은 일: 만두 "예약해줘" → 채널이 십자가로세로인지 확인 → 08:00/20:00(GMT+0900) 예약 → 스튜디오 목록 확인 → 이 기록에 영상 ID. greetings 페이지가 12/13 08:00 전에 공개돼 있어야 함. 하루 업로드 한도에 걸리면 이틀로 나눠 올림.
+- 남은 일: (완료, 위 '49편 예약 완료' 참고) greetings 페이지가 12/13 08:00 전에 공개돼 있어야 함. 하루 업로드 한도에 걸리면 이틀로 나눠 올림.
 
 ## 2026-12-12 (추가) 매일 쇼츠 16편 예약 완료
 - 만두 허락("예약해줘") 후 십자가로세로 채널(UCSxRJ2gACzTJVAXtM5mpn4w)에 16편 모두 예약 공개, 한국 시간 20:00. 앞서 예약한 3편(12/14·12/17·12/28)과 합쳐 12/13~12/31 매일 1편.
