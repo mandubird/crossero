@@ -53,7 +53,7 @@ def _char(target_h):
 
 
 def _header(draw, s, idx, total):
-    draw_badge(draw, f"{s['theme']} · 몇 개 맞혀요?", 250, fill=s["accent"], font_size=54)
+    draw_badge(draw, f"{s['theme']} · {s.get('badge', '몇 개 맞혀요?')}", 250, fill=s["accent"], font_size=54)
     draw_centered_text(draw, s["hook"], 340, get_font(44), fill="#e2e8f0")
     # 진행 점 (1/3)
     gap, r = 60, 14
@@ -90,7 +90,7 @@ def frame_answer(s, idx, q):
     _header(d, s, idx, len(s["questions"]))
     draw_badge(d, "정답", 680, fill="#a7f3d0", text_color="#064e3b", font_size=56)
     d.text((W / 2, 880), q["a"], font=get_font(170), fill="white", anchor="mm")
-    d.text((W / 2, 1060), q["ref"] + " (개역한글)", font=get_font(46), fill="#bbf7d0", anchor="mm")
+    d.text((W / 2, 1060), q["ref"] + (" (개역한글)" if q.get("bible_ref", True) else ""), font=get_font(46), fill="#bbf7d0", anchor="mm")
     return apply_brand_watermark(img)
 
 
