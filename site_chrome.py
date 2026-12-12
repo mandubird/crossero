@@ -513,7 +513,9 @@ def rx_item(path):
 
 
 def rx_set(path, s):
-    if re.search(r'name="robots"[^>]*noindex', s) or path.startswith(("c/", "feedback/")):
+    # noindex 페이지도 사람이 들어와 보는 퍼즐·사전 글이라 반응을 둔다(2026-12-12 만두: 전체 메뉴에 적용).
+    # 교회 초대 QR(c/)은 교회가 자기 교인에게 보여 주는 페이지라, 의견(feedback/)은 이미 글을 받는 곳이라 뺀다.
+    if path.startswith(("c/", "feedback/")) or len(rx_item(path)) > 300:
         return None
     for pre, name in RX_SETS:
         if path.startswith(pre):

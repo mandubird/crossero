@@ -80,7 +80,7 @@
 
 ## 반응 버튼 (rx.js) — 2026-12-12 브랜치 feat-react (main 아님)
 - 설계·원칙: docs/REACTIONS.md. 자유 댓글·답글 만들지 않음, 실제 숫자만, 광고와 연결 금지(만두 규칙).
-- 페이지 반응 바는 site_chrome.py RX_SETS(경로 → 묶음)로 붙는다. 새 섹션을 만들면 RX_SETS에 경로를 더하고 site_chrome.py를 돌린다. 인사말 카드는 build_greetings.py가 붙인다.
+- 페이지 반응 바는 site_chrome.py RX_SETS(경로 → 묶음)로 붙는다(noindex 페이지 포함, c/·feedback/ 제외). 퍼즐 풀기 화면은 play.html의 <!--RXPLAY--> 블록(퍼즐 완성 칸 안). 새 섹션을 만들면 RX_SETS에 경로를 더하고 site_chrome.py를 돌린다. 인사말 카드는 build_greetings.py가 붙인다.
 - 서버: supabase/crossero_rx.sql (Supabase 프로젝트 crossero). 만두 "넣어줘" 전에는 실행하지 않는다. 미리보기는 주소 뒤 ?rxdemo=1.
 - 애드센스 점검 목록: docs/ADSENSE_CHECK.md (다음 신청 전에 다시 볼 것).
 
