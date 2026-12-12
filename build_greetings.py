@@ -86,6 +86,8 @@ G_CSS = """
 .gr-card:hover{border-color:#0073e6}
 .gr-card.done{border-color:#1f8a4c;background:#f3fbf5}
 .gr-t{font-size:16.5px;line-height:1.8;margin:0 0 8px;word-break:keep-all;white-space:pre-line}
+.gr-pre{font-weight:700;color:#0b3d73}.gr-v{display:block;margin-top:8px;color:#5a6b80;font-size:15px}.gr-v:empty{display:none}
+.gr-hint{font-size:13px;color:#5a6b80;margin:6px 0 0}
 .gr-t mark{background:#fff1b8;color:inherit;border-radius:4px;padding:0 2px}
 .gr-f{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .gr-f i{font-style:normal;font-size:12px;color:#5a6b80;background:#eef3fa;border-radius:10px;padding:3px 8px}
@@ -126,12 +128,18 @@ JS = r"""
   var nameIn=document.getElementById('grName'),verseSel=document.getElementById('grVerse');
   try{if(nameIn)nameIn.value=localStorage.getItem('crs_greet_name')||'';if(verseSel)verseSel.value=localStorage.getItem('crs_greet_verse')||'';}catch(e){}
   function nm(){return nameIn?nameIn.value.trim().slice(0,20):'';}
+  function vline(){if(!verseSel||verseSel.value==='')return null;return V[+verseSel.value]||null;}
   function paint(){
-    var n=nm(),ms=document.querySelectorAll('.gr-t mark');
+    var n=nm(),ms=document.querySelectorAll('.gr-t mark'),v=vline();
     for(var i=0;i<ms.length;i++)ms[i].textContent=n||'○○';
+    var ps=document.querySelectorAll('.gr-t');
+    for(var j=0;j<ps.length;j++){var p=ps[j],c=p.parentNode,k=c.getAttribute('data-pre')||'';
+      var pre=p.querySelector('.gr-pre'),vv=p.querySelector('.gr-v');
+      if(pre)pre.textContent=(n&&k&&!p.querySelector('mark'))?(k==='n'?n.replace(/\s*님$/,'')+'님, ':n+', '):'';
+      if(vv)vv.textContent=v?'“'+v[1]+'” ('+v[0]+')':'';}
   }
   if(nameIn)nameIn.addEventListener('input',function(){try{localStorage.setItem('crs_greet_name',nm());}catch(e){}paint();});
-  if(verseSel)verseSel.addEventListener('change',function(){try{localStorage.setItem('crs_greet_verse',verseSel.value);}catch(e){}});
+  if(verseSel)verseSel.addEventListener('change',function(){try{localStorage.setItem('crs_greet_verse',verseSel.value);}catch(e){}paint();});
   paint();
   function copyText(t,ok){
     function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-200px';document.body.appendChild(a);a.select();
@@ -139,8 +147,9 @@ JS = r"""
     if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb);}else fb();
   }
   function doCopy(card){
-    var p=card.querySelector('.gr-t'),t=p.textContent.trim(),n=nm(),extra='';
-    if(verseSel&&verseSel.value!==''){var v=V[+verseSel.value];if(v)extra='\n\n“'+v[1]+'” ('+v[0]+')';}
+    var p=card.querySelector('.gr-t'),vv=p.querySelector('.gr-v'),n=nm(),extra='',v=vline();
+    var t=p.textContent;if(vv)t=t.slice(0,t.length-vv.textContent.length);t=t.trim();
+    if(v)extra='\n\n“'+v[1]+'” ('+v[0]+')';
     copyText(t+extra,function(){
       var d=document.querySelectorAll('.gr-card.done');for(var i=0;i<d.length;i++)d[i].classList.remove('done');
       card.classList.add('done');var b=card.querySelector('.gr-f button');if(b)b.textContent='복사됨 ✓';
@@ -215,13 +224,16 @@ def msg_list():
 
 
 ALL = None
+# '엄마, 아빠,' '목사님,'처럼 호칭으로 시작하는 문구는 이름을 앞에 붙이지 않는다
+ADDR = re.compile(r'^[^ ,.!?]{1,7}(, ?[^ ,.!?]{1,7})?,')
 
 
 def card(m):
     t = esc(m["text"]).replace("○○", "<mark>○○</mark>")
     tags = "".join(f"<i>{esc(TO[k])}</i>" for k in m["to"][:3]) + f"<i>{TONE[m['tone']]}</i>" + ('<i class="fa">✝ 신앙</i>' if m["faith"] else "")
-    return (f'<article class="gr-card" id="{m["id"]}" tabindex="0" data-to="{" ".join(m["to"])}" data-tone="{m["tone"]}" data-len="{m["len"]}">'
-            f'<p class="gr-t">{t}</p><div class="gr-f">{tags}<button type="button" aria-label="이 문구 복사">복사</button></div></article>')
+    pre = "" if ADDR.match(m["text"]) else ("c" if set(m["to"]) & {"friend", "family", "partner", "parents"} else "n")
+    return (f'<article class="gr-card" id="{m["id"]}" tabindex="0" data-to="{" ".join(m["to"])}" data-tone="{m["tone"]}" data-len="{m["len"]}" data-pre="{pre}">'
+            f'<p class="gr-t"><span class="gr-pre"></span>{t}<span class="gr-v"></span></p><div class="gr-f">{tags}<button type="button" aria-label="이 문구 복사">복사</button></div></article>')
 
 
 def tools_html(to_keys, show_to=True):
@@ -234,7 +246,7 @@ def tools_html(to_keys, show_to=True):
     rows.append('<div class="gr-row"><span>길이</span><div class="gr-chips" data-f="len"><button type="button" data-v="">전체</button>'
                 '<button type="button" data-v="s">짧게 (한 줄)</button><button type="button" data-v="l">3~5줄</button></div></div>')
     opts = "".join(f'<option value="{i}">{esc(r)} · {esc(t[:16])}…</option>' for i, (r, _, t) in enumerate(gd.VERSES))
-    rows.append('<div class="gr-opt"><div><label for="grName">받는 분 이름 (○○ 자리에 들어가요)</label><input id="grName" type="text" maxlength="20" placeholder="예: 김 부장, 민지, 박 집사" autocomplete="off"></div>'
+    rows.append('<div class="gr-opt"><div><label for="grName">받는 분 이름 (문구 맨 앞이나 ○○ 자리에 들어가요)</label><input id="grName" type="text" maxlength="20" placeholder="예: 김 부장, 민지, 박 집사" autocomplete="off"><p class="gr-hint">‘엄마, 아빠,’ ‘목사님,’처럼 부르는 말로 시작하는 문구에는 이름을 넣지 않아요.</p></div>'
                 f'<div><label for="grVerse">말씀 한 줄 붙이기</label><select id="grVerse"><option value="">붙이지 않기</option>{opts}</select></div></div>')
     return '<div class="gr-tools">' + "".join(rows) + "</div>"
 

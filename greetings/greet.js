@@ -5,12 +5,18 @@
   var nameIn=document.getElementById('grName'),verseSel=document.getElementById('grVerse');
   try{if(nameIn)nameIn.value=localStorage.getItem('crs_greet_name')||'';if(verseSel)verseSel.value=localStorage.getItem('crs_greet_verse')||'';}catch(e){}
   function nm(){return nameIn?nameIn.value.trim().slice(0,20):'';}
+  function vline(){if(!verseSel||verseSel.value==='')return null;return V[+verseSel.value]||null;}
   function paint(){
-    var n=nm(),ms=document.querySelectorAll('.gr-t mark');
+    var n=nm(),ms=document.querySelectorAll('.gr-t mark'),v=vline();
     for(var i=0;i<ms.length;i++)ms[i].textContent=n||'○○';
+    var ps=document.querySelectorAll('.gr-t');
+    for(var j=0;j<ps.length;j++){var p=ps[j],c=p.parentNode,k=c.getAttribute('data-pre')||'';
+      var pre=p.querySelector('.gr-pre'),vv=p.querySelector('.gr-v');
+      if(pre)pre.textContent=(n&&k&&!p.querySelector('mark'))?(k==='n'?n.replace(/\s*님$/,'')+'님, ':n+', '):'';
+      if(vv)vv.textContent=v?'“'+v[1]+'” ('+v[0]+')':'';}
   }
   if(nameIn)nameIn.addEventListener('input',function(){try{localStorage.setItem('crs_greet_name',nm());}catch(e){}paint();});
-  if(verseSel)verseSel.addEventListener('change',function(){try{localStorage.setItem('crs_greet_verse',verseSel.value);}catch(e){}});
+  if(verseSel)verseSel.addEventListener('change',function(){try{localStorage.setItem('crs_greet_verse',verseSel.value);}catch(e){}paint();});
   paint();
   function copyText(t,ok){
     function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-200px';document.body.appendChild(a);a.select();
@@ -18,8 +24,9 @@
     if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb);}else fb();
   }
   function doCopy(card){
-    var p=card.querySelector('.gr-t'),t=p.textContent.trim(),n=nm(),extra='';
-    if(verseSel&&verseSel.value!==''){var v=V[+verseSel.value];if(v)extra='\n\n“'+v[1]+'” ('+v[0]+')';}
+    var p=card.querySelector('.gr-t'),vv=p.querySelector('.gr-v'),n=nm(),extra='',v=vline();
+    var t=p.textContent;if(vv)t=t.slice(0,t.length-vv.textContent.length);t=t.trim();
+    if(v)extra='\n\n“'+v[1]+'” ('+v[0]+')';
     copyText(t+extra,function(){
       var d=document.querySelectorAll('.gr-card.done');for(var i=0;i<d.length;i++)d[i].classList.remove('done');
       card.classList.add('done');var b=card.querySelector('.gr-f button');if(b)b.textContent='복사됨 ✓';

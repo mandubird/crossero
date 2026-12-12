@@ -105,6 +105,11 @@ CSS = """
 @keyframes nbglow{0%,100%{box-shadow:0 0 0 0 rgba(255,212,59,.0),0 4px 12px rgba(0,0,0,.12)}50%{box-shadow:0 0 0 4px rgba(255,212,59,.55),0 4px 16px rgba(0,0,0,.18)}}
 @media (prefers-reduced-motion:reduce){.nb-c{animation:none}}
 .home-hub{max-width:var(--w-col);margin:0 auto 22px}
+.gh-hero{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#fff4ec,#ffe3e3);border:2px solid #f3b7a8;border-radius:20px;padding:14px 16px;margin:4px 0 16px;text-decoration:none!important;color:#5a1d14!important;box-shadow:0 6px 18px rgba(179,32,42,.12)}
+.gh-hero img{width:92px;height:auto;border-radius:12px;flex:none;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.gh-tx{display:flex;flex-direction:column;gap:3px;min-width:0}.gh-tx em{font-style:normal;font-size:12.5px;font-weight:800;color:#b3202a}.gh-tx b{font-size:20px;color:#7a1f16}.gh-tx>span{font-size:13.5px;color:#6b3a33;line-height:1.5;word-break:keep-all}
+.gh-btn{font-style:normal;align-self:flex-start;margin-top:4px;background:#b3202a;color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:20px}
+@media(max-width:560px){.gh-hero{gap:12px;padding:12px}.gh-hero img{width:78px}.gh-tx b{font-size:17px}.gh-tx>span{font-size:12.5px}.gh-btn{font-size:13px;padding:7px 12px}}
 .home-hub h2{font-size:18px;margin:6px 0 10px;text-align:center}
 .hh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .hh-card{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 8px;text-align:center;text-decoration:none!important;color:#222!important}
@@ -272,7 +277,7 @@ def season_html():
     return bv.season_banner()
 
 
-NEW_HOME = [("g", "💌", "2027 새해 인사말 모음", "받는 사람 고르고 누르면 복사 · 양띠 새해 이미지 무료", "/greetings/new-year/"), ("o", "🎆", "송구영신·신년 예배 순서와 대본", "순서 예시 · 성경 낭독 · 고백문 · 짧은 스킷", "/newyear/"), ("", "📖", "2027 성경 통독 시작", "읽은 장 체크 · 오늘 분량 · 통독표 인쇄", "/reading/check/"), ("o", "⛪", "교회 새해 통독 꾸러미", "진도 벽보 · 성도 참여표 · 광고 문구", "/reading/church/"), ("g", "🖨️", "교회 행사 전단지 만들기", "성탄·송구영신·신년 특새·겨울성경학교 · 글자만 바꿔 인쇄", "/flyer/"), ("", "📱", "교회 초대 QR 페이지", "전도 물티슈·초대 카드에 붙이고, 인쇄한 뒤에도 내용 고치기", "/c/")]
+NEW_HOME = [("g", "🐑", "양띠 새해 인사 이미지 5종", "카톡·DM으로 보내기 좋은 세로 이미지 · 저장 무료", "/greetings/new-year/images.html"), ("o", "🎆", "송구영신·신년 예배 순서와 대본", "순서 예시 · 성경 낭독 · 고백문 · 짧은 스킷", "/newyear/"), ("", "📖", "2027 성경 통독 시작", "읽은 장 체크 · 오늘 분량 · 통독표 인쇄", "/reading/check/"), ("o", "⛪", "교회 새해 통독 꾸러미", "진도 벽보 · 성도 참여표 · 광고 문구", "/reading/church/"), ("g", "🖨️", "교회 행사 전단지 만들기", "성탄·송구영신·신년 특새·겨울성경학교 · 글자만 바꿔 인쇄", "/flyer/"), ("", "📱", "교회 초대 QR 페이지", "전도 물티슈·초대 카드에 붙이고, 인쇄한 뒤에도 내용 고치기", "/c/")]
 NEW_TEACH = [("", "🖨️", "2027 통독표 인쇄", "날짜별 읽을 범위 A4 4장 · 교회 이름 넣기", "/reading/2027/"), ("g", "🗓️", "말씀·통독 달력", "월별 A4 인쇄 · 우리 교회 사진으로 꾸미기", "/reading/calendar/"), ("o", "⛪", "새해 통독 꾸러미", "진도 벽보 · 성도 참여표 · 광고 문구", "/reading/church/"), ("", "🧩", "성경 활동지 만들기", "빈칸 채우기·단어 찾기 · 정답지 포함 A4", "/worksheet/"), ("o", "🖨️", "교회 행사 전단지", "성탄·송구영신·신년 특새·겨울성경학교 · 글자만 바꿔 인쇄", "/flyer/"), ("g", "📱", "교회 초대 QR 페이지", "인쇄한 뒤에도 고칠 수 있는 QR · 예배 시간·지도·전화", "/c/"), ("", "🎆", "송구영신·신년 예배 대본", "순서 예시 · 낭독 · 고백문 · 스킷", "/newyear/"), ("g", "🎫", "성탄~설 교회 절기팩", "5,000원 · 겨울 절기 인쇄물에 우리 교회 이름과 로고", "/church-pack/")]
 
 
@@ -281,6 +286,21 @@ def newband_html(kind):
     g = "".join(f'<a class="nb-c {c}" href="{h}" data-ga="newband_click" data-ga-label="{kind}:{t}"><em>NEW</em><i>{ic}</i><span style="flex:1"><b>{t}</b><span>{d}</span></span></a>' for c, ic, t, d, h in items)
     return f'<!--NEWBAND--><div class="newband{" wide" if kind == "teach" else ""}">{g}</div><!--/NEWBAND-->'
 
+
+
+# 홈 맨 위 인사말 카드: 12/1 ~ 1/15(한국 시간)만 보이고 그 밖에는 스크립트가 지운다. 해가 바뀌면 문구의 연도·띠만 바꿔 재사용.
+GREET_HERO_WIN = (1201, 115)
+
+
+def greet_hero_html():
+    f, t = GREET_HERO_WIN
+    return ('<a class="gh-hero" id="ghHero" href="/greetings/new-year/" data-ga="home_greet_hero" data-f="%d" data-t="%d">'
+            '<img src="/images/greetings/2027-sheep_t.jpg" alt="2027 양띠 새해 인사 이미지" width="540" height="675" loading="eager">'
+            '<span class="gh-tx"><em>미리미리 준비하세요</em><b>2027 새해 인사말 모음</b>'
+            '<span>부모님·직장상사·친구·교회… 받는 사람 고르고 누르면 복사 · 양띠 이미지 무료</span>'
+            '<i class="gh-btn">문구 고르러 가기 →</i></span></a>'
+            "<script>(function(){var e=document.getElementById('ghHero');if(!e)return;var K=new Date(Date.now()+((new Date().getTimezoneOffset()+540)*60000)),md=(K.getMonth()+1)*100+K.getDate(),f=+e.dataset.f,t=+e.dataset.t;"
+            "if(!(f<=t?(md>=f&&md<=t):(md>=f||md<=t)))e.parentNode.removeChild(e);})();</script>") % (f, t)
 
 def hub_html():
     cards = [("🧩", "퍼즐 풀기", "가로세로 낱말 퍼즐", "/list.html"), ("📖", "성경사전", "인물·지명·사건·66권 요약", "/dictionary/"),
@@ -292,10 +312,10 @@ def hub_html():
              ("⏳", "성경 연대표", "시대별 흐름", "/dictionary/timeline/"), ("🔎", "구절로 찾기", "구절에 얽힌 인물·사건", "/dictionary/verses/"),
              ("📘", "성경공부 가이드", "읽는 법·교사 자료", "/guide/"), ("🌿", "1분 쉼", "말씀과 호흡으로 쉬기", "/quiet/"),
              ("🕯️", "10분 모임 키트", "기도모임·소그룹 순서", "/meeting/"), ("✍️", "성경 필사", "개역한글 A4 필사 용지", "/transcribe/"), ("🧩", "성경 활동지", "빈칸 채우기·단어 찾기", "/worksheet/"), ("🖨️", "행사 전단지", "교회 행사 안내문 인쇄", "/flyer/"), ("🧠", "암송 챌린지", "가리며 외우고 복습까지", "/memorize/"), ("📖", "성경 본문 읽기", "개역한글 장별 읽기", "/bible/"), ("🎄", "성탄 자료", "성극 대본·활동지·말씀", "/christmas/"),
-             ("🕊️", "송구영신", "카운트다운·말씀 뽑기", "/verse/new-year/countdown/"),
+             ("🕊️", "송구영신", "카운트다운·말씀 뽑기", "/verse/new-year/countdown/"), ("💌", "인사말 모음", "새해·연말 문구 복사", "/greetings/"),
              ("🏡", "온쉼 기도 마을", "잠시 쉬어가는 3D 마을", "https://onsuim.vercel.app/?utm_source=crossero&utm_medium=home_hub&utm_campaign=hub_card")]
     g = "".join(f'<a class="hh-card" href="{h}" data-ga="home_hub_click" data-ga-label="{t}"><i>{ic}</i><b>{t}</b><span>{d}</span></a>' for ic, t, d, h in cards)
-    return f'<!--HUB--><section class="home-hub">{newband_html('home')}{season_html()}<h2>무엇을 찾으세요?</h2><div class="hh-grid">{g}</div></section><!--/HUB-->'
+    return f'<!--HUB--><section class="home-hub">{greet_hero_html()}{newband_html('home')}{season_html()}<h2>무엇을 찾으세요?</h2><div class="hh-grid">{g}</div></section><!--/HUB-->'
 
 
 def explore_html():
