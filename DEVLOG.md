@@ -2,7 +2,7 @@
 
 새 기록을 위에 추가한다. 형식: 날짜 · 무엇을 · 왜 · 바꾼 파일.
 
-## 2026-12-12 성탄 성극 대본 6편 추가 + '우리 부서에 맞는 대본 찾기' (브랜치 feat-christmas-plays-2026, 미리보기 — 만두 '올려줘' 전에는 main에 합치지 않음)
+## 2026-12-12 성탄 성극 대본 6편 추가 + '우리 부서에 맞는 대본 찾기' — 2026-12-12 main에 합쳐 공개 (만두 '올려줘', 브랜치 feat-xmas-plays)
 - 계기: 만두가 인터넷에서 모은 성탄 성극 대본 파일 23개(08~30번, 01~07번은 받지 못함)를 보내며 업데이트하자고 함.
 - 판단: 받은 원문은 올리지 않음. 여러 편에 다른 교회 이름·공연 연도·극본가·방송 정보·'출판된 대본 일부 수정' 문구가 있고(1990~2000년대 작품이라 저작권이 살아 있음), 한 편은 어린이 실명이 적혀 있음. 사이트 허브의 '다른 사이트 대본을 옮긴 것이 아님' 약속과도 맞지 않음.
   대신 받은 대본에서 교사들이 찾는 주제를 보고, 사이트에 없던 주제를 저작권이 끝난 원작·성경 본문·역사 기록으로 새로 씀.
@@ -17,6 +17,7 @@
 - 숫자 13편 → 19편: 성탄 퍼즐·말씀 뽑기·전단지·절기팩·송구영신 페이지 카드, llms.txt. sitemap에 새 6쪽.
 - 바꾼 파일: christmas_data.py, build_christmas.py, christmas/*.html(새 6쪽 포함), build_season.py, build_church_pack.py, build_newyear_service.py, build_flyer.py, build_map_page.py, verse/christmas/index.html, flyer/index.html, church-pack/index.html, newyear/index.html, llms.txt, sitemap.xml, CLAUDE.md.
 - 미리보기 브랜치 이름을 feat-xmas-plays로 바꿈: feat-christmas-plays-2026은 Vercel 미리보기 주소가 63자를 넘어 줄어든 주소가 따로 만들어져서, 짐작한 주소가 열리지 않았음.
+- 참고: 공개 전 build_flyer.py를 다시 돌리면 sitemap.xml의 FLYER 구간이 사라지는 현상이 있어 되돌림(원인 미확인, 이번 변경과 무관).
 - 확인 못 한 것: 실제 인쇄 모양, 배역 이름표 PDF(props/nametags.pdf)에는 새 6편 배역이 아직 없음(gen_christmas_props.py로 다시 만들어야 함).
 
 ## 2026-12-12 성탄~설 교회 절기팩 5,000원 (/church-pack/) — 2026-12-12 main에 합쳐 공개 (만두 '절기팩 올려줘')
