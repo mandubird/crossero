@@ -57,6 +57,8 @@
 - 콘티표(2026-12-12 만두 그림대로 다시 짬): '이번 주 ○○ 찬양 준비' → 곡 카드(N번 찬양 · 키 Key / 제목 / 코드 보기 · 악보 · 키 변경) → 곡 사이 전환 코드 → 인도자 메모 → '예배 준비 완료'(링크 복사·글 복사·A4 인쇄).
   - 악보: 사이트는 악보를 올리거나 보관하지 않는다. 인도자가 붙인 https 링크(rel=noopener nofollow ugc)로 원래 있는 곳을 열거나, 기기 사진을 그 브라우저에서만 보여 줌(1400px jpeg로 줄여 localStorage, 공유 링크에서 빠짐).
   - 공유 링크: 주소 #c= 뒤에 base64url JSON {n,d,l,v,c,m,a,s:[[제목,원키,연주키,코드,악보주소]]}. 서버로 안 감. 받은 사람은 보기 전용(키는 자기 화면에서만 바뀜), '내 콘티로 가져와 고치기'로 자기 기기에 저장.
-  - 저장 형식 crs_setlist_v1: {name,date,leader,verse,church,lead,songs:[{t,ok,k,src,url,img}],acc,num,fs,logo,brand,done}. 예전 곡별 memo는 lead로 옮김. 조옮김 쪽 '콘티에 담기'는 {t,ok,k,src}를 넣는다.
+  - 예배 당일 보기(#sLive, 한 곡씩 전체 화면, Wake Lock), 지난 콘티(crs_setlist_hist_v1 10개), 당일 보기 설정 crs_setlist_live.
+  - 서버 저장은 build_worship.CLOUD 가 None이면 꺼짐. 켜려면 만두 허락 → Supabase crossero 프로젝트 SQL Editor에서 supabase/crossero_setlists.sql 실행 → CLOUD에 url·publishable 키. 켜면 '서버 저장 없음' 원칙 대신 '제목·키·코드·악보 주소·메모만, 목록·검색 없음, noindex'.
+  - 저장 형식 crs_setlist_v1: {id,cloud,name,date,leader,verse,church,lead,songs:[{t,ok,k,src,url,img}],acc,num,fs,logo,brand,done}. 예전 곡별 memo는 lead로 옮김. 조옮김 쪽 '콘티에 담기'는 {t,ok,k,src}를 넣는다.
 - #·b 표기: 키의 몇 번째 음인지로 이름을 정함(SPELL), E#·B#·Fb·Cb·겹올림은 피함. 파이썬 note_name()과 JS name()을 같은 규칙으로 유지.
 - 이용권: 콘티표 교회 로고·아래 표시 숨기기. 인쇄 횟수 차감 없음.
