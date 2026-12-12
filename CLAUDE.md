@@ -78,6 +78,7 @@
 - 말씀(VERSES)은 빌드 때 BIBLE.csv와 대조(틀리면 빌드 오류). 새 구절도 개역한글 원문 그대로.
 - 이미지: `GREET_FONT_DIR=<Pretendard 폴더> python3 gen_greeting_images.py` (맥은 글꼴 지정 없이). 그림은 모두 코드로 그림, 외부 사진·무료 이미지 안 씀.
 - 이름 칸: ○○가 있으면 그 자리에, 없으면 문구 맨 앞에 '이름님, '(친구·가족·부모님·연인 문구는 '이름, '). 부르는 말로 시작하는 문구('엄마, 아빠,' '목사님,')는 build_greetings.ADDR에 걸려 이름을 안 붙임. 고른 말씀은 카드 아래 .gr-v에 보이고 복사에도 붙음. 브라우저 확인은 jsdom(/tmp에 설치)으로 했음.
+- 이모티콘 사용 설정(2026-12-12, 브랜치 greet-emoji): greetings_emoji.py가 문구마다 문장 끝 이모티콘을 고름(RULES 낱말 → 말투별, 정중·목사님은 UP_OK만, 어색하면 FIX). 화면은 .gr-e 자리를 greet.js가 채움(crs_greet_emo, 기본 안 함). 새 문구를 넣으면 `python3 -c "import build_greetings as b,greetings_emoji as g;[print(g.with_emoji(m)) for m in b.msg_list()]"`로 결과를 훑어볼 것.
 - 홈 노출: site_chrome.greet_hero_html()(홈 허브 맨 위 큰 카드, GREET_HERO_WIN 12/1~1/15 한국 시간만), NEW_HOME 첫 줄 = 양띠 이미지, 홈 허브 카드 '💌 인사말 모음'. 1/15 이후 설날 묶음을 열면 카드 주소·문구를 설날로 바꾸고 기간을 설(2027-02-07)까지 늘리는 걸 검토.
 - 다음 묶음: 설날(2027-01 공개 목표, 띠 이야기는 설에 더 정확), 생일·기념일, 위로·조문, 직장. OCC/MSG/PAGES/SOON 에 더한다. 2027년 말에는 '2027' 문구와 이미지·VERSES를 다음 해로.
 

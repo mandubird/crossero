@@ -14,6 +14,7 @@ import build_dictionary as bd
 from build_dictionary import SITE, ROOT, esc
 import build_reading as br
 import greetings_data as gd
+import greetings_emoji as ge
 import gen_greeting_images as gi
 import verse_lib
 
@@ -116,6 +117,10 @@ G_CSS = """
 .gr-to{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .gr-to a{border:1px solid #bcd3f0;background:#fff;color:#0b3d73;border-radius:20px;padding:9px 15px;font-size:15px;text-decoration:none;font-weight:700}
 .gr-to a:hover{background:#0073e6;color:#fff;border-color:#0073e6}
+.gr-sw{display:flex;flex-wrap:wrap;gap:6px}
+.gr-sw button{border:1px solid #bcd3f0;background:#fff;color:#0b3d73;border-radius:20px;padding:7px 13px;font-size:14.5px;cursor:pointer;font-family:inherit;min-height:40px}
+.gr-sw button[aria-pressed=true]{background:#0073e6;border-color:#0073e6;color:#fff;font-weight:700}
+.gr-emo-box{background:#f6f9ff;border:1px solid #d6e4f6;border-radius:14px;padding:12px 12px 4px;margin:8px 0 10px}
 .gr-toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#222;color:#fff;padding:11px 18px;border-radius:22px;font-size:15px;z-index:9500;display:none;max-width:88vw;text-align:center;line-height:1.5}
 @media(max-width:640px){.gr-wrap{padding:16px 12px 36px}.gr-wrap h1{font-size:22px}.gr-opt{grid-template-columns:1fr}.gr-imgs{grid-template-columns:1fr 1fr}.gr-chips button{padding:7px 11px;font-size:14px}}
 """
@@ -141,6 +146,22 @@ JS = r"""
   if(nameIn)nameIn.addEventListener('input',function(){try{localStorage.setItem('crs_greet_name',nm());}catch(e){}paint();});
   if(verseSel)verseSel.addEventListener('change',function(){try{localStorage.setItem('crs_greet_verse',verseSel.value);}catch(e){}paint();});
   paint();
+  // 이모티콘 사용 설정: .gr-e 자리에 문장 끝 이모티콘을 넣고 빼기 (복사는 보이는 글자 그대로)
+  var EK='crs_greet_emo';
+  function emoPaint(on){
+    var es=document.querySelectorAll('.gr-e');
+    for(var i=0;i<es.length;i++){var s=es[i],pu=s.getAttribute('data-p')||'',em=s.getAttribute('data-e')||'';s.textContent=on?(pu==='.'?em:pu+em):pu;}
+    var bs=document.querySelectorAll('.gr-emo button[data-emo]');
+    for(var j=0;j<bs.length;j++)bs[j].setAttribute('aria-pressed',((bs[j].getAttribute('data-emo')==='1')===on)?'true':'false');
+  }
+  var emoOn=false;try{emoOn=localStorage.getItem(EK)==='1';}catch(e){}
+  emoPaint(emoOn);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.gr-emo button[data-emo]');if(!b)return;
+    var on=b.getAttribute('data-emo')==='1';try{localStorage.setItem(EK,on?'1':'0');}catch(x){}
+    emoPaint(on);say(on?'문장 끝에 이모티콘이 붙었어요. 복사하면 그대로 들어가요':'이모티콘 없이 글자만 복사돼요');
+    if(window.crsTrack)crsTrack('greet_emoji',{label:on?'on':'off'});
+  });
   function copyText(t,ok){
     function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-200px';document.body.appendChild(a);a.select();
       try{document.execCommand('copy');ok();}catch(e){say('복사가 안 되면 글자를 길게 눌러 복사해 주세요');}document.body.removeChild(a);}
@@ -229,11 +250,18 @@ ADDR = re.compile(r'^[^ ,.!?]{1,7}(, ?[^ ,.!?]{1,7})?,')
 
 
 def card(m):
-    t = esc(m["text"]).replace("○○", "<mark>○○</mark>")
+    t = ge.text_html(m)  # 이름 자리 <mark>, 문장 끝 이모티콘 자리 .gr-e (greetings_emoji.py)
     tags = "".join(f"<i>{esc(TO[k])}</i>" for k in m["to"][:3]) + f"<i>{TONE[m['tone']]}</i>" + ('<i class="fa">✝ 신앙</i>' if m["faith"] else "")
     pre = "" if ADDR.match(m["text"]) else ("c" if set(m["to"]) & {"friend", "family", "partner", "parents"} else "n")
     return (f'<article class="gr-card" id="{m["id"]}" tabindex="0" data-to="{" ".join(m["to"])}" data-tone="{m["tone"]}" data-len="{m["len"]}" data-pre="{pre}">'
             f'<p class="gr-t"><span class="gr-pre"></span>{t}<span class="gr-v"></span></p><div class="gr-f">{tags}<button type="button" aria-label="이 문구 복사">복사</button></div></article>')
+
+
+def emo_html():
+    """이모티콘 사용 설정. 버튼은 .gr-chips 가 아니라 .gr-sw (거르기 코드가 건드리지 않게)"""
+    return ('<div class="gr-row gr-emo"><span>이모티콘 (문장 끝에 자동으로 붙여요)</span><div class="gr-sw">'
+            '<button type="button" data-emo="0" aria-pressed="true">안 함</button>'
+            '<button type="button" data-emo="1" aria-pressed="false">사용 😊</button></div></div>')
 
 
 def tools_html(to_keys, show_to=True):
@@ -245,6 +273,7 @@ def tools_html(to_keys, show_to=True):
                 "".join(f'<button type="button" data-v="{k}">{v}</button>' for k, v in gd.TONES) + "</div></div>")
     rows.append('<div class="gr-row"><span>길이</span><div class="gr-chips" data-f="len"><button type="button" data-v="">전체</button>'
                 '<button type="button" data-v="s">짧게 (한 줄)</button><button type="button" data-v="l">3~5줄</button></div></div>')
+    rows.append(emo_html())
     opts = "".join(f'<option value="{i}">{esc(r)} · {esc(t[:16])}…</option>' for i, (r, _, t) in enumerate(gd.VERSES))
     rows.append('<div class="gr-opt"><div><label for="grName">받는 분 이름 (문구 맨 앞이나 ○○ 자리에 들어가요)</label><input id="grName" type="text" maxlength="20" placeholder="예: 김 부장, 민지, 박 집사" autocomplete="off"><p class="gr-hint">‘엄마, 아빠,’ ‘목사님,’처럼 부르는 말로 시작하는 문구에는 이름을 넣지 않아요.</p></div>'
                 f'<div><label for="grVerse">말씀 한 줄 붙이기</label><select id="grVerse"><option value="">붙이지 않기</option>{opts}</select></div></div>')
@@ -408,7 +437,7 @@ def hub_page():
     picks = [m for i in pick_ids for m in ALL if m["id"] == i]
     body = (f'<div class="gr-occ">{occ}</div>'
             f'<h2>누구에게 보내세요?</h2><div class="gr-to">{to_links}</div>'
-            '<h2>많이 고르는 문구</h2>' + list_html(picks, "grCntHub", filt=False) +
+            '<h2>많이 고르는 문구</h2>' + f'<div class="gr-emo-box">{emo_html()}</div>' + list_html(picks, "grCntHub", filt=False) +
             '<p class="r-p"><a href="/greetings/new-year/">새해 인사말 전체 보기 →</a></p>'
             '<h2>2027 양띠 새해 이미지</h2>' + images_html(intro=False) +
             '<h2>이렇게 쓰세요</h2><p class="r-p">1. 받는 사람과 말투를 고릅니다. 2. 마음에 드는 문구를 누르면 복사돼요. 3. 카카오톡·문자·인스타그램 DM 입력창에 붙여넣고, 한두 단어만 내 말로 바꿔 보내세요. 십자가로세로는 메시지를 대신 보내지 않고, 입력한 내용도 서버에 저장하지 않습니다.</p>' +

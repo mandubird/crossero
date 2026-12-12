@@ -18,6 +18,22 @@
   if(nameIn)nameIn.addEventListener('input',function(){try{localStorage.setItem('crs_greet_name',nm());}catch(e){}paint();});
   if(verseSel)verseSel.addEventListener('change',function(){try{localStorage.setItem('crs_greet_verse',verseSel.value);}catch(e){}paint();});
   paint();
+  // 이모티콘 사용 설정: .gr-e 자리에 문장 끝 이모티콘을 넣고 빼기 (복사는 보이는 글자 그대로)
+  var EK='crs_greet_emo';
+  function emoPaint(on){
+    var es=document.querySelectorAll('.gr-e');
+    for(var i=0;i<es.length;i++){var s=es[i],pu=s.getAttribute('data-p')||'',em=s.getAttribute('data-e')||'';s.textContent=on?(pu==='.'?em:pu+em):pu;}
+    var bs=document.querySelectorAll('.gr-emo button[data-emo]');
+    for(var j=0;j<bs.length;j++)bs[j].setAttribute('aria-pressed',((bs[j].getAttribute('data-emo')==='1')===on)?'true':'false');
+  }
+  var emoOn=false;try{emoOn=localStorage.getItem(EK)==='1';}catch(e){}
+  emoPaint(emoOn);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.gr-emo button[data-emo]');if(!b)return;
+    var on=b.getAttribute('data-emo')==='1';try{localStorage.setItem(EK,on?'1':'0');}catch(x){}
+    emoPaint(on);say(on?'문장 끝에 이모티콘이 붙었어요. 복사하면 그대로 들어가요':'이모티콘 없이 글자만 복사돼요');
+    if(window.crsTrack)crsTrack('greet_emoji',{label:on?'on':'off'});
+  });
   function copyText(t,ok){
     function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-200px';document.body.appendChild(a);a.select();
       try{document.execCommand('copy');ok();}catch(e){say('복사가 안 되면 글자를 길게 눌러 복사해 주세요');}document.body.removeChild(a);}
