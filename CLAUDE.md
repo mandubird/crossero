@@ -19,6 +19,14 @@
 - 이 휴대폰에서 만든 페이지 목록은 localStorage `crs_church_mine`(토큰 포함), 쓰던 글은 `crs_church_v2`(예전 `crs_church_v1`도 읽음).
 - 받지 않는 것: 교인 이름·개인 번호. 링크는 https만, 카톡은 pf.kakao.com·open.kakao.com만.
 
+## 부활절 어린양 스티커팩 (/teachers/stickers/easter/) — 2026-12-12 공개·판매, 2,900원, 코드 잠금
+- 페이지: `python3 build_stickers_easter.py && python3 site_chrome.py` (글자·가격·파일 목록은 easter_pack_data.py, 계좌·신청서는 build_church_pack.BANK/BANK_NAME/FORM_URL을 그대로 씀).
+- 잠금: 원본 PDF·PNG와 그림 코드(easter_art.py)는 이 공개 저장소에 두지 않는다. 비공개 저장소 mandu-plans의 tools/easter-pack/make_pack.py가 파일을 AES-GCM으로 암호화해 teachers/stickers/easter/f/*.bin과 keys.json(살아 있는 코드마다 파일 키를 PBKDF2로 잠근 것)을 만든다. 페이지의 pack.js가 브라우저 안에서 코드로 키를 풀어 내려받게 한다. 코드는 서버로 보내지 않는다. 미리보기 그림은 '견본' 표시가 있는 것만(images/stickers/easter/*_mark.jpg).
+- 코드 형식: CRS-E1-XXXX-XXXX-XXXX (12글자, 헷갈리는 0·O·1·I·L 없음). auth.js 이용권과 별개 — 기존 이용권·절기팩 코드로는 열리지 않음(묶을지는 만두 결정 대기).
+- **코드 발급(만두)**: ① 입금·신청서 확인 → ② mandu-plans/tools/easter-pack/codes.txt에서 메모 없는 코드 하나를 이메일로 보냄 → ③ 그 줄 끝에 `# [발송] 날짜 이름` 메모. 메모만 다는 건 다시 만들 필요 없음.
+- **코드가 모자라거나 끌 때(Claude)**: mandu-plans/tools/easter-pack에서 `python3 make_pack.py --crossero <crossero 경로> --new 20` (끄기는 codes.txt 줄 앞에 # 후 --new 없이) → crossero의 teachers/stickers/easter/f/와 images/stickers/easter/, images/og/stickers-easter.png가 바뀜 → crossero main에 올림. 실행마다 파일 키가 새로 바뀌고 이미 보낸 코드는 계속 열린다.
+- 한계: 코드를 받은 사람이 코드나 내려받은 파일을 남에게 넘기는 것은 막을 수 없다(어떤 디지털 판매도 같음). 2026-12-12 이전 미리보기 브랜치 feat-easter-stk의 옛 커밋에는 잠그기 전 파일이 있었음 — 브랜치는 지움.
+
 ## 어린양 칭찬 스티커 · 선생님 자료실 (/teachers/stickers/) — 2026-12-12 공개(main)
 - 생성: `python3 build_stickers.py && python3 site_chrome.py` (페이지만). PDF·PNG까지: `python3 build_stickers.py --assets` — cairosvg(pip)와 Pretendard 글꼴(fontconfig 설치)이 필요.
 - 그림: lamb_art.py(어린양 부품·소품, 모두 코드로 그린 원본), stickers_data.py(12종 = 6종류 × 2, 글자·종류·그림 조합), sticker_svg.py(원형 스티커 한 장). 기준 그림은 만두가 보낸 2027 어린양(images/stickers/lamb-2027.png, 출석판 머리 그림) — 크림 양털·빨간 목도리·연두 포인트·진한 갈색 테두리를 지킨다. 다른 캐릭터를 닮게 그리지 않는다.

@@ -388,7 +388,8 @@ def page():
     uses = "".join(f'<li><img src="/images/stickers/png/{n:02d}-{D.STICKERS[n - 1][3]}_t.png" alt="" width="34" height="34">{u}</li>' for n, u in USES)
     tpls = {"p10": praise_board(10), "p20": praise_board(20), "p30": praise_board(30), "a27": attend_board(2027)}
     tplh = "".join(f'<template id="tpl-{k}">{v}</template>' for k, v in tpls.items())
-    rel = [("📅", "성탄~설 교회 절기팩", "겨울 절기 인쇄물을 우리 교회 이름으로 · 5,000원", "/church-pack/"),
+    rel = [("🐣", "부활절 어린양 스티커 12종", "종려주일·고난주간·부활절용 · A4 인쇄 파일 2,900원", "/teachers/stickers/easter/"),
+           ("📅", "성탄~설 교회 절기팩", "겨울 절기 인쇄물을 우리 교회 이름으로 · 5,000원", "/church-pack/"),
            ("🧩", "주일학교 성경 퍼즐", "다 풀면 ‘성경 퍼즐 완성!’ 스티커", "/teachers/sunday-school-puzzles.html"),
            ("⛺", "겨울성경학교 진행 꾸러미", "진행표·공과·퀴즈·수료증", "/teachers/bible-school/"),
            ("🧠", "성경 암송 챌린지", "외우면 ‘말씀을 배웠어요’ 스티커", "/memorize/"),

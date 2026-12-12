@@ -2,6 +2,15 @@
 
 새 기록을 위에 추가한다. 형식: 날짜 · 무엇을 · 왜 · 바꾼 파일.
 
+## 2026-12-12 부활절 어린양 스티커팩 공개·판매 (2,900원, 코드로 내려받기)
+- 계기: 만두 결정 "공개 및 판매하는 것 그리고 이용권 코드를 넣게 하는 방식으로 하자". 가격은 앞서 제안한 2,900원.
+- 만든 것: /teachers/stickers/easter/ 판매 페이지(12종 견본, 입금·신청서·코드 받기 3단계, 코드 넣기 칸, 내려받기 3개), pack.js(브라우저에서 코드로 파일 키 풀기), 암호화 파일 f/e40.bin·e22.bin·epng.bin과 keys.json(코드 30개), 견본 그림, 공유 이미지 images/og/stickers-easter.png.
+- 왜 이렇게: 저장소가 공개라서 '숨긴 주소'나 저장소 안 코드 목록으로는 막을 수 없음. 그래서 파일 자체를 암호화하고, 원본·그림 코드·코드 목록은 비공개 mandu-plans에만 둠. 서버 설정(환경 변수)이 필요 없어 만두가 Vercel에서 할 일이 없음.
+- 확인: 빈 코드·다른 형식(CRS-M1-…)·틀린 CRS-E1 코드는 거절, 맞는 코드는 열리고 40mm PDF(138KB, %PDF) 받아짐(jsdom + Node 웹크립토).
+- 연결: 무료 스티커 페이지 '함께 쓰면 좋은 자료' 첫 카드, llms.txt, sitemap(EASTER-STK 구간).
+- 정하지 않은 것: 절기팩(5,000원) 구매자에게 포함할지, 기존 이용권 코드로도 열지 — 만두 결정 대기. 구글 신청서에 '부활절 어린양 스티커팩' 항목 추가는 만두(신청서 편집 권한).
+- 바꾼 파일: build_stickers_easter.py·easter_pack_data.py(새), teachers/stickers/easter/(새), images/stickers/easter/(새), images/og/stickers-easter.png, build_stickers.py, teachers/stickers/index.html, llms.txt, sitemap.xml, CLAUDE.md.
+
 ## 2026-12-12 어린양 칭찬 스티커 공개(main, 만두 👍 '공개할까요?'에 동의)
 - feat-stickers를 main에 합침 → https://crossero.com/teachers/stickers/ 공개.
 - 공개 전 정리: '더 많은 어린양 스티커(절기·성경 인물·퍼즐)를 준비하고 있어요' 문구는 정해진 계획이 아니라서 뺌. '써 보신 선생님, 어땠나요?' 안내는 반응 버튼이 실제로 보일 때만 나오게 함(서버 SQL 전에는 버튼이 숨겨져 안내만 남는 걸 막음).
