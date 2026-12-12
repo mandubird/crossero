@@ -3337,15 +3337,6 @@
   </url>
   <!-- READPLANS-END -->
 
-  <!-- CHURCHPACK-START -->
-  <url>
-    <loc>https://crossero.com/church-pack/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <!-- CHURCHPACK-END -->
-
   <!-- FLYER-START -->
   <url>
     <loc>https://crossero.com/flyer/</loc>
@@ -3424,15 +3415,6 @@
   </url>
   <!-- STICKERS-END -->
 
-  <!-- EASTER-STK-START -->
-  <url>
-    <loc>https://crossero.com/teachers/stickers/easter/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <!-- EASTER-STK-END -->
-
   <!-- TEACH-START -->
   <url>
     <loc>https://crossero.com/teachers/</loc>
@@ -3480,4 +3462,22 @@
     <priority>0.8</priority>
   </url>
   <!-- TODAY-END -->
+
+  <!-- CHURCHPACK-START -->
+  <url>
+    <loc>https://crossero.com/church-pack/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- CHURCHPACK-END -->
+
+  <!-- EASTER-STK-START -->
+  <url>
+    <loc>https://crossero.com/teachers/stickers/easter/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- EASTER-STK-END -->
 </urlset>

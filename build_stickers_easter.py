@@ -29,6 +29,7 @@ CSS = """
 .es{margin:0;padding:10px;border:1px solid #eadfd3;border-radius:14px;background:#fffdf8;text-align:center}
 .es img{width:100%;max-width:130px;height:auto;border-radius:50%}.es b{display:block;font-size:15px;margin-top:4px}.es span{display:block;font-size:12.5px;color:#6b5a4e;margin-top:3px;line-height:1.4}
 .es-box{border:2px solid #f1d58a;background:#fffaf0;border-radius:16px;padding:16px 18px;margin:16px 0}
+.es-incl{margin:8px 0 0;font-size:14px;color:#5a3d00;background:#fff3c4;border-radius:10px;padding:8px 10px;word-break:keep-all}.es-incl a{color:#7a4a00;font-weight:700}
 .es-price b{font-size:30px;color:#4a2a1f}.es-price small{display:block;font-size:14px;color:#6b5a4e}.es-price span{display:block;font-size:13.5px;color:#6b5a4e;margin-top:2px}
 .es-steps{margin:12px 0 0;padding-left:20px;line-height:1.7}.es-steps li{margin:8px 0}.es-steps b{margin-right:6px}.es-steps span{display:block;font-size:14.5px;color:#4a3d34}
 .es-code{border:2px solid #bcd3f0;background:#f6faff;border-radius:16px;padding:16px 18px;margin:16px 0}
@@ -48,7 +49,8 @@ def page():
     desc = f"2027 부활절(3월 28일) 주일학교용 어린양 칭찬 스티커 12종. 40mm·22mm A4 스티커 용지 PDF와 투명 PNG. {price}, 코드로 바로 내려받기."
     faq = [
         ("어떻게 받나요?", f"계좌로 {price}을 입금하고 신청서를 쓰시면, 입금을 확인한 뒤 이메일로 코드를 보내 드려요. 이 페이지의 ‘코드 넣기’ 칸에 코드를 넣으면 PDF와 PNG를 바로 내려받을 수 있어요."),
-        ("어떤 코드가 필요하나요?", "CRS-E1-로 시작하는 부활절 스티커팩 전용 코드예요. 받은 이메일의 코드를 그대로 붙여 넣으면 돼요(대시·띄어쓰기는 있어도 없어도 돼요)."),
+        ("어떤 코드가 필요하나요?", "CRS-E1-로 시작하는 부활절 스티커팩 전용 코드예요. 받은 이메일의 코드를 그대로 붙여 넣으면 돼요(대시·띄어쓰기는 있어도 없어도 돼요). 1일·7일·1개월 같은 이용권 코드로는 열리지 않아요."),
+        ("성탄~설 교회 절기팩을 샀어요.", "절기팩(5,000원)에는 이 부활절 스티커팩이 함께 들어 있어요. 절기팩 코드와 같이 보내 드린 CRS-E1- 코드를 이 페이지에 넣어 주세요. 코드를 못 받으셨다면 신청서를 쓴 이메일로 문의해 주세요."),
         ("한 번 받으면 다시 받을 수 있나요?", "네. 같은 코드로 몇 번이든 다시 받을 수 있어요. 이 기기에서는 코드를 기억해 두어서 다음에 오면 바로 열려요."),
         ("인쇄는 어떻게 하나요?", "A4 전지 스티커 라벨지에 ‘실제 크기(100%)’로 인쇄한 뒤 점선을 따라 오리세요. 22mm는 칭찬판·출석판 칸에 맞는 크기예요. 칭찬판은 무료 어린양 칭찬 스티커 페이지에서 받을 수 있어요."),
         ("다른 선생님과 같이 써도 되나요?", "구매하신 교회·부서 안에서 인쇄해 쓰시는 건 괜찮아요. 코드나 파일을 다른 사이트·단톡방에 올리는 건 하지 말아 주세요."),
@@ -70,6 +72,7 @@ def page():
     bank = (esc(CP.BANK) + " (" + esc(CP.BANK_NAME) + ")") if CP.BANK else "이용권 계좌 준비 중"
     buy = (f'<div class="es-box" id="buy"><div class="es-price"><small>{PACK_NAME} 12종</small><b>{price}</b>'
            '<span>40mm·22mm A4 PDF + 투명 PNG 24장 · 한 번 사면 계속 다시 받기 · 자동 결제 없음</span></div>'
+           '<p class="es-incl">🎁 <a href="/church-pack/">성탄~설 교회 절기팩</a>(5,000원)을 사시면 이 스티커팩 코드도 함께 보내 드려요.</p>'
            f'<ol class="es-steps"><li><b>입금</b><span>{bank} · {price}</span></li>'
            f'<li><b>신청서 쓰기</b><span>이용권 종류에서 <b>{PACK_NAME}</b>을 골라 주세요(목록에 없으면 남기는 말에 적어 주세요).</span>'
            f'<a class="r-btn main" href="{CP.FORM_URL}" target="_blank" rel="noopener" data-ga="easter_pack_buy" data-ga-label="form">🎫 신청서 쓰기 →</a></li>'
@@ -108,7 +111,7 @@ JS = r"""
   function say(t,c){msg.textContent=t;msg.className='es-msg'+(c?' '+c:'');}
   async function tryCode(c, quiet){
     if(!window.crypto||!crypto.subtle){say('이 브라우저에서는 열 수 없어요. 크롬·사파리 최신 버전으로 열어 주세요.','bad');return;}
-    if(!EasterPack.norm(c)){ if(!quiet) say(c.trim()?'이 팩 전용 코드(CRS-E1-로 시작, 12글자)가 필요해요. 받은 코드를 그대로 붙여 넣어 주세요.':'코드를 넣어 주세요.','bad'); return; }
+    if(!EasterPack.norm(c)){ if(!quiet) say(!c.trim()?'코드를 넣어 주세요.':(/^\s*CRS-?S1/i.test(c)?'절기팩 코드는 후원 페이지에서 넣는 코드예요. 절기팩과 함께 받은 CRS-E1- 코드를 넣어 주세요.':'이 팩 전용 코드(CRS-E1-로 시작, 12글자)가 필요해요. 받은 코드를 그대로 붙여 넣어 주세요.'),'bad'); return; }
     go.disabled=true; say('확인하는 중…');
     try{
       if(!keys){ var r=await fetch('/teachers/stickers/easter/f/keys.json',{cache:'no-cache'}); keys=await r.json(); }
