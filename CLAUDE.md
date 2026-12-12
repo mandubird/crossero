@@ -75,3 +75,5 @@
 ## 송구영신 카운트다운 홍보 띠 (2026-12-12)
 - site_chrome.py `cdb_html()`: 모바일은 메뉴 아래 띠, PC(1280px+)는 오른쪽 옆면 카드. `CDB_END_UTC` 이후 JS가 숨김(2027-01-01 0시 KST).
 - 제외 페이지: verse/new-year/countdown/, quiet/, play.html, play2.html. 다음 해에는 CDB_END_UTC와 '2027' 문구만 바꿔 재사용.
+- 0시가 지나면 띠·카드가 감사 인사(NY_THANKS) + 폭죽(FW_JS)으로 바뀌고 CDB_NY_OFF_UTC(1/2 0시)에 사라짐. 바로 아래 '새해 인사말' 띠·카드(greet_bar_html / greet_side_html, GRB_END_UTC = 1/16 0시)는 0시에 '새해 인사말 보내기'로 바뀜. 미리보기 ?preview=newyear / ?preview=midnight.
+- 주의: build_countdown.py를 돌리면 sitemap.xml의 CDOWN 묶음이 지워짐 — 돌린 뒤 sitemap.xml은 되돌릴 것.
