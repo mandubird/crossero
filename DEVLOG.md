@@ -2,6 +2,15 @@
 
 새 기록을 위에 추가한다. 형식: 날짜 · 무엇을 · 왜 · 바꾼 파일.
 
+## 2026-12-12 반응 버튼(한 번 눌러 남기는 공감) + 애드센스 점검 — 미리보기 브랜치 feat-react (main 아님, "넣어줘"·"올려줘" 기다리는 중)
+- 만두 요청: 자유 댓글 대신 고르는 반응 버튼. 가입 없이 한 번, 실제 숫자만, 같은 기기 중복 막기, 광고와 무관, 기존 기능은 그대로. 오호플에도 같은 설계로 적용. 설계 전체: docs/REACTIONS.md
+- 새 파일: rx.js(화면), supabase/crossero_rx.sql(표 3·함수·통계 보기, 아직 Supabase에 안 넣음), docs/REACTIONS.md, docs/ADSENSE_CHECK.md
+- build_greetings.py: 인사말 카드마다 반응 자리(g:카드id, 신앙 문구는 greetf 묶음), 복사하면 rxCopy로 복사 수 기록, 반응 버튼을 눌러도 복사되지 않게, 목록에 '많이 쓴 문구 순'(반응+복사).
+- site_chrome.py: RX_SETS(경로별 묶음) → noindex·c/·feedback/ 빼고 504쪽 푸터 위에 반응 바(<!--RX-->), 바가 있는 페이지만 rx.js(<!--RXJS-->). 다시 돌려도 중복 안 됨.
+- privacy.html: 반응·복사 수집 항목, Supabase, Google 필수 쿠키 문장과 adssettings·aboutads.info, 보관 기간, 시행일 12-12. terms.html 제5조: 반응 규칙.
+- 확인: 로컬 Postgres에서 SQL(남기기·바꾸기·취소·복사 하루 1번·권한 막힘·잘못된 값 거절·시간당 120번 제한), jsdom으로 인사말·사전 페이지 버튼·취소·복사·정렬·서버 없을 때 숨김·?rxdemo=1. 실제 휴대폰 화면 확인은 아직.
+- build_greetings 실행 때 sitemap.xml 순서가 바뀌어 되돌림.
+
 ## 2026-12-12 카운트다운 아래 '새해 인사말' 배너 + 1월 1일 0시 폭죽·감사 인사
 - 만두 요청: 카운트다운 카드 밑에 '새해 인사말 모음' 배너, 0시가 되면 폭죽 + "2027년 새해를 맞게 해주신 하나님께 감사드립니다." + '새해 인사말 보내기', 1월 1일 24시까지 켜 두기.
 - site_chrome.cdb_html(path): PC는 오른쪽 옆면에 .cdb-side 묶음(위 카운트다운 카드, 아래 인사말 카드 .grb-card), 휴대폰은 카운트다운 띠 바로 아래 얇은 인사말 띠(.grb). 인사말 페이지(/greetings/) 안에서는 인사말 띠·카드 없음. 닫기는 각각 따로(sessionStorage cdbOff / grbOff).

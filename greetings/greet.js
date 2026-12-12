@@ -33,11 +33,13 @@
       setTimeout(function(){if(b)b.textContent='복사';},2400);
       var hasBlank=!n&&p.querySelector('mark');
       say(hasBlank?'복사됐어요. ○○ 자리에 이름을 넣어 보내세요':(extra?'말씀과 함께 복사됐어요. 카톡·문자에 붙여넣으세요':'복사됐어요. 카톡·문자에 붙여넣으세요'));
+      if(window.rxCopy)rxCopy('g:'+card.id);
       if(window.crsTrack)crsTrack('greet_copy',{label:card.id,verse:extra?'1':'0',page_path:location.pathname});
     });
   }
   document.addEventListener('click',function(e){
     var c=e.target.closest&&e.target.closest('.gr-card');
+    if(c&&e.target.closest('.rx'))return;
     if(c&&!(window.getSelection&&String(window.getSelection()).length>1&&!e.target.closest('button')))doCopy(c);
   });
   document.addEventListener('keydown',function(e){var c=e.target.closest&&e.target.closest('.gr-card');if(c&&(e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();doCopy(c);}});

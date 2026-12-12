@@ -77,3 +77,10 @@
 - 제외 페이지: verse/new-year/countdown/, quiet/, play.html, play2.html. 다음 해에는 CDB_END_UTC와 '2027' 문구만 바꿔 재사용.
 - 0시가 지나면 띠·카드가 감사 인사(NY_THANKS) + 폭죽(FW_JS)으로 바뀌고 CDB_NY_OFF_UTC(1/2 0시)에 사라짐. 바로 아래 '새해 인사말' 띠·카드(greet_bar_html / greet_side_html, GRB_END_UTC = 1/16 0시)는 0시에 '새해 인사말 보내기'로 바뀜. 미리보기 ?preview=newyear / ?preview=midnight.
 - 주의: build_countdown.py를 돌리면 sitemap.xml의 CDOWN 묶음이 지워짐 — 돌린 뒤 sitemap.xml은 되돌릴 것.
+
+## 반응 버튼 (rx.js) — 2026-12-12 브랜치 feat-react (main 아님)
+- 설계·원칙: docs/REACTIONS.md. 자유 댓글·답글 만들지 않음, 실제 숫자만, 광고와 연결 금지(만두 규칙).
+- 페이지 반응 바는 site_chrome.py RX_SETS(경로 → 묶음)로 붙는다. 새 섹션을 만들면 RX_SETS에 경로를 더하고 site_chrome.py를 돌린다. 인사말 카드는 build_greetings.py가 붙인다.
+- 서버: supabase/crossero_rx.sql (Supabase 프로젝트 crossero). 만두 "넣어줘" 전에는 실행하지 않는다. 미리보기는 주소 뒤 ?rxdemo=1.
+- 애드센스 점검 목록: docs/ADSENSE_CHECK.md (다음 신청 전에 다시 볼 것).
+

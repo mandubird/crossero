@@ -156,11 +156,13 @@ JS = r"""
       setTimeout(function(){if(b)b.textContent='복사';},2400);
       var hasBlank=!n&&p.querySelector('mark');
       say(hasBlank?'복사됐어요. ○○ 자리에 이름을 넣어 보내세요':(extra?'말씀과 함께 복사됐어요. 카톡·문자에 붙여넣으세요':'복사됐어요. 카톡·문자에 붙여넣으세요'));
+      if(window.rxCopy)rxCopy('g:'+card.id);
       if(window.crsTrack)crsTrack('greet_copy',{label:card.id,verse:extra?'1':'0',page_path:location.pathname});
     });
   }
   document.addEventListener('click',function(e){
     var c=e.target.closest&&e.target.closest('.gr-card');
+    if(c&&e.target.closest('.rx'))return;
     if(c&&!(window.getSelection&&String(window.getSelection()).length>1&&!e.target.closest('button')))doCopy(c);
   });
   document.addEventListener('keydown',function(e){var c=e.target.closest&&e.target.closest('.gr-card');if(c&&(e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();doCopy(c);}});
@@ -233,7 +235,8 @@ def card(m):
     tags = "".join(f"<i>{esc(TO[k])}</i>" for k in m["to"][:3]) + f"<i>{TONE[m['tone']]}</i>" + ('<i class="fa">✝ 신앙</i>' if m["faith"] else "")
     pre = "" if ADDR.match(m["text"]) else ("c" if set(m["to"]) & {"friend", "family", "partner", "parents"} else "n")
     return (f'<article class="gr-card" id="{m["id"]}" tabindex="0" data-to="{" ".join(m["to"])}" data-tone="{m["tone"]}" data-len="{m["len"]}" data-pre="{pre}">'
-            f'<p class="gr-t"><span class="gr-pre"></span>{t}<span class="gr-v"></span></p><div class="gr-f">{tags}<button type="button" aria-label="이 문구 복사">복사</button></div></article>')
+            f'<p class="gr-t"><span class="gr-pre"></span>{t}<span class="gr-v"></span></p><div class="gr-f">{tags}<button type="button" aria-label="이 문구 복사">복사</button></div>'
+            f'<div class="rx rx-sm" data-item="g:{m["id"]}" data-set="{"greetf" if m["faith"] else "greet"}" hidden></div></article>')
 
 
 def tools_html(to_keys, show_to=True):
@@ -253,7 +256,7 @@ def tools_html(to_keys, show_to=True):
 
 def list_html(msgs, cid, filt=True):
     return (f'<p class="gr-count"><b id="{cid}">{len(msgs)}</b>개 문구 · 문구나 <b>복사</b>를 누르면 복사돼요</p>'
-            f'<div class="gr-list"{" data-filter" if filt else ""} data-count="{cid}">' + "".join(card(m) for m in msgs) +
+            f'<div class="gr-list"{" data-filter" if filt else ""} data-rx-sort data-count="{cid}">' + "".join(card(m) for m in msgs) +
             '<div class="gr-empty">이 조건에 맞는 문구가 없어요. 말투나 길이를 ‘전체’로 바꿔 보세요.</div></div>')
 
 

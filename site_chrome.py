@@ -4,6 +4,7 @@
 import glob
 import os
 import re
+from urllib.parse import quote
 
 NAV_ITEMS = [  # (key, label, href)
     ("home", "홈", "/"),
@@ -492,6 +493,41 @@ ICONS = ('<!--ICONS--><link rel="icon" href="/favicon.ico" sizes="any"><link rel
          '<link rel="icon" type="image/png" sizes="256x256" href="/images/favicon.png"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><!--/ICONS-->')
 
 
+# 한 번 눌러 남기는 반응(공감) 버튼 — 설계 docs/REACTIONS.md, 서버 supabase/crossero_rx.sql, 화면 /rx.js
+RX_CFG = "window.RX_CFG={url:'https://iorlddiciajmjczjrhxc.supabase.co',key:'sb_publishable_YcU9bUP-k6yPsStKg403Tw_7KFU4P2s',pre:'crossero_rx',site:'crs'};"
+RX_SETS = [  # (경로 접두어, 반응 묶음) 위에서부터 첫 일치. 묶음 글자는 rx.js SETS
+    ("posts/", "puzzle"),
+    (("dictionary/", "guide/", "bible/", "how-to-crossword.html"), "learn"),
+    (("verse/", "today/", "memorize/", "quiet/", "cards/"), "word"),
+    (("teachers/", "christmas/", "newyear/", "worksheet/", "flyer/", "church-pack/", "reading/", "meeting/", "transcribe/", "quiz/",
+      "sunday-school-materials.html", "sunday-school-bible-quiz-game.html", "church-bulletin-puzzle.html", "bible-crossword.html", "greetings/new-year/images.html"), "teach"),
+]
+
+
+def rx_item(path):
+    """페이지 주소 → 반응 저장 키 p:/경로 (index.html 은 빼고, 한글은 %인코딩)"""
+    u = "/" + path
+    if u.endswith("/index.html"):
+        u = u[: -len("index.html")]
+    return "p:" + quote(u, safe="/._~-")
+
+
+def rx_set(path, s):
+    if re.search(r'name="robots"[^>]*noindex', s) or path.startswith(("c/", "feedback/")):
+        return None
+    for pre, name in RX_SETS:
+        if path.startswith(pre):
+            return name
+    return None
+
+
+def rx_html(path, name):
+    return f'<!--RX--><div class="rx" data-item="{rx_item(path)}" data-set="{name}" hidden></div><!--/RX-->'
+
+
+RXJS = f'<!--RXJS--><script>{RX_CFG}</script><script src="/rx.js" defer></script><!--/RXJS-->'
+
+
 def apply(path, s):
     key = active_key(path)
     # 파비콘(모든 페이지 동일하게: ico + png + 애플 터치 아이콘)
@@ -589,6 +625,15 @@ def apply(path, s):
     if path.startswith(READING_PATHS) and not path.startswith("reading/"):
         f0 = s.find("<footer")
         s = s[:f0] + reading_html(path) + "\n" + s[f0:]
+    # 반응 버튼 줄(콘텐츠 페이지, 푸터·계속 둘러보기 위). 검색 제외(noindex) 페이지에는 두지 않는다
+    s = _strip(s, "RX")
+    rxn = rx_set(path, s)
+    if rxn and "<footer" in s:
+        f0 = s.find("<footer")
+        s = s[:f0] + rx_html(path, rxn) + "\n" + s[f0:]
+    s = _strip(s, "RXJS")
+    if ('class="rx"' in s or 'class="rx rx-sm"' in s) and "</body>" in s:
+        s = s.replace("</body>", RXJS + "\n</body>", 1)
     # 계속 둘러보기(푸터 바로 위, 게임 화면 제외)
     s = _strip(s, "MORE")
     if not path.startswith(("play.html", "play2.html")):
