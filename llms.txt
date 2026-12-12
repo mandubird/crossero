@@ -46,7 +46,7 @@
 - 성경 본문은 개역한글판(저작권 만료)을 사용합니다.
 
 ## 말씀·퍼즐·교사 자료
-- [성탄절 성극 대본](https://crossero.com/christmas/): 성탄 성극·크리스마스 성극 대본 10편, 짧은 스킷 3편과 준비 가이드(직접 작성, 비상업적 사용 가능)
+- [성탄절 성극 대본](https://crossero.com/christmas/): 성탄 성극·크리스마스 성극 대본 16편(유치부~청년·장년, 대상·인원·시간으로 찾기), 짧은 스킷 3편과 준비 가이드(직접 작성, 비상업적 사용 가능)
 - [성탄 퍼즐](https://crossero.com/christmas/puzzles.html): 크리스마스 성경 가로세로 낱말 퍼즐 모음(성탄·탄생·동방 박사·목자)
 - [성탄 활동지](https://crossero.com/christmas/activities.html): 색칠 공부·미로·낱말 찾기·빈칸 채우기·OX 퀴즈 A4 PDF(정답 포함)
 - [성탄 성극 소품 도안](https://crossero.com/christmas/props.html): 별·왕관·양 머리띠·천사 날개·구유 등 A4 PDF 무료 도안
@@ -54,6 +54,10 @@
 - [10분 모임 키트](https://crossero.com/meeting/): 학교 기도모임·소그룹용 10분 순서(말씀·나눔 질문·기도문), 가입·개인정보 입력 없음
 - [성경 본문 읽기](https://crossero.com/bible/): 개역한글 66권 장별 본문 읽기, 절을 눌러 말씀카드·암송·필사로 연결, 무료
 - [2027 성경 통독](https://crossero.com/reading/): 1년 1독 통독 체크(기기에만 저장)·날짜별 통독표 A4 인쇄·교회 새해 통독 꾸러미(진도 벽보·참여표), 성경 본문은 싣지 않음
+- [성경 읽기표 고르기](https://crossero.com/reading/plans/): 1년 1독·맥체인(하루 4곳, 구약 1번·신약과 시편 2번)·90일 통독(하루 약 13장)·신약 하루 1장(260일) 비교와 추천, 날짜별 표·본문(개역한글) 바로 읽기·체크·A4 인쇄
+- [맥체인 성경읽기표 2027](https://crossero.com/reading/mcheyne/): 1842년 원본 365일 날짜별 4곳, 공개 자료 두 곳으로 대조
+- [90일 성경통독표](https://crossero.com/reading/90days/) · [신약 통독표 하루 1장](https://crossero.com/reading/nt/)
+- [겨울·여름성경학교 진행 꾸러미](https://crossero.com/teachers/bible-school/): 주제 3가지(빛의 자녀·선한 목자 예수님·말씀은 내 발의 등)별 하루·이틀 진행표, 교사용 공과 3과(개역한글 본문·분반 질문·활동), 성경 퀴즈쇼 10문제(정답·구절), 암송 카드, 수료증 만들기, 무료 A4 인쇄
 - [성경 활동지 만들기](https://crossero.com/worksheet/): 개역한글 본문으로 빈칸 채우기·단어 찾기 활동지(정답지 포함) A4 무료 인쇄, 교회학교·구역용
 - [성경 암송 챌린지](https://crossero.com/memorize/): 구절 단어 가리기·순서 맞추기로 외우고 외운 구절 기록·복습(기기에만 저장), 개역한글, 무료
 - [성경 필사 용지](https://crossero.com/transcribe/): 개역한글 본문과 쓰기 줄이 들어간 A4 필사 용지(보고 쓰기·따라 쓰기), 한 장씩 무료 인쇄

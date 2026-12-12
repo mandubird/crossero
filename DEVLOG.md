@@ -2,6 +2,13 @@
 
 새 기록을 위에 추가한다. 형식: 날짜 · 무엇을 · 왜 · 바꾼 파일.
 
+## 2026-12-12 교회 초대 QR 공개 (feat/church-page → main, 만두 "올려줘")
+- main에 합침(오늘 main에 먼저 들어간 성경학교·읽기표·후원 오리·카운트다운 띠와 함께). DEVLOG 겹침만 손으로 풀었고 나머지는 자동 병합.
+- QR·공유·고치기 링크 주소를 location.origin 대신 https://crossero.com 으로 고정(build_church.py SITE). 이유: 만두가 미리보기에서 만든 QR을 찍으니 vercel.app 미리보기 주소로 감.
+- 링크 넣은 곳: 전체 메뉴 '퍼즐·교사 자료'에 📱 교회 초대 QR, 새 자료 띠(교사·홈)에 한 칸씩, 교사 허브 카드, 절기팩 성탄절 자료 줄과 첫 안내 문장, 전단지 QR 체크 아래 안내.
+- 바꾼 파일: build_church.py, site_chrome.py, build_teacher_hub.py, build_church_pack.py, build_flyer.py, 생성된 페이지들(메뉴 한 줄씩).
+- /mission/(feat/mission-qr)은 합치지 않음(보류).
+
 ## 2026-12-12 교회 초대 QR: 4단계 만들기 + 디자인 3종 + 방문자 버튼 + 관리 비밀번호 (브랜치 feat/church-page, main 아님)
 - 왜: 만두 검토 "기능은 좋은데 페이지 제작 도구 느낌, 입력칸이 길다, 디자인이 하나, 방문자에게 지도·길찾기·전화가 필요, 수정 링크를 잃어버리면 어떻게 다시 찾나". 성탄 전에 쓸 것만 함(미니 홈페이지·주보·헌금·구독·통계는 안 함).
 - 만들기 화면: 긴 입력칸 → 4단계(① 교회 정보: 이름·예배 시간·주소·전화, 카톡은 접어 둠 ② 초대 문구: 주일예배·새가족 환영·성탄절·새해·부활절·주일학교·추수감사, 고른 뒤 고쳐 쓰기, 말씀·행사는 접어 둠 ③ 디자인: 우리 교회 글로 그린 미리보기 3개, 기본일 때만 색 5가지, 링크는 접어 둠 ④ 완성).
@@ -44,6 +51,69 @@
   찍을 수 있는 진짜 견본 QR(/c/sample) → 찍으면 열리는 휴대폰 화면 → 전도 물티슈 라벨·초대 카드·전단지·현수막 목업 4개(직접 그린 CSS, 남의 사진 없음, 목업 속 QR도 같은 견본 QR) → 3단계 안내 → '지금 만들기' 버튼. 입력 칸은 그 아래.
   같은 문제가 /mission/(브랜치 feat/mission-qr, 보류)에도 있음 — 다시 열면 같은 방식으로 첫 화면에 예시를 먼저 둘 것.
 - 바꾼 파일: build_church.py(새), church_page_js.py(새), c/index.html·c/view/index.html·c/church.js(생성), c/qrcode.js(MIT, mission과 같은 것), supabase/crossero_church_pages.sql(새), vercel.json(rewrites), sitemap.xml(CHURCHPAGE 구간), CLAUDE.md.
+
+## 2026-12-12 송구영신 카운트다운 홍보 띠 + 카운트다운 숫자 색 고침 — 2026-12-12 main에 합쳐 공개 (만두 👍, 브랜치 cd-banner)
+
+만두 요청: 카운트다운 때까지 오른쪽에 따라다니는 배너 또는 메인에만 12월 31일까지 노출. 위치는 알아서.
+
+- 위치 결정: 휴대폰(1279px 이하)은 아래 양쪽 구석이 이미 순례길·기도실 알약(왼쪽)과 후원 오리(오른쪽)로 차 있어, 떠 있는 버튼을 하나 더 두면 본문을 가린다. 그래서 메뉴 바로 아래 얇은 띠(본문을 가리지 않고 스크롤과 함께 올라감). PC(1280px 이상)는 왼쪽 순례길 카드와 짝을 이루는 오른쪽 옆면 카드(fixed, top 248px, 후원 오리 아래).
+- 페이지: 메뉴가 있는 거의 모든 페이지(검색으로 들어오는 첫 화면이 대부분 본문 페이지라 메인에만 두면 덜 보임). 제외: 카운트다운 페이지 자신, /quiet/(묵상), play.html·play2.html(게임). 인쇄 때 숨김.
+- 남은 시간이 1초마다 줄어듦. 2027-01-01 00:00 KST(Date.UTC(2026,11,31,15)) 이후에는 JS가 아예 보여 주지 않음. × 누르면 그 탭(세션)에서는 다시 안 보임(sessionStorage cdbOff).
+- 클릭 측정: data-ga="countdown_banner_click", 라벨 top_bar / pc_right.
+- 카운트다운 숫자 버그: 숫자(h1.cd-time)가 공용 /dictionary/style.css의 h1 색(#16324f, 남색)을 받아 남색 배경에 거의 안 보였다. build_countdown.py의 .cd-time에 color:#fff 추가.
+- 바꾼 파일: site_chrome.py(cdb_html, CSS, apply), build_countdown.py, 생성된 HTML 전체(site_chrome.py 실행 결과).
+- 내년에 다시 쓸 때: site_chrome.py의 CDB_END_UTC 연도와 문구 '2027'만 바꾸면 된다. 안 쓸 때는 apply()의 CDB 블록을 지우고 site_chrome.py 실행.
+
+## 2026-12-12 후원 오리(오른쪽 마스코트) 고침 — 2026-12-12 main에 합쳐 공개 (만두 '올려줘', 브랜치 fix-duck)
+
+만두 제보: 성경퀴즈·통독 페이지에 후원 오리가 안 보이고, '후원 ❤️' 글씨를 누르면 후원 페이지로 안 가고 오리 그림을 눌러야만 간다.
+
+- 원인 1: `.peek`(오리 링크) 전체가 `pointer-events:none`이고 그림만 `auto`라서 말풍선 글씨는 눌리지 않았다. → `site_chrome.py` CSS의 `.peek-b`에 `pointer-events:auto;cursor:pointer` 추가. 이제 글씨와 그림 모두 /support.html로 간다.
+- 원인 2: 각 생성기 CSS에 `.peek,.pg-pill,.pg-side{display:none!important}`가 있어 일부 화면에서 오리를 일부러 숨기고 있었다. → `build_quiz.py`, `build_reading.py`(성경 본문·달력·교회 꾸러미·전단지·암송·필사·활동지가 이 CSS를 같이 씀), `build_meeting.py`에서 `.peek`만 빼서 오리는 보이게 했다. 순례길 카드(.pg-pill/.pg-side)는 그대로 숨김.
+- 일부러 계속 숨기는 곳: `/quiet/`(1분 쉼 묵상, 깜빡이는 말풍선이 묵상을 방해), `/verse/new-year/countdown/`(전체 화면 카운트다운). 인쇄할 때는 모든 화면에서 숨김.
+- 생성기를 다시 돌리지 않고 같은 문자열을 HTML에서도 바꾼 뒤 `site_chrome.py`만 돌렸다(날짜 변경 없음). 생성기를 다시 돌려도 결과는 같다.
+
+## 2026-12-12 성경 읽기표 고르기 (/reading/plans/, /reading/mcheyne/, /reading/90days/, /reading/nt/) — 2026-12-12 main에 합쳐 공개 (만두 '1번 2번 하자' → '올려줘', 브랜치 feat/reading-plans)
+- 무엇을: 1년 1독(기존)·맥체인·90일·신약 하루 1장을 비교하고 두 가지 질문(통독 경험·하루 시간)으로 골라 주는 페이지와, 읽기표 3개(날짜별 전체 표, 오늘 분량, 날짜별 체크, 시작일 바꾸기, A4 인쇄, 이용권이면 교회 이름 인쇄). 각 줄을 누르면 개역한글 본문(/bible/?b=&c=, 장 안 절 범위면 vf·vt)으로 간다.
+- 왜: 블로그 「나는 크리스천입니다」의 2010년대 인기 중심이 읽기표 글(약 15편)이었고, 지금 crossero는 1년 1독 한 가지 순서만 있음. 12월 말~1월이 가장 찾는 때라 12/26 전 공개 목표. 근거: mandu-plans plans/blog/2026-12-12-crossero-service-picks.md
+- 맥체인 데이터: 1842년 원본(저작권 문제 없음)을 옮긴 공개 자료 두 곳(github speric/mcheyne-api plan.json, willswire/mcheyne PlanConstants.swift)을 365일 × 4곳 모두 대조 — 범위가 모두 같고 표기만 다름('12:22ff' / '12:22-51'). 개역한글 장·절 수 검사 통과, 모든 장이 빠짐없이 들어감(구약 1번, 신약·시편 2번). 시편은 '편'으로 표기. reading_plans_data.py 맨 아래 __main__ 으로 다시 검사 가능.
+- 90일·신약: 개역한글 절 수로 직접 나눔(장을 자르지 않음). 90일은 하루 311~375절(평균 345, 약 13장), 신약은 260장 하루 1장.
+- 기록: localStorage crs_plan_<id>_v1 {start, d:{일차:날짜}}. 서버 저장 없음.
+- 검색: 질문형 제목·'결론부터' 요약·FAQPage·Article·BreadcrumbList JSON-LD, sitemap READPLANS 구간, llms.txt 3줄.
+- 노출: /reading/ 허브 카드(NEW), 공용 푸터 '📋 성경 읽기표 고르기'(그래서 site_chrome으로 전체 html 푸터가 바뀜), 절기팩 달력 '새해 성경 통독' 칸.
+- 바꾼 파일: reading_plans_data.py(새), build_reading_plans.py(새), reading/plans·mcheyne·90days·nt/index.html(새), build_reading.py, build_church_pack.py, site_chrome.py, llms.txt, sitemap.xml, 푸터가 들어간 전체 html(푸터 한 줄).
+- 다시 만들 때: python3 build_reading_plans.py && python3 site_chrome.py
+- 확인 못 한 것: 실제 프린터 인쇄, 아이폰 사파리 인쇄.
+
+## 2026-12-12 겨울·여름성경학교 진행 꾸러미 (/teachers/bible-school/) — 2026-12-12 main에 합쳐 공개 (만두 '1번 2번 하자' → '올려줘', 브랜치 feat/bible-school)
+- 무엇을: 주제 3가지(빛의 자녀 엡 5:8 · 선한 목자 예수님 요 10:11 · 말씀은 내 발의 등 시 119:105)를 고르고 하루·이틀을 고르면, 그 주제에 맞춘 진행표(교사 단톡 붙여넣기 복사), 준비 체크리스트, 교사용 공과 3과(개역한글 본문 원문·핵심 한 문장·분반 질문 3개·활동), 성경 퀴즈쇼 10문제(정답·구절), 암송 카드(A4 8장), 수료증 만들기가 한 페이지에 나온다. 부분별 A4 인쇄.
+- 왜: 블로그 「나는 크리스천입니다」에서 성경학교 자료 글이 꾸준히 읽혔고, 1월은 겨울성경학교 시기. crossero에는 활동지·퍼즐·전단지는 있지만 '하루를 어떻게 진행하나'를 묶은 곳이 없었다. 근거: mandu-plans plans/blog/2026-12-12-crossero-service-picks.md
+- 수익: 수료증은 이름 하나 한 장 무료. 이용권(절기팩 포함)이면 명단 전체 한꺼번에 인쇄(최대 200장) · 교회 로고 · 아래 '십자가로세로' 표시 숨기기. 절기팩 달력 '겨울성경학교' 칸의 첫 자료와 '이용권으로' 문구에 넣음. 진행표·공과 등 인쇄물의 교회 이름은 기존처럼 이용권일 때만 찍힘(.cname).
+- 검증: build_bible_school.py check() 가 주제 말씀을 BIBLE.csv와 글자 그대로, 퀴즈 정답 낱말이 표시한 절 본문에 들어 있는지 대조하고 다르면 멈춘다. 찬양은 저작권 때문에 곡·가사를 싣지 않고 교회가 쓰는 찬양을 쓰라고 안내.
+- 개인정보: 아이 이름은 localStorage crs_bs_v1 에만 저장, 서버 전송 없음, '이름 지우기' 버튼.
+- 검색: 질문형 제목·'결론부터' 요약·Article·FAQPage(7문)·BreadcrumbList JSON-LD, sitemap BSCHOOL 구간, llms.txt 한 줄.
+- 노출: 교사 허브(요약 문장 + NEW 카드), 절기팩 달력, 전단지 겨울성경학교 '함께 쓰기 좋은 자료' 첫 카드. 공용 푸터는 바꾸지 않음(읽기표 브랜치와 충돌 피함).
+- 바꾼 파일: bible_school_data.py(새), build_bible_school.py(새), teachers/bible-school/index.html(새), build_church_pack.py, build_flyer.py, build_teacher_hub.py, church-pack/index.html, flyer/index.html, teachers/index.html, llms.txt, sitemap.xml
+- 다시 만들 때: python3 build_bible_school.py && python3 site_chrome.py
+- 확인 못 한 것: 실제 프린터 인쇄, 아이폰 사파리에서 수료증 여러 장 인쇄.
+
+## 2026-12-12 성탄 성극 대본 6편 추가 + '우리 부서에 맞는 대본 찾기' — 2026-12-12 main에 합쳐 공개 (만두 '올려줘', 브랜치 feat-xmas-plays)
+- 계기: 만두가 인터넷에서 모은 성탄 성극 대본 파일 23개(08~30번, 01~07번은 받지 못함)를 보내며 업데이트하자고 함.
+- 판단: 받은 원문은 올리지 않음. 여러 편에 다른 교회 이름·공연 연도·극본가·방송 정보·'출판된 대본 일부 수정' 문구가 있고(1990~2000년대 작품이라 저작권이 살아 있음), 한 편은 어린이 실명이 적혀 있음. 사이트 허브의 '다른 사이트 대본을 옮긴 것이 아님' 약속과도 맞지 않음.
+  대신 받은 대본에서 교사들이 찾는 주제를 보고, 사이트에 없던 주제를 저작권이 끝난 원작·성경 본문·역사 기록으로 새로 씀.
+- 새 대본 6편(christmas_data.py):
+  - 마구간 친구들의 선물 (유치부 5분, 7명+) — 동물들이 드리는 선물
+  - 애굽으로 가는 밤 (초등 고학년·청소년 7분, 6명) — 마 2:13-23, 폭력 장면은 무대에 올리지 않음
+  - 고요한 밤이 처음 불린 밤 (초등 고학년~장년 8분, 5명+성가대) — 1818 오베른도르프 실화(브리태니커·스미소니언 기준), 오르간 고장 이야기는 전설이라 ✱
+  - 성냥팔이 소녀, 다시 쓰는 성탄 밤 (초등 고학년·청소년 9분, 8명) — 안데르센(1845) 바탕, 2부는 교회 가족이 소녀를 만나는 새 결말, 아버지 폭력 장면 없음
+  - 등불을 준비한 사람들 (청소년·청년 7분, 6~12명) — 마 25:1-13 대화극
+  - 네 번째 박사 알타반 (청소년~장년 12분, 8명) — 헨리 반 다이크(1895) 바탕, 마 25:35-40
+- 허브 /christmas/: 대상(유치부·유년부·초등부·중고등부·청년장년)·인원·시간 버튼으로 맞는 대본만 남기는 찾기 상자(GA 이벤트 christmas_finder), 새 대본 NEW 표시, 연령 묶음에 새 대본 넣음, FAQ에 원작 안내·찾기 안내 추가.
+- 숫자 13편 → 19편: 성탄 퍼즐·말씀 뽑기·전단지·절기팩·송구영신 페이지 카드, llms.txt. sitemap에 새 6쪽.
+- 바꾼 파일: christmas_data.py, build_christmas.py, christmas/*.html(새 6쪽 포함), build_season.py, build_church_pack.py, build_newyear_service.py, build_flyer.py, build_map_page.py, verse/christmas/index.html, flyer/index.html, church-pack/index.html, newyear/index.html, llms.txt, sitemap.xml, CLAUDE.md.
+- 미리보기 브랜치 이름을 feat-xmas-plays로 바꿈: feat-christmas-plays-2026은 Vercel 미리보기 주소가 63자를 넘어 줄어든 주소가 따로 만들어져서, 짐작한 주소가 열리지 않았음.
+- 참고: 공개 전 build_flyer.py를 다시 돌리면 sitemap.xml의 FLYER 구간이 사라지는 현상이 있어 되돌림(원인 미확인, 이번 변경과 무관).
+- 확인 못 한 것: 실제 인쇄 모양, 배역 이름표 PDF(props/nametags.pdf)에는 새 6편 배역이 아직 없음(gen_christmas_props.py로 다시 만들어야 함).
 
 ## 2026-12-12 성탄~설 교회 절기팩 5,000원 (/church-pack/) — 2026-12-12 main에 합쳐 공개 (만두 '절기팩 올려줘')
 - 무엇을: 기존 이용권 흐름(계좌 입금 → 구글 신청서 → 이메일 코드)을 그대로 쓰는 절기팩 판매 페이지. 2027-02-08까지 무제한 인쇄.

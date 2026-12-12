@@ -41,7 +41,7 @@ CSS = """
 .cd-wrap{min-height:calc(100vh - 60px);background:radial-gradient(circle at 50% 30%,#2b4170 0%,#162038 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 18px 36px;position:relative}
 .cd-church{font-size:20px;color:#c9d6ee;letter-spacing:.1em;margin:0 0 8px;min-height:28px}
 .cd-title{font-size:18px;font-weight:600;color:#c9d6ee;margin:0 0 14px;letter-spacing:.1em}
-.cd-time{font-size:78px;font-weight:300;letter-spacing:.06em;font-variant-numeric:tabular-nums;line-height:1.1;margin:0}
+.cd-time{color:#fff;font-size:78px;font-weight:300;letter-spacing:.06em;font-variant-numeric:tabular-nums;line-height:1.1;margin:0}
 .cd-sub{font-size:16px;color:#b9c8e6;margin:6px 0 24px}
 .cd-verse{max-width:720px;min-height:130px;display:flex;flex-direction:column;justify-content:center;transition:opacity .6s}
 .cd-vt{font-size:26px;line-height:1.8;word-break:keep-all;font-family:'Noto Serif KR','Nanum Myeongjo',serif;margin:0 0 8px}.cd-vr{font-size:16px;color:#b9c8e6}

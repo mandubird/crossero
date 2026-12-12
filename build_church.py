@@ -202,8 +202,9 @@ JS_B = r"""
   function remember(slug,token,name){var a=mine().filter(function(x){return x.slug!==slug;});a.unshift({slug:slug,token:token,n:name});try{localStorage.setItem(MINE,JSON.stringify(a.slice(0,10)));}catch(e){}}
   function forget(slug){try{localStorage.setItem(MINE,JSON.stringify(mine().filter(function(x){return x.slug!==slug;})));}catch(e){}}
   function data(){var d={o:S.o|0,d:C.design(S)};if(S.s)d.s=S.s;F.forEach(function(k){var v=String(S[k]||'').trim();if(v)d[k]=v;});return d;}
-  function pageUrl(slug){return location.origin+'/c/'+slug;}
-  function editUrl(){return location.origin+'/c/#e='+mode.slug+'.'+mode.token;}
+  var SITE='https://crossero.com'; // QR·공유·고치기 링크는 미리보기에서 만들어도 항상 실제 주소로
+  function pageUrl(slug){return SITE+'/c/'+slug;}
+  function editUrl(){return SITE+'/c/#e='+mode.slug+'.'+mode.token;}
   function mk(text,lv){try{var q=qrcode(0,lv);q.addData(text);q.make();return q;}catch(e){return null;}}
   function qrOf(text){var q=mk(text,'M');if(!q)return null;var n=q.getModuleCount(),p='';
     for(var r=0;r<n;r++){for(var c=0;c<n;c++){if(q.isDark(r,c)){var s=c;while(c+1<n&&q.isDark(r,c+1))c++;p+='M'+s+' '+r+'h'+(c-s+1)+'v1h-'+(c-s+1)+'z';}}}
@@ -354,7 +355,7 @@ JS_B = r"""
   function showMine(){var a=mine(),box=$('cbMine');if(!a.length||mode.slug){box.hidden=true;return;}
     box.hidden=false;box.innerHTML='<b>이 휴대폰(컴퓨터)에서 만든 페이지</b><br>';
     a.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='r-mini';b.textContent='✏️ '+(x.n||x.slug)+' 고치기';b.onclick=function(){openEdit(x.slug,x.token);};box.appendChild(b);});}
-  (function(){var q=qrOf(location.origin+'/c/sample');if(q)[].forEach.call(document.querySelectorAll('[data-qr=sample]'),function(e){e.innerHTML=q.svg;});
+  (function(){var q=qrOf(SITE+'/c/sample');if(q)[].forEach.call(document.querySelectorAll('[data-qr=sample]'),function(e){e.innerHTML=q.svg;});
     C.render(C.SAMPLE,$('hxPhone'),{preview:true});})();
   fill();showMine();step(1);
   var m=/^#e=([a-z0-9]{6})\.([a-f0-9]{64})$/.exec(location.hash);

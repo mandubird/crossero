@@ -1069,6 +1069,42 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://crossero.com/christmas/stable-friends.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/christmas/flight-to-egypt.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/christmas/silent-night-story.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/christmas/match-girl.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/christmas/ten-virgins.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/christmas/fourth-wise-man.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://crossero.com/christmas/simeon-anna.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -3136,42 +3172,6 @@
   </url>
   <!-- QUIET-END -->
 
-  <!-- READING-START -->
-  <url>
-    <loc>https://crossero.com/reading/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://crossero.com/reading/check/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://crossero.com/reading/2027/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://crossero.com/reading/church/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- READING-END -->
-
-  <!-- CAL-START -->
-  <url>
-    <loc>https://crossero.com/reading/calendar/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- CAL-END -->
-
   <!-- BIBLE-START -->
   <url>
     <loc>https://crossero.com/bible/</loc>
@@ -3265,62 +3265,77 @@
   </url>
   <!-- NYSVC-END -->
 
-  <!-- FLYER-START -->
+  <!-- READING-START -->
   <url>
-    <loc>https://crossero.com/flyer/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://crossero.com/reading/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- FLYER-END -->
+  <url>
+    <loc>https://crossero.com/reading/check/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/reading/2027/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/reading/church/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- READING-END -->
 
-  <!-- CHURCHPACK-START -->
+  <!-- CAL-START -->
   <url>
-    <loc>https://crossero.com/church-pack/</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://crossero.com/reading/calendar/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-  <!-- CHURCHPACK-END -->
+  <!-- CAL-END -->
 
-  <!-- TEACH-START -->
+  <!-- BSCHOOL-START -->
   <url>
-    <loc>https://crossero.com/teachers/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://crossero.com/teachers/bible-school/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+  </url>
+  <!-- BSCHOOL-END -->
+
+  <!-- READPLANS-START -->
+  <url>
+    <loc>https://crossero.com/reading/plans/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://crossero.com/teachers/encouragement.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://crossero.com/reading/mcheyne/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://crossero.com/teachers/sunday-school-puzzles.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://crossero.com/reading/90days/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://crossero.com/teachers/youth-puzzles.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://crossero.com/reading/nt/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://crossero.com/teachers/newcomer-puzzles.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://crossero.com/teachers/leader-puzzles.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <!-- TEACH-END -->
+  <!-- READPLANS-END -->
 
   <!-- TODAY-START -->
   <url>
@@ -3330,6 +3345,63 @@
     <priority>0.8</priority>
   </url>
   <!-- TODAY-END -->
+
+  <!-- TEACH-START -->
+  <url>
+    <loc>https://crossero.com/teachers/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/teachers/encouragement.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/teachers/sunday-school-puzzles.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/teachers/youth-puzzles.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/teachers/newcomer-puzzles.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://crossero.com/teachers/leader-puzzles.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- TEACH-END -->
+
+  <!-- CHURCHPACK-START -->
+  <url>
+    <loc>https://crossero.com/church-pack/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- CHURCHPACK-END -->
+
+  <!-- FLYER-START -->
+  <url>
+    <loc>https://crossero.com/flyer/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- FLYER-END -->
 <!-- CHURCHPAGE-START -->
 <url><loc>https://crossero.com/c/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <!-- CHURCHPAGE-END -->

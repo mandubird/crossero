@@ -86,7 +86,7 @@ body:not(.has-pass).has-name .cn-lock{display:block}
 .mem th,.mem td{border:1px solid #9fb3cf;padding:0;height:30px;text-align:center}
 .mem th{background:#eef5ff;color:#0b3d73;font-size:12px;height:26px}
 .mem td:nth-child(2){min-width:90px}.mem td.cb{width:26px}
-.peek,.pg-pill,.pg-side{display:none!important}
+.pg-pill,.pg-side{display:none!important}
 @media(max-width:700px){.r-wrap h1{font-size:22px}.r-grid{grid-template-columns:1fr}.mo-grid{grid-template-columns:1fr}.wall-cols{column-count:2}.wall-nt .wall-cols{column-count:2}.r-box.today .big{font-size:21px}.mo td{font-size:15px}}
 @media print{
   nav,footer,.site-more,.fnav,.explore,.top-banner-wrap,.noprint,#premium-badge,.r-toast,.peek,.pg-pill,.pg-side,.crs-sub{display:none!important}
@@ -378,6 +378,7 @@ def hub_page():
 <div class="r-bar"><span>🆓 무료</span><span>🔒 가입·로그인 없음</span><span>📱 폰에서 바로</span></div>
 <div class="r-grid">
 <a class="r-card" href="/reading/check/" data-ga="reading_hub_click" data-ga-label="check"><i>✅</i><b>통독 체크</b><span>읽은 장 기록, 오늘 분량, 진행률. 백업 코드로 다른 기기에 옮겨요.</span></a>
+<a class="r-card" href="/reading/plans/" data-ga="reading_hub_click" data-ga-label="plans"><i>📋</i><b>읽기표 고르기 <small style="color:#d6336c">NEW</small></b><span>1년 1독·맥체인·90일·신약 하루 1장. 두 가지 질문으로 골라 드려요.</span></a>
 <a class="r-card" href="/reading/2027/" data-ga="reading_hub_click" data-ga-label="table"><i>🗓️</i><b>2027 통독표</b><span>365일 날짜별 읽을 범위. A4 4장으로 인쇄해 벽에 붙여요.</span></a>
 <a class="r-card" href="/reading/calendar/" data-ga="reading_hub_click" data-ga-label="calendar"><i>📅</i><b>말씀·통독 달력</b><span>말씀카드 사진 위에 말씀과 통독 분량. 월별 A4 인쇄.</span></a>
 <a class="r-card" href="/transcribe/" data-ga="reading_hub_click" data-ga-label="transcribe"><i>✍️</i><b>성경 필사 용지</b><span>읽은 장을 손으로 옮겨 써요. 개역한글 A4 필사 용지.</span></a>

@@ -59,7 +59,7 @@ EVENTS = [
 # 행사별 '함께 쓰기 좋은 자료' (전단지를 만든 사람이 몰랐던 서비스로 이어지게)
 REL = {
     "xmas": [("🧩", "성탄 성경 퍼즐", "가족·주일학교가 함께 푸는 성탄 낱말 퍼즐", "/christmas/puzzles.html"),
-             ("🎭", "성탄 성극 대본", "어린이·청년 발표회용 대본 13편", "/christmas/"),
+             ("🎭", "성탄 성극 대본", "어린이·청년 발표회용 대본 19편", "/christmas/"),
              ("⭐", "성탄 말씀 뽑기", "초청 손님께 드릴 성탄 말씀카드", "/verse/christmas/")],
     "newyear": [("🎴", "새해 말씀 뽑기", "송구영신예배 말씀카드 뽑기와 인쇄", "/verse/new-year/"),
                 ("🕛", "송구영신예배 순서와 대본", "순서 예시·낭독·고백문·스킷", "/newyear/"),
@@ -67,7 +67,8 @@ REL = {
     "dawn": [("✅", "성경 통독 체크", "새해 1독을 날마다 기록", "/reading/check/"),
              ("📅", "말씀·통독 달력", "교회 이름을 넣은 2027 달력", "/reading/calendar/"),
              ("⛪", "교회 새해 통독 꾸러미", "통독표·진도 벽보·참여표", "/reading/church/")],
-    "winter": [("🧩", "주일학교 성경 퍼즐", "저학년도 푸는 쉬운 퍼즐", "/teachers/sunday-school-puzzles.html"),
+    "winter": [("🎒", "성경학교 진행 꾸러미", "진행표·공과·퀴즈쇼·수료증 한 번에", "/teachers/bible-school/"),
+               ("🧩", "주일학교 성경 퍼즐", "저학년도 푸는 쉬운 퍼즐", "/teachers/sunday-school-puzzles.html"),
                ("📝", "성경 활동지 만들기", "빈칸 채우기·단어 찾기 인쇄", "/worksheet/"),
                ("🧠", "성경 암송 챌린지", "빈칸 가리기로 말씀 외우기", "/memorize/")],
     "seol": [("❓", "성경 퀴즈", "명절에 온 가족이 함께 푸는 퀴즈", "/quiz/"),
@@ -91,7 +92,8 @@ F_CSS = """
 .fl-wrap{max-width:1100px;margin:0 auto;padding:22px 16px 40px;color:#222;text-align:left}
 .fl-wrap h1{font-size:26px;line-height:1.4;margin:6px 0 8px;color:#0b3d73;word-break:keep-all}
 .fl-wrap h2{font-size:20px;margin:26px 0 10px;color:#0b3d73;word-break:keep-all}
-.fl-cols{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:22px;align-items:start}
+.fl-cols{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:22px;align-items:start}
+.fl-cols>*{min-width:0}
 .fl-lab{display:block;font-size:13px;font-weight:700;color:#0b3d73;margin:12px 0 5px}
 .fl-ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .fl-ev button{border:1px solid #bcd3f0;background:#fff;color:#0b3d73;border-radius:12px;padding:9px 10px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;text-align:left;min-height:52px}
@@ -161,7 +163,7 @@ F_CSS = """
 .st-c .fl-kicker{background:var(--c2);color:#fff;border-radius:99px;padding:calc(var(--k)*1.2mm) calc(var(--k)*5mm);letter-spacing:.06em}
 .st-c .fl-info{border:0;background:var(--c3);border-radius:calc(var(--k)*4mm);padding:calc(var(--k)*4mm) calc(var(--k)*5mm)}
 .fl-wrap .fl-empty{padding:30px;text-align:center;color:#778}
-@media(max-width:860px){.fl-cols{grid-template-columns:1fr}.fl-side{position:static}}
+@media(max-width:860px){.fl-cols{grid-template-columns:minmax(0,1fr)}.fl-side{position:static}}
 @media print{
   html,body{background:#fff!important;margin:0!important;padding:0!important}
   .fl-wrap{max-width:none;padding:0;margin:0}.fl-cols{display:block}.fl-side{position:static}
@@ -324,7 +326,7 @@ def page():
 {fld("contact", "문의·맺음말")}
 <label class="fl-lab" for="flFs">글자 크기</label><select id="flFs" style="width:100%;min-height:44px;border:1px solid #bcd3f0;border-radius:10px;font-size:16px;font-family:inherit"><option value="0.9">조금 작게</option><option value="1">보통</option><option value="1.1">조금 크게</option></select>
 <div class="fl-chk">
-<label><input type="checkbox" id="flQr" checked> QR코드 넣기</label><span class="fl-note" id="flQrInfo" style="margin:0 0 0 26px"></span>
+<label><input type="checkbox" id="flQr" checked> QR코드 넣기</label><span class="fl-note" id="flQrInfo" style="margin:0 0 0 26px"></span><span class="fl-note" style="margin:4px 0 0 26px">우리 교회 예배 시간·오시는 길이 열리는 QR이 필요하면 <a href="/c/">교회 초대 QR 만들기</a>(무료, 인쇄 뒤에도 고칠 수 있어요)</span>
 <span id="flFormBox"><label><input type="checkbox" id="flForm" checked> 아래에 참가 신청서(절취선) 넣기</label></span>
 <label><input type="checkbox" id="flBrand"> 아래쪽 ‘십자가로세로’ 표시 숨기기 (이용권)</label>
 </div>

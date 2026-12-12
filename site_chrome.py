@@ -37,11 +37,11 @@ ACTIVE_RULES = [  # (경로 접두어/이름, key) 위에서부터 첫 일치
 FOOT_COLS = [
     ("성경사전", [("📍 성경 지명", "/dictionary/places/"), ("👤 성경 인물", "/dictionary/people/"), ("📜 성경 사건", "/dictionary/events/"),
                  ("✝️ 신앙 용어", "/dictionary/terms/"), ("📚 66권 요약", "/dictionary/books/"), ("⏳ 연대표", "/dictionary/timeline/"), ("👪 가계도", "/dictionary/genealogy/"), ("🔎 구절로 찾기", "/dictionary/verses/"), ("🗺️ 성경 지도", "/dictionary/map/")]),
-    ("말씀·묵상", [("🌿 1분 쉼 묵상", "/quiet/"), ("🕯️ 10분 모임 키트", "/meeting/"), ("📖 성경 본문 읽기", "/bible/"), ("🔖 2027 성경 통독", "/reading/"), ("✅ 통독 체크", "/reading/check/"), ("🗓️ 말씀·통독 달력", "/reading/calendar/"), ("✍️ 성경 필사 용지", "/transcribe/"), ("🧩 성경 활동지 만들기", "/worksheet/"), ("🖨️ 교회 행사 전단지", "/flyer/"), ("🧠 성경 암송 챌린지", "/memorize/"), ("⛪ 교회 통독 꾸러미", "/reading/church/"), ("🎨 말씀카드 만들기", "/cards/make/"), ("🖼️ 말씀카드 갤러리", "/cards/"), ("📘 성경공부 가이드", "/guide/"), ("📅 오늘의 말씀", "/today/"), ("🎴 말씀 뽑기", "/verse/"), ("🎭 성탄 성극 대본", "/christmas/"), ("✂️ 성극 소품 도안", "/christmas/props.html"), ("🎨 성탄 활동지", "/christmas/activities.html"), ("🎁 성탄 퍼즐", "/christmas/puzzles.html"), ("🎊 새해 말씀 뽑기", "/verse/new-year/"), ("🕛 송구영신 진행 가이드", "/verse/new-year/guide/"), ("⏱️ 송구영신 카운트다운", "/verse/new-year/countdown/"),
+    ("말씀·묵상", [("🌿 1분 쉼 묵상", "/quiet/"), ("🕯️ 10분 모임 키트", "/meeting/"), ("📖 성경 본문 읽기", "/bible/"), ("🔖 2027 성경 통독", "/reading/"), ("✅ 통독 체크", "/reading/check/"), ("📋 성경 읽기표 고르기", "/reading/plans/"), ("🗓️ 말씀·통독 달력", "/reading/calendar/"), ("✍️ 성경 필사 용지", "/transcribe/"), ("🧩 성경 활동지 만들기", "/worksheet/"), ("🖨️ 교회 행사 전단지", "/flyer/"), ("🧠 성경 암송 챌린지", "/memorize/"), ("⛪ 교회 통독 꾸러미", "/reading/church/"), ("🎨 말씀카드 만들기", "/cards/make/"), ("🖼️ 말씀카드 갤러리", "/cards/"), ("📘 성경공부 가이드", "/guide/"), ("📅 오늘의 말씀", "/today/"), ("🎴 말씀 뽑기", "/verse/"), ("🎭 성탄 성극 대본", "/christmas/"), ("✂️ 성극 소품 도안", "/christmas/props.html"), ("🎨 성탄 활동지", "/christmas/activities.html"), ("🎁 성탄 퍼즐", "/christmas/puzzles.html"), ("🎊 새해 말씀 뽑기", "/verse/new-year/"), ("🕛 송구영신 진행 가이드", "/verse/new-year/guide/"), ("⏱️ 송구영신 카운트다운", "/verse/new-year/countdown/"),
                  ("🎄 성탄 말씀 뽑기", "/verse/christmas/"), ("🍂 추수감사 말씀 뽑기", "/verse/thanksgiving/")]),
     ("퍼즐·교사 자료", [("🧩 퍼즐 목록", "/list.html"), ("🎯 성경 퀴즈 게임", "/quiz/"), ("⭕ 성경 OX 퀴즈", "/quiz/ox/"), ("👤 성경 인물 퀴즈", "/quiz/people/"), ("📋 퍼즐 게시판", "/posts/"), ("✏️ 성경 십자말풀이", "/bible-crossword.html"),
                    ("💡 십자말풀이 하는 법", "/how-to-crossword.html"), ("🍎 교사 허브", "/teachers/"), ("🎒 주일학교 자료", "/sunday-school-materials.html"),
-                   ("🏫 교회·주일학교 활용", "/church-bulletin-puzzle.html")]),
+                   ("🏫 교회·주일학교 활용", "/church-bulletin-puzzle.html"), ("📱 교회 초대 QR", "/c/")]),
     ("십자가로세로", [("ℹ️ 서비스 소개", "/about.html"), ("💝 후원하기", "/support.html"), ("🎫 교회 절기팩·이용권", "/church-pack/"), ("⭐ 명예의 전당", "/supporters.html"), ("❓ FAQ", "/faq.html"),
                   ("📝 콘텐츠 제작 원칙", "/editorial-policy.html"), ("🤝 홍보·제휴 문의", "/partner.html"), ("💬 검수·의견 보내기", "/feedback/"), ("📄 이용약관", "/terms.html"), ("🔒 개인정보처리방침", "/privacy.html"),
                   ("✉️ 문의", "mailto:mandubird@naver.com")]),
@@ -144,13 +144,27 @@ CSS = """
 }
 .peek{position:fixed;right:0;top:112px;height:78px;pointer-events:none;-webkit-tap-highlight-color:transparent;z-index:90;display:flex;align-items:flex-end;text-decoration:none!important;transform:translateX(0);animation:peek-in 7s ease-in-out infinite}
 .peek img{pointer-events:auto;width:62px;height:auto;display:block;margin-right:-8px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
-.peek-b{background:#fff;color:#c2410c;border:2px solid #fdba74;border-radius:14px 14px 0 14px;padding:6px 10px;font-size:13px;font-weight:800;margin-bottom:34px;box-shadow:0 3px 10px rgba(0,0,0,.15);white-space:nowrap;animation:peek-blink 1.6s ease-in-out infinite}
+.peek-b{pointer-events:auto;cursor:pointer;background:#fff;color:#c2410c;border:2px solid #fdba74;border-radius:14px 14px 0 14px;padding:6px 10px;font-size:13px;font-weight:800;margin-bottom:34px;box-shadow:0 3px 10px rgba(0,0,0,.15);white-space:nowrap;animation:peek-blink 1.6s ease-in-out infinite}
 .peek-x{pointer-events:auto;position:absolute;left:-6px;top:-8px;width:20px;height:20px;border-radius:50%;border:0;background:#556;color:#fff;font-size:12px;line-height:20px;padding:0;cursor:pointer;opacity:.0}
 .peek:hover .peek-x,.peek:focus-within .peek-x{opacity:.85}
 @keyframes peek-in{0%,12%{transform:translateX(105%)}22%,78%{transform:translateX(0)}90%,100%{transform:translateX(105%)}}
 @keyframes peek-blink{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.peek{animation:none}.peek-b{animation:none}}
 @media (max-width:640px){.peek{top:auto;bottom:16px}.peek img{width:46px}.peek-b{font-size:12px;padding:5px 8px;margin-bottom:26px}}
+.cdb{display:none}.cdb-card{display:none}
+@media (max-width:1279px){.cdb.on{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#162038,#2b4170);color:#fff;padding:9px 10px 9px 14px;font-size:14px;line-height:1.35}
+.cdb a{flex:1;display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;color:#fff;text-decoration:none;min-width:0}
+.cdb b{font-variant-numeric:tabular-nums;font-weight:800;color:#ffe08a;letter-spacing:.02em}
+.cdb u{text-decoration:none;font-weight:700;white-space:nowrap;background:#ffffff26;border-radius:12px;padding:2px 9px;font-size:13px}
+.cdb-x{border:0;background:none;color:#c9d6ee;font-size:20px;line-height:1;padding:4px 6px;cursor:pointer;flex:none}}
+@media (min-width:1280px){.cdb-card.on{display:block;position:fixed;right:max(14px,calc(50% - 410px - 196px));top:248px;width:170px;z-index:80;background:radial-gradient(circle at 50% 20%,#2b4170,#162038);border-radius:16px;padding:14px 10px 12px;text-align:center;box-shadow:0 6px 18px rgba(22,32,56,.35)}
+.cdb-card a{display:block;color:#fff;text-decoration:none}
+.cdb-card span{display:block;font-size:12.5px;color:#c9d6ee;letter-spacing:.04em}
+.cdb-card b{display:block;font-size:19px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.cdb-card small{display:block;font-size:11.5px;color:#9fb0d2;margin-bottom:9px}
+.cdb-card i{display:block;font-style:normal;font-weight:700;font-size:12.5px;background:#ffe08a;color:#162038;border-radius:14px;padding:6px 0}
+.cdb-card .cdb-x{position:absolute;right:4px;top:2px;border:0;background:none;font-size:18px;line-height:1;color:#9fb0d2;cursor:pointer;padding:2px 6px}}
+@media print{.cdb,.cdb-card{display:none!important}}
 @media (max-width:640px){.sm-grid,.hh-grid{grid-template-columns:repeat(2,1fr)}.fnav{grid-template-columns:repeat(2,1fr)}}
 """
 
@@ -258,8 +272,8 @@ def season_html():
     return bv.season_banner()
 
 
-NEW_HOME = [("o", "🎆", "송구영신·신년 예배 순서와 대본", "순서 예시 · 성경 낭독 · 고백문 · 짧은 스킷", "/newyear/"), ("", "📖", "2027 성경 통독 시작", "읽은 장 체크 · 오늘 분량 · 통독표 인쇄", "/reading/check/"), ("o", "⛪", "교회 새해 통독 꾸러미", "진도 벽보 · 성도 참여표 · 광고 문구", "/reading/church/"), ("g", "🖨️", "교회 행사 전단지 만들기", "성탄·송구영신·신년 특새·겨울성경학교 · 글자만 바꿔 인쇄", "/flyer/")]
-NEW_TEACH = [("", "🖨️", "2027 통독표 인쇄", "날짜별 읽을 범위 A4 4장 · 교회 이름 넣기", "/reading/2027/"), ("g", "🗓️", "말씀·통독 달력", "월별 A4 인쇄 · 우리 교회 사진으로 꾸미기", "/reading/calendar/"), ("o", "⛪", "새해 통독 꾸러미", "진도 벽보 · 성도 참여표 · 광고 문구", "/reading/church/"), ("", "🧩", "성경 활동지 만들기", "빈칸 채우기·단어 찾기 · 정답지 포함 A4", "/worksheet/"), ("o", "🖨️", "교회 행사 전단지", "성탄·송구영신·신년 특새·겨울성경학교 · 글자만 바꿔 인쇄", "/flyer/"), ("", "🎆", "송구영신·신년 예배 대본", "순서 예시 · 낭독 · 고백문 · 스킷", "/newyear/"), ("g", "🎫", "성탄~설 교회 절기팩", "5,000원 · 겨울 절기 인쇄물에 우리 교회 이름과 로고", "/church-pack/")]
+NEW_HOME = [("o", "🎆", "송구영신·신년 예배 순서와 대본", "순서 예시 · 성경 낭독 · 고백문 · 짧은 스킷", "/newyear/"), ("", "📖", "2027 성경 통독 시작", "읽은 장 체크 · 오늘 분량 · 통독표 인쇄", "/reading/check/"), ("o", "⛪", "교회 새해 통독 꾸러미", "진도 벽보 · 성도 참여표 · 광고 문구", "/reading/church/"), ("g", "🖨️", "교회 행사 전단지 만들기", "성탄·송구영신·신년 특새·겨울성경학교 · 글자만 바꿔 인쇄", "/flyer/"), ("", "📱", "교회 초대 QR 페이지", "전도 물티슈·초대 카드에 붙이고, 인쇄한 뒤에도 내용 고치기", "/c/")]
+NEW_TEACH = [("", "🖨️", "2027 통독표 인쇄", "날짜별 읽을 범위 A4 4장 · 교회 이름 넣기", "/reading/2027/"), ("g", "🗓️", "말씀·통독 달력", "월별 A4 인쇄 · 우리 교회 사진으로 꾸미기", "/reading/calendar/"), ("o", "⛪", "새해 통독 꾸러미", "진도 벽보 · 성도 참여표 · 광고 문구", "/reading/church/"), ("", "🧩", "성경 활동지 만들기", "빈칸 채우기·단어 찾기 · 정답지 포함 A4", "/worksheet/"), ("o", "🖨️", "교회 행사 전단지", "성탄·송구영신·신년 특새·겨울성경학교 · 글자만 바꿔 인쇄", "/flyer/"), ("g", "📱", "교회 초대 QR 페이지", "인쇄한 뒤에도 고칠 수 있는 QR · 예배 시간·지도·전화", "/c/"), ("", "🎆", "송구영신·신년 예배 대본", "순서 예시 · 낭독 · 고백문 · 스킷", "/newyear/"), ("g", "🎫", "성탄~설 교회 절기팩", "5,000원 · 겨울 절기 인쇄물에 우리 교회 이름과 로고", "/church-pack/")]
 
 
 def newband_html(kind):
@@ -347,6 +361,31 @@ def peek_html():
             'pos();window.addEventListener("resize",pos);window.addEventListener("load",pos)})();</script><!--/PEEK-->')
 
 
+# 송구영신 카운트다운 홍보(2027-01-01 0시 KST 전까지만). 그 뒤에는 JS가 숨기고, 다음 해에 날짜만 바꿔 다시 쓴다.
+CDB_END_UTC = (2026, 11, 31, 15)  # JS Date.UTC 형식(월은 0부터): 2026-12-31 15:00 UTC = 2027-01-01 00:00 KST
+CDB_URL = "/verse/new-year/countdown/"
+
+
+def cdb_html():
+    y, mo, d, h = CDB_END_UTC
+    return ('<!--CDB--><div class="cdb" id="cdbBar" hidden><a href="' + CDB_URL + '" data-ga="countdown_banner_click" data-ga-label="top_bar">'
+            '<span>🎆 2027 새해까지 <b id="cdbT1"></b></span><u>송구영신 카운트다운 ›</u></a>'
+            '<button class="cdb-x" type="button" aria-label="닫기">×</button></div>'
+            '<aside class="cdb-card" id="cdbCard" hidden aria-label="송구영신 카운트다운"><button class="cdb-x" type="button" aria-label="닫기">×</button>'
+            '<a href="' + CDB_URL + '" data-ga="countdown_banner_click" data-ga-label="pc_right"><span>🎆 2027 새해까지</span><b id="cdbT2"></b>'
+            '<small>한국 시간 1월 1일 0시</small><i>송구영신 카운트다운 →</i></a></aside>'
+            '<script>(function(){var end=Date.UTC(' + f"{y},{mo},{d},{h}" + ',0,0),bar=document.getElementById("cdbBar"),card=document.getElementById("cdbCard");'
+            'if(!bar||!card)return;try{if(sessionStorage.getItem("cdbOff"))return}catch(e){}'
+            'if(Date.now()>=end)return;var t1=document.getElementById("cdbT1"),t2=document.getElementById("cdbT2");'
+            'function p(n){return(n<10?"0":"")+n}'
+            'function tick(){var s=Math.floor((end-Date.now())/1000);if(s<=0){off();return}'
+            'var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,v=(d>0?d+"일 ":"")+p(h)+":"+p(m)+":"+p(x);t1.textContent=v;t2.textContent=v}'
+            'var iv;function off(){clearInterval(iv);bar.hidden=true;card.hidden=true;bar.classList.remove("on");card.classList.remove("on")}'
+            'function close(){off();try{sessionStorage.setItem("cdbOff","1")}catch(e){}}'
+            'var xs=document.querySelectorAll(".cdb-x");for(var i=0;i<xs.length;i++)xs[i].addEventListener("click",close);'
+            'tick();bar.hidden=false;card.hidden=false;bar.classList.add("on");card.classList.add("on");iv=setInterval(tick,1000)})();</script><!--/CDB-->')
+
+
 CARD_TOOL_CSS = "@media (max-width:1279px){.pg-pill,.peek{display:none!important}}"
 
 
@@ -378,6 +417,15 @@ def apply(path, s):
     s = re.sub(r'<nav class="nav">.*?</nav>', lambda m: nav_html(key), s, count=1, flags=re.S)
     if path.startswith("dictionary/"):
         s = s.replace("</nav>", "</nav>\n" + subnav_html(path, s), 1)
+    # 송구영신 카운트다운 홍보 띠(모바일: 메뉴 아래 얇은 띠 / PC: 오른쪽 옆면 카드). 카운트다운·묵상·게임 화면 제외
+    s = _strip(s, "CDB")
+    n0 = s.find('<nav class="nav">')
+    if n0 >= 0 and not path.startswith(("play.html", "play2.html", "quiet/", "verse/new-year/countdown/")):
+        if "<!--/SUBNAV-->" in s:
+            s = s.replace("<!--/SUBNAV-->", "<!--/SUBNAV-->\n" + cdb_html(), 1)
+        else:
+            n1 = s.find("</nav>", n0) + len("</nav>")
+            s = s[:n1] + "\n" + cdb_html() + s[n1:]
     # 홈 허브
     s = _strip(s, "HUB")
     if path == "index.html":
