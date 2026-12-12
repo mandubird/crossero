@@ -2,6 +2,15 @@
 
 새 기록을 위에 추가한다. 형식: 날짜 · 무엇을 · 왜 · 바꾼 파일.
 
+## 2026-12-12 후원 오리(오른쪽 마스코트) 고침 — 2026-12-12 main에 합쳐 공개 (만두 '올려줘', 브랜치 fix-duck)
+
+만두 제보: 성경퀴즈·통독 페이지에 후원 오리가 안 보이고, '후원 ❤️' 글씨를 누르면 후원 페이지로 안 가고 오리 그림을 눌러야만 간다.
+
+- 원인 1: `.peek`(오리 링크) 전체가 `pointer-events:none`이고 그림만 `auto`라서 말풍선 글씨는 눌리지 않았다. → `site_chrome.py` CSS의 `.peek-b`에 `pointer-events:auto;cursor:pointer` 추가. 이제 글씨와 그림 모두 /support.html로 간다.
+- 원인 2: 각 생성기 CSS에 `.peek,.pg-pill,.pg-side{display:none!important}`가 있어 일부 화면에서 오리를 일부러 숨기고 있었다. → `build_quiz.py`, `build_reading.py`(성경 본문·달력·교회 꾸러미·전단지·암송·필사·활동지가 이 CSS를 같이 씀), `build_meeting.py`에서 `.peek`만 빼서 오리는 보이게 했다. 순례길 카드(.pg-pill/.pg-side)는 그대로 숨김.
+- 일부러 계속 숨기는 곳: `/quiet/`(1분 쉼 묵상, 깜빡이는 말풍선이 묵상을 방해), `/verse/new-year/countdown/`(전체 화면 카운트다운). 인쇄할 때는 모든 화면에서 숨김.
+- 생성기를 다시 돌리지 않고 같은 문자열을 HTML에서도 바꾼 뒤 `site_chrome.py`만 돌렸다(날짜 변경 없음). 생성기를 다시 돌려도 결과는 같다.
+
 ## 2026-12-12 성경 읽기표 고르기 (/reading/plans/, /reading/mcheyne/, /reading/90days/, /reading/nt/) — 2026-12-12 main에 합쳐 공개 (만두 '1번 2번 하자' → '올려줘', 브랜치 feat/reading-plans)
 - 무엇을: 1년 1독(기존)·맥체인·90일·신약 하루 1장을 비교하고 두 가지 질문(통독 경험·하루 시간)으로 골라 주는 페이지와, 읽기표 3개(날짜별 전체 표, 오늘 분량, 날짜별 체크, 시작일 바꾸기, A4 인쇄, 이용권이면 교회 이름 인쇄). 각 줄을 누르면 개역한글 본문(/bible/?b=&c=, 장 안 절 범위면 vf·vt)으로 간다.
 - 왜: 블로그 「나는 크리스천입니다」의 2010년대 인기 중심이 읽기표 글(약 15편)이었고, 지금 crossero는 1년 1독 한 가지 순서만 있음. 12월 말~1월이 가장 찾는 때라 12/26 전 공개 목표. 근거: mandu-plans plans/blog/2026-12-12-crossero-service-picks.md

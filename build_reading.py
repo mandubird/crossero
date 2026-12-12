@@ -86,7 +86,7 @@ body:not(.has-pass).has-name .cn-lock{display:block}
 .mem th,.mem td{border:1px solid #9fb3cf;padding:0;height:30px;text-align:center}
 .mem th{background:#eef5ff;color:#0b3d73;font-size:12px;height:26px}
 .mem td:nth-child(2){min-width:90px}.mem td.cb{width:26px}
-.peek,.pg-pill,.pg-side{display:none!important}
+.pg-pill,.pg-side{display:none!important}
 @media(max-width:700px){.r-wrap h1{font-size:22px}.r-grid{grid-template-columns:1fr}.mo-grid{grid-template-columns:1fr}.wall-cols{column-count:2}.wall-nt .wall-cols{column-count:2}.r-box.today .big{font-size:21px}.mo td{font-size:15px}}
 @media print{
   nav,footer,.site-more,.fnav,.explore,.top-banner-wrap,.noprint,#premium-badge,.r-toast,.peek,.pg-pill,.pg-side,.crs-sub{display:none!important}
