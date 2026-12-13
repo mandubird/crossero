@@ -40,7 +40,27 @@ FPS_SUB = 10          # 타이머 링이 줄어드는 단계 수 (초당)
 THINK_SEC = 4         # 문제당 생각 시간
 ANSWER_SEC = 1.5
 RESULT_SEC = 1.5
-END_SEC = 2.5
+END_SEC = 2.5          # (2026-12-13 이후 안 씀) 예전 흰 화면 광고 마무리 길이
+TAIL_SEC = 1.0         # 마지막 '몇 개 맞혔어요?' 화면을 이만큼 더 보여 준다 (끝 한 줄 읽을 시간)
+LIGHT_END_SEC = 1.5    # 결과 화면이 없는 영상(고르기형)의 가벼운 끝 화면 길이
+
+
+def end_line(s):
+    """영상 끝에 작게 넣는 한 줄 (2026-12-13: 흰 화면 광고 마무리 대신)."""
+    if s.get("end_line"):
+        return s["end_line"]
+    t = s.get("type", "quiz3")
+    if t in ("chat", "images"):
+        return "더 많은 인사말: 십자가로세로"
+    if t == "verse":
+        return "더 많은 말씀: 십자가로세로"
+    if t in ("stickers", "chooser"):
+        return "더 많은 자료: 십자가로세로"
+    return "더 많은 퍼즐: 십자가로세로"
+
+
+def draw_end_line(d, s, y=1480):
+    d.text((W / 2, y), end_line(s), font=get_font(44), fill=(203, 213, 225), anchor="mm")
 SR = 44100
 
 
@@ -103,10 +123,20 @@ def frame_result(s):
     ch = _char(330)
     if ch:
         img.paste(ch, ((W - ch.width) // 2, 1040), ch)
+    draw_end_line(d, s)
     return apply_brand_watermark(img)
 
 
 def frame_end(s):
+    """가벼운 끝 화면 (2026-12-13): 영상과 같은 배경에 한 줄만. 결과 화면이 없는 영상에만 쓴다."""
+    img = Image.new("RGB", (W, H), tuple(s["bg"]))
+    d = ImageDraw.Draw(img)
+    draw_end_line(d, s, y=H // 2)
+    return apply_brand_watermark(img)
+
+
+def frame_end_old(s):
+    """예전 마무리 (흰 화면 + 주소 카드 + 검색 안내). 2026-12-13 '너무 광고 같다'는 의견으로 안 씀."""
     img = Image.new("RGB", (W, H), (255, 255, 255))
     d = ImageDraw.Draw(img)
     d.text((W / 2, 560), "무료로 더 해 보기", font=get_font(56), fill="#475569", anchor="mm")
@@ -136,10 +166,8 @@ def build_sequence(s):
         cues.append((t, "ding"))
         seq.append((frame_answer(s, idx, q), ANSWER_SEC))
         t += ANSWER_SEC
-    seq.append((frame_result(s), RESULT_SEC))
-    t += RESULT_SEC
-    seq.append((frame_end(s), END_SEC))
-    t += END_SEC
+    seq.append((frame_result(s), RESULT_SEC + TAIL_SEC))
+    t += RESULT_SEC + TAIL_SEC
     return seq, cues, t
 
 

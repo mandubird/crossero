@@ -83,15 +83,17 @@ def frame_result(s):
     ch = gs._char(330)
     if ch:
         img.paste(ch, ((W - ch.width) // 2, 1040), ch)
+    gs.draw_end_line(d, s)
     return apply_brand_watermark(img)
 
 
 def _tail(seq, t, s, with_result=True):
+    # 2026-12-13: 흰 화면 광고 마무리를 없애고, 결과 화면 아래 작은 한 줄로 바꿈
     if with_result:
-        seq.append((frame_result(s), gs.RESULT_SEC))
-        t += gs.RESULT_SEC
-    seq.append((gs.frame_end(s), gs.END_SEC))
-    return t + gs.END_SEC
+        seq.append((frame_result(s), gs.RESULT_SEC + gs.TAIL_SEC))
+        return t + gs.RESULT_SEC + gs.TAIL_SEC
+    seq.append((gs.frame_end(s), gs.LIGHT_END_SEC))
+    return t + gs.LIGHT_END_SEC
 
 
 # ---------- quiz3 (기존 틀 재사용) ----------
