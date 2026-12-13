@@ -39,6 +39,7 @@
 - 하루 2편 추가분(2026-12-13~2027-01-15, 08:00 + 1월 20:00): `build_more_sets.py` → `more_sets.json`, `SHORTS_SETS=more python3 generate_daily.py`. 형식 chat(카톡 인사 3개)·images(양띠 이미지 고르기) 추가. 화면 글에 한자·이모지 금지(글꼴에 없음). 자세한 내용 DEVLOG 2026-12-12. 49편 모두 예약 완료(영상 ID: `more_uploads.json`). 2027-01-16부터는 예약된 쇼츠가 없으니 그 전에 다음 묶음을 만든다(08:00·20:00 두 칸).
 - 따로 넣는 소개 쇼츠(낮 12:00 칸): `extra_sets.json` + `SHORTS_SETS=extra python3 generate_daily.py` → output/extra. 첫 편은 어린양 칭찬 스티커(형식 stickers, 그림 assets/stickers/, 2026-12-29 12:00 예약 완료). 업로드하면 yt.video_id를 적고 build_pinned_list.py를 다시 실행. DEVLOG 2026-12-12.
 - 끝부분(2026-12-13~): 흰 화면 광고 마무리 없음. 결과 화면 아래 작은 한 줄(`generate_season.end_line`)만. 다시 광고 화면을 넣지 말 것(만두 "끝부분 가볍게").
+- 이미 예약된 유튜브 쇼츠 68편(12/13 20:00~1/15 20:00)은 2026-12-13에 스튜디오 편집기 "트림 & 자르기"로 끝 흰 화면 2.5초를 잘라냄(영구, 되돌릴 수 없음). 주소·예약·고정댓글은 그대로. 자세한 건 DEVLOG 2026-12-13 (추가).
 - 인스타 릴스(@cros_sero): 유튜브 쇼츠와 같은 영상·같은 시간, 캡션은 `REELS_CAPTIONS.md`(build_reels_list.py). Meta 비즈니스 스위트에서 예약(30일 앞까지). 예약 기록은 DEVLOG 2026-12-13.
 - 퍼즐 퀴즈 쇼츠: `generate_batch.py`(주 3편, shorts_state.json은 만두 맥에만 있음).
 - 채널: 만두 Chrome의 구글 계정 안 브랜드 채널 '십자가로세로'. 오호아재·테라스페이스와 채널이 다르니 업로드 전 채널 이름 확인.
