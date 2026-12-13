@@ -325,7 +325,7 @@ JS = r"""
     $('stPrint').textContent=lk?'🔒 이용권으로 인쇄':'🖨️ 인쇄하기';
     $('stCount').textContent=pass?(n.length>1?n.length+'장 한꺼번에 인쇄돼요':''):(lk?'이 판은 이용권으로 인쇄해요. 아래 미리보기는 볼 수 있어요.':'무료: 교회 이름만 넣은 칭찬판이 인쇄돼요');
     [].forEach.call(document.querySelectorAll('[data-b]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-b')===S.b?'true':'false');});
-    $('stGoalWrap').style.display='';
+    $('stGoalWrap').style.display='contents';
   }
   document.addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(b){S.b=b.getAttribute('data-b');render();save();track('stk_board',{b:S.b});}});
   var pg=document.createElement('style');document.head.appendChild(pg);
