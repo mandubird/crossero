@@ -7,7 +7,9 @@
 - 스티커 12종: stickers_data.py(글자·종류), 그림은 lamb_art.py(코드로 그린 원본, 기준 그림 images/stickers/lamb-2027.png).
 - 만드는 파일: images/stickers/png/*.png(투명 1000px), png-notext/*.png, teachers/stickers/*.pdf, teachers/stickers/lamb-stickers-png.zip
 - 칭찬판·출석판은 페이지에서 이름을 넣어 바로 인쇄(SVG). 이름은 이 기기 localStorage(crs_stk_v1)에만 저장.
-  무료: 한 장(첫 이름). 이용권(auth.js checkAuthStatus): 명단 전체 한 번에, 아래 표시 숨기기.
+  무료: 칭찬판 20칸만, 하루 3장(이름 1개씩), 아래 표시 있음.
+  이용권(auth.js checkAuthStatus): 10칸·30칸·2027 출석판, 반 명단 전체 한 번에, 아래 표시 숨기기.
+  (2026-12-13 유료화 강화: 빈 10·30칸·출석판 PDF는 무료 내려받기에서 뺌)
 """
 import base64
 import datetime
@@ -226,10 +228,7 @@ def assets():
     pdfs = {
         "lamb-stickers-40mm-a4.pdf": sheet(True),
         "lamb-stickers-22mm-a4.pdf": sheet(False),
-        "praise-board-10.pdf": praise_board(10),
-        "praise-board-20.pdf": praise_board(20),
-        "praise-board-30.pdf": praise_board(30),
-        "attendance-2027.pdf": attend_board(2027, img),
+        "praise-board-20.pdf": praise_board(20),  # 무료 맛보기는 20칸 빈 판 하나
     }
     for fn, s in pdfs.items():
         cairosvg.svg2pdf(bytestring=s.encode(), write_to=os.path.join(OUT, fn))
@@ -270,7 +269,12 @@ CSS = """
 .st-form textarea{min-height:92px}
 .st-seg{display:flex;flex-wrap:wrap;gap:6px}.st-seg button{border:1.5px solid #e2cdb6;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14.5px;cursor:pointer;min-height:42px;color:#3b2418}
 .st-seg button[aria-pressed=true]{border-color:#e23b3b;background:#fff1ee;font-weight:800}
-.st-lock{font-size:14px;background:#f4f8ff;border:1px solid #cfe0f7;border-radius:12px;padding:10px 12px;line-height:1.7;margin-top:8px}
+.st-lock{font-size:14px;background:#f4f8ff;border:1px solid #cfe0f7;border-radius:12px;padding:10px 12px;line-height:1.7;margin-top:8px;transition:box-shadow .3s}
+.st-lock.st-hl{box-shadow:0 0 0 4px #ffd43b}
+.st-lock ul{margin:6px 0;padding-left:18px}.st-buy{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.st-buy a{display:inline-block;border-radius:10px;padding:9px 14px;font-weight:800;text-decoration:none;font-size:14.5px;min-height:44px;box-sizing:border-box}
+.st-buy .b1{background:#e23b3b;color:#fff}.st-buy .b2{background:#fff;color:#3b2418;border:1.5px solid #e2cdb6}.st-buy .b3{color:#0b5cad;text-decoration:underline;font-weight:600}
+.st-seg button.lk:after{content:' 🔒';font-size:12px}
 .st-tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .st-tools .main{background:#e23b3b;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;min-height:48px}
 #stStage{background:#efe9e2;border-radius:14px;padding:12px;overflow:hidden}
@@ -294,6 +298,11 @@ JS = r"""
   function $(i){return document.getElementById(i);}
   function track(n,p){if(window.crsTrack)window.crsTrack(n,p||{});}
   var pass=false;try{pass=!!(typeof checkAuthStatus==='function'&&checkAuthStatus());}catch(e){}
+  var FREE={p20:1},DAYMAX=3,DK='crs_stk_day';
+  function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+  function used(){try{var o=JSON.parse(localStorage.getItem(DK)||'null');return o&&o.d===today()?o.n:0;}catch(e){return 0;}}
+  function addUse(){try{localStorage.setItem(DK,JSON.stringify({d:today(),n:used()+1}));}catch(e){}}
+  function locked(){return !pass&&!FREE[S.b];}
   var S={b:'p20',names:'',cls:'',goal:'',brand:true};
   try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)for(var k in o)S[k]=o[k];}catch(e){}
   var q=new URLSearchParams(location.search);if(q.get('b')&&$('tpl-'+q.get('b')))S.b=q.get('b');
@@ -307,21 +316,30 @@ JS = r"""
     if(pass&&!S.brand)s.classList.add('no-brand');
     return s;
   }
+  function mark(s){
+    var ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g');g.setAttribute('class','st-wm');
+    for(var y=40;y<297;y+=62){var t=document.createElementNS(ns,'text');t.setAttribute('x','105');t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('transform','rotate(-28 105 '+y+')');t.setAttribute('font-size','15');t.setAttribute('font-weight','800');t.setAttribute('fill','#e23b3b');t.setAttribute('fill-opacity','.22');t.textContent='미리보기 · 이용권';g.appendChild(t);}
+    s.appendChild(g);return s;
+  }
   function scale(){var st=$('stStage'),pp=$('stPaper');pp.style.transform='none';var w=st.clientWidth-24,k=Math.min(1,w/794);pp.style.transform='scale('+k+')';st.style.height=(1123*k+24)+'px';}
   function render(){
-    var n=names();$('stPaper').innerHTML='';$('stPaper').appendChild(board(n[0]||''));scale();
-    $('stCount').textContent=n.length>1?(pass?n.length+'장 한꺼번에 인쇄돼요':'첫 번째 이름 1장이 인쇄돼요 (이용권이면 '+n.length+'장 한꺼번에)'):'';
+    var n=names(),lk=locked(),bd=board(n[0]||'');if(lk)mark(bd);$('stPaper').innerHTML='';$('stPaper').appendChild(bd);scale();
+    var left=Math.max(0,DAYMAX-used());
+    $('stPrint').textContent=lk?'🔒 이용권으로 인쇄':(!pass&&!left?'🔒 오늘 무료 3장을 다 썼어요':'🖨️ 인쇄하기');
+    $('stCount').textContent=pass?(n.length>1?n.length+'장 한꺼번에 인쇄돼요':''):(lk?'이 판은 이용권으로 인쇄해요. 위 미리보기는 그대로 볼 수 있어요.':'무료: 오늘 '+left+'장 남음'+(n.length>1?' · 첫 번째 이름 1장씩 (이용권이면 '+n.length+'장 한꺼번에)':''));
     [].forEach.call(document.querySelectorAll('[data-b]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-b')===S.b?'true':'false');});
     $('stGoalWrap').style.display='';
   }
   document.addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(b){S.b=b.getAttribute('data-b');render();save();track('stk_board',{b:S.b});}});
   var pg=document.createElement('style');document.head.appendChild(pg);
   $('stPrint').onclick=function(){
-    var n=names();if(!pass)n=n.slice(0,1);if(!n.length)n=[''];
+    if(!pass&&(locked()||used()>=DAYMAX)){var lb=$('stLock');lb.classList.add('st-hl');lb.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){lb.classList.remove('st-hl');},1600);track('stk_lock',{b:S.b,why:locked()?'board':'day'});return;}
+    var n=names();if(!pass){n=n.slice(0,1);addUse();}if(!n.length)n=[''];
     var box=$('stPrintBox');box.innerHTML='';n.slice(0,60).forEach(function(nm){box.appendChild(board(nm));});
     pg.textContent='@media print{@page{size:A4 portrait;margin:0}}';
     document.body.setAttribute('data-p','board');
     track('stk_print',{b:S.b,pass:pass?1:0,n:names().length,named:church?1:0});
+    setTimeout(render,400);
     setTimeout(function(){window.print();},60);
   };
   window.addEventListener('afterprint',function(){document.body.removeAttribute('data-p');$('stPrintBox').innerHTML='';});
@@ -331,6 +349,7 @@ JS = r"""
   $('stGoal').value=S.goal;$('stGoal').addEventListener('input',function(){S.goal=this.value.slice(0,22);render();save();});
   $('stNames').value=S.names;$('stNames').addEventListener('input',function(){S.names=this.value.slice(0,3000);render();save();});
   $('stClear').onclick=function(){S.names='';$('stNames').value='';render();save();};
+  if(pass)[].forEach.call(document.querySelectorAll('.st-seg .lk'),function(b){b.classList.remove('lk');});
   $('stPassOn').hidden=!pass;$('stLock').style.display=pass?'none':'';$('stBrand').checked=!S.brand;
   $('stBrand').onchange=function(){S.brand=!this.checked;render();save();};
   window.addEventListener('resize',scale);
@@ -351,14 +370,15 @@ USES = [  # (스티커 번호, 언제)
 def page():
     title = "주일학교 칭찬 스티커 무료 인쇄 | 어린양 칭찬 스티커 12종 · 칭찬판 · 2027 출석판 | 십자가로세로"
     desc = ("교회학교 선생님이 매주 쓰는 어린양 칭찬 스티커 12종(칭찬·기도·말씀·참여·사랑·출석). A4 스티커 용지 PDF, 투명 PNG, "
-            "아이 이름을 넣는 칭찬판(10·20·30칸)과 2027 출석판을 무료로 인쇄하세요.")
+            "칭찬판 20칸도 무료. 2027 출석판과 반 명단 전체 인쇄는 이용권으로 한 번에.")
     faq = [
         ("스티커는 어떤 종이에 인쇄하나요?", "문구점이나 온라인에서 파는 A4 전지 스티커 라벨지(한 장이 통째로 스티커인 종이)에 인쇄한 뒤 점선을 따라 가위로 오리면 돼요. 일반 종이에 인쇄해 풀로 붙여도 됩니다. 40mm 원형 펀치가 있으면 더 빨라요."),
         ("인쇄하면 크기가 달라져요.", "인쇄 창에서 배율을 ‘실제 크기’ 또는 100%로 고르세요. ‘페이지에 맞춤’으로 인쇄하면 스티커가 칭찬판 칸보다 작게 나와요."),
         ("22mm 스티커는 무엇에 쓰나요?", "칭찬판과 출석판의 동그란 칸(지름 22~26mm)에 꼭 맞는 크기예요. 40mm는 아이 옷·공책에 붙여 주는 큰 칭찬 스티커예요."),
         ("무료로 써도 되나요?", "교회·교회학교·가정에서 아이들을 칭찬하는 데는 자유롭게 인쇄해 쓰셔도 돼요. 스티커 파일을 판매하거나 다른 사이트에 다시 올리는 것은 하지 말아 주세요."),
         ("아이 이름을 넣어도 괜찮나요?", "이름은 지금 쓰는 기기의 브라우저에만 저장되고 서버로 보내지 않아요. 다 쓴 뒤에는 ‘이름 지우기’를 누르세요."),
-        ("반 아이들 이름을 한 번에 넣어 인쇄할 수 있나요?", "칭찬판과 출석판은 한 장씩 무료로 인쇄할 수 있어요(첫 번째 이름). 반 명단 전체를 한 번에 인쇄하고 아래 표시를 지우는 것은 이용권 기능이에요. 성탄~설 절기팩에도 들어 있어요."),
+        ("반 아이들 이름을 한 번에 넣어 인쇄할 수 있나요?", "이용권이 있으면 반 명단 전체(최대 60장)를 한 번에 인쇄하고 아래 표시도 지울 수 있어요. 24시간 이용권(1,000원)이면 그날 필요한 판을 다 뽑을 수 있고, 성탄~설 절기팩(5,000원)에도 들어 있어요. 이용권이 없으면 칭찬판 20칸을 하루 3장까지 이름 1개씩 무료로 인쇄할 수 있어요."),
+        ("2027 출석판은 무료인가요?", "2027 출석판과 칭찬판 10칸·30칸은 이용권 기능이에요. 이용권 없이도 판을 고르고 이름을 넣어 미리보기는 볼 수 있어요."),
         ("추수감사주일 날짜가 우리 교회와 달라요.", "출석판의 추수감사(11월 셋째 주일)는 많이 쓰는 날을 표시한 거예요. 교회마다 다르니 필요하면 손으로 고쳐 쓰세요. 설날(2월 7일)과 부활절(3월 28일)은 2027년 달력 기준이에요."),
     ]
     ld = br.jsonld(
@@ -379,12 +399,10 @@ def page():
     dl = [("📄", "40mm 스티커 A4 (12종×2)", "아이에게 바로 붙여 주는 큰 스티커", "lamb-stickers-40mm-a4.pdf"),
           ("📄", "22mm 스티커 A4 (70개)", "칭찬판·출석판 칸에 꼭 맞는 크기", "lamb-stickers-22mm-a4.pdf"),
           ("🗂️", "투명 PNG 24장 (zip)", "글자 있음·없음 · 학습지·PPT·굿노트에", "lamb-stickers-png.zip"),
-          ("🐑", "칭찬판 20칸 (빈 판)", "이름 없이 바로 인쇄", "praise-board-20.pdf"),
-          ("🐑", "칭찬판 10칸·30칸", "유치부는 10칸, 고학년은 30칸", "praise-board-10.pdf"),
-          ("📅", "2027 출석판 (빈 판)", "1월 3일 ~ 12월 26일 주일 52칸", "attendance-2027.pdf")]
+          ("🐑", "칭찬판 20칸 (빈 판)", "이름 없이 바로 인쇄", "praise-board-20.pdf")]
     dlh = '<div class="st-dl">' + "".join(
         f'<a href="{PATH}{fn}" download data-dl="{fn}"><i>{i}</i><span style="color:inherit;font-size:inherit"><b>{esc(n)}</b><span>{esc(d)}</span></span></a>' for i, n, d, fn in dl) + "</div>"
-    dlh += f'<p class="st-tip" style="margin-top:4px">30칸 칭찬판: <a href="{PATH}praise-board-30.pdf" download data-dl="praise-board-30.pdf">PDF 받기</a></p>'
+    dlh += '<p class="st-tip" style="margin-top:4px">📅 <b>2027 출석판</b>과 칭찬판 10칸·30칸은 <a href="#make">아래</a>에서 이름을 넣어 만들어요(이용권).</p>'
     uses = "".join(f'<li><img src="/images/stickers/png/{n:02d}-{D.STICKERS[n - 1][3]}_t.png" alt="" width="34" height="34">{u}</li>' for n, u in USES)
     tpls = {"p10": praise_board(10), "p20": praise_board(20), "p30": praise_board(30), "a27": attend_board(2027)}
     tplh = "".join(f'<template id="tpl-{k}">{v}</template>' for k, v in tpls.items())
@@ -399,9 +417,9 @@ def page():
     body = f"""<main class="r-wrap">
 <p style="margin:0"><a href="/teachers/">← 교사 허브</a></p>
 <h1>주일학교 칭찬 스티커, 어린양 12종 무료 인쇄</h1>
-<div class="st-sum"><b>결론부터:</b> 교회학교에서 매주 쓰는 <b>어린양 칭찬 스티커 12종</b>(칭찬·기도·말씀·참여·사랑·출석)을 A4 스티커 용지에 바로 인쇄하세요. 아이 이름을 넣은 <a href="#make">칭찬판</a>과 <a href="#make">2027 출석판</a>도 함께 만들 수 있어요. 모두 무료, 가입 없이 써요.</div>
+<div class="st-sum"><b>결론부터:</b> 교회학교에서 매주 쓰는 <b>어린양 칭찬 스티커 12종</b>(칭찬·기도·말씀·참여·사랑·출석)을 A4 스티커 용지에 바로 인쇄하세요. 스티커와 <a href="#make">칭찬판 20칸</a>은 무료, 가입 없이 써요. <a href="#make">2027 출석판</a>과 반 명단 전체 인쇄는 이용권(24시간 1,000원)으로 한 번에 할 수 있어요.</div>
 <div class="st-season">🗓️ <b>지금 준비하면 좋아요:</b> 2027년 첫 주일은 <b>1월 3일</b>이에요. 새 반이 시작되는 날 출석판과 칭찬판을 나눠 주고, 1월 겨울성경학교 때도 같은 스티커를 쓰면 아이들이 어린양을 기억해요.</div>
-<div class="r-bar"><span>🆓 무료</span><span>🔒 가입 없음</span><span>🖨️ A4 스티커 용지</span><span>🐑 12종 · 6가지 상황</span></div>
+<div class="r-bar"><span>🆓 스티커 무료</span><span>🔒 가입 없음</span><span>🖨️ A4 스티커 용지</span><span>🐑 12종 · 6가지 상황</span></div>
 <h2>스티커 12종, 이럴 때 주세요</h2>
 <div class="st-cats">{"".join(cats)}</div>
 <h2>A4로 받기</h2>
@@ -412,7 +430,7 @@ def page():
 <ol class="st-how">{uses}</ol>
 <h2 id="make">칭찬판·출석판 만들기</h2>
 <p class="r-p">판을 고르고 이름을 넣으면 A4로 인쇄돼요. 22mm 스티커가 칸에 꼭 맞아요.</p>
-<div class="st-seg" role="group" aria-label="판 고르기"><button type="button" data-b="p10">칭찬판 10칸</button><button type="button" data-b="p20">칭찬판 20칸</button><button type="button" data-b="p30">칭찬판 30칸</button><button type="button" data-b="a27">2027 출석판</button></div>
+<div class="st-seg" role="group" aria-label="판 고르기"><button type="button" data-b="p20">칭찬판 20칸 (무료)</button><button type="button" data-b="p10" class="lk">칭찬판 10칸</button><button type="button" data-b="p30" class="lk">칭찬판 30칸</button><button type="button" data-b="a27" class="lk">2027 출석판</button></div>
 <div class="st-form">
 <label for="cn">교회·부서 이름 (선택)</label><input id="cn" type="text" maxlength="30" placeholder="예: 은혜교회 유년부" autocomplete="off">
 <label for="stCls">반</label><input id="stCls" type="text" maxlength="14" placeholder="예: 사랑반" autocomplete="off">
@@ -420,7 +438,10 @@ def page():
 <label for="stNames">아이 이름 (한 줄에 한 명, 비워 두면 빈 판)</label><textarea id="stNames" placeholder="김하늘&#10;이바다&#10;박온유"></textarea>
 <p class="r-note" style="margin:4px 0 0">이름은 이 기기의 브라우저에만 저장되고 어디에도 보내지 않아요. <button type="button" id="stClear" style="border:0;background:none;color:#0b5cad;text-decoration:underline;font-size:13.5px;cursor:pointer;padding:0">이름 지우기</button></p>
 <div id="stPassOn" hidden><label style="font-weight:400"><input type="checkbox" id="stBrand"> 아래쪽 ‘십자가로세로’ 표시 숨기기</label></div>
-<div class="st-lock" id="stLock">🆓 칭찬판·출석판은 <b>한 장씩</b> 무료로 인쇄할 수 있어요(첫 번째 이름). 반 명단 전체를 한 번에 인쇄하려면 <a href="/church-pack/">이용권</a>이 필요해요. 빈 판은 위에서 PDF로 받아 여러 장 인쇄해도 돼요.</div>
+<div class="st-lock" id="stLock">🆓 <b>칭찬판 20칸</b>은 하루 3장까지 무료로 인쇄돼요(이름 1개씩).<br>🔒 <b>이용권</b>이 있으면 1월 새 반 준비가 한 번에 끝나요.
+<ul><li><b>2027 출석판</b>과 칭찬판 10칸·30칸</li><li>반 명단 전체를 <b>한 번에</b> (최대 60장)</li><li>아래 ‘십자가로세로’ 표시 숨기기</li></ul>
+<div class="st-buy"><a class="b1" href="/support.html#pass" data-ga="stk_buy" data-ga-label="pass">24시간 이용권 1,000원</a><a class="b2" href="/church-pack/" data-ga="stk_buy" data-ga-label="church_pack">성탄~설 절기팩 5,000원</a><a class="b3" href="/support.html#code-section">코드가 있어요</a></div>
+<p style="margin:6px 0 0;font-size:13px;color:#556">24시간 이용권이면 반 명단 출석판·칭찬판을 그날 다 뽑을 수 있어요. 절기팩은 2월 8일까지 무제한이고 부활절 스티커팩도 함께 드려요.</p></div>
 </div>
 <div class="st-tools"><button type="button" class="main" id="stPrint">🖨️ 인쇄하기</button><span id="stCount" style="align-self:center;font-size:14px;color:#556"></span></div>
 <div id="stStage"><div id="stPaper"></div></div>

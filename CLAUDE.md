@@ -30,10 +30,12 @@
 ## 어린양 칭찬 스티커 · 선생님 자료실 (/teachers/stickers/) — 2026-12-12 공개(main)
 - 생성: `python3 build_stickers.py && python3 site_chrome.py` (페이지만). PDF·PNG까지: `python3 build_stickers.py --assets` — cairosvg(pip)와 Pretendard 글꼴(fontconfig 설치)이 필요.
 - 그림: lamb_art.py(어린양 부품·소품, 모두 코드로 그린 원본), stickers_data.py(12종 = 6종류 × 2, 글자·종류·그림 조합), sticker_svg.py(원형 스티커 한 장). 기준 그림은 만두가 보낸 2027 어린양(images/stickers/lamb-2027.png, 출석판 머리 그림) — 크림 양털·빨간 목도리·연두 포인트·진한 갈색 테두리를 지킨다. 다른 캐릭터를 닮게 그리지 않는다.
-- 결과물: teachers/stickers/*.pdf(40mm 24개, 22mm 70개, 칭찬판 10·20·30칸, 2027 출석판), lamb-stickers-png.zip, images/stickers/png(-notext)/*.png(투명 1000px), images/og/stickers.png. 칸 지름 22.8~26mm = 22mm 스티커가 들어감.
+- 결과물: teachers/stickers/*.pdf(40mm 24개, 22mm 70개, 칭찬판 20칸 빈 판만 — 10·30칸·2027 출석판 빈 판 PDF는 2026-12-13 유료화로 뺌), lamb-stickers-png.zip, images/stickers/png(-notext)/*.png(투명 1000px), images/og/stickers.png. 칸 지름 22.8~26mm = 22mm 스티커가 들어감.
 - 칭찬판·출석판은 페이지에서 이름·반·'다 모으면'을 넣어 인쇄(<template>의 SVG, .f-name/.f-class/.f-goal/.f-church/.f-brand). 무료 1장, 이용권이면 명단 전체·표시 숨기기. 이름은 localStorage crs_stk_v1.
 - 출석판 특별한 날(SPECIAL_2027): 새해 첫 주일 1/3, 설날 2/7(연휴 2/6~9), 부활절 3/28, 어린이주일 5/2, 추수감사 11/21(교회마다 다름), 한 해 마무리 12/26. 2028판은 sundays(2028)와 새 표시를 더한다.
 - 반응 버튼: 페이지에 RX 자리(teach 묶음, p:/teachers/stickers/)와 RXJS, rx.js(feat-react 브랜치와 같은 파일)를 넣었다. 서버 함수(supabase/crossero_rx.sql)가 없으면 버튼이 안 보인다. feat-react가 main에 합쳐지면 site_chrome이 RX 자리를 다시 만든다. '써 보신 선생님' 안내(#stRxHead)는 버튼이 보일 때만 나온다. 유료 방향은 디지털만(실물 시트는 만두가 접음, 2026-12-12): 부활절 스티커팩 2,900원 판매 중, 절기팩에 포함 — 계획은 mandu-plans plans/goods/2026-12-12-lamb-praise-stickers.md.
+- 무료/유료 나눔(2026-12-13, 브랜치 feat-stickers-paid, main은 만두 '올려줘' 후): 무료 = 스티커 12종 PDF·PNG + 칭찬판 20칸(빈 판 PDF, 만들기는 하루 3장·이름 1개씩·아래 표시 있음). 이용권(어떤 이용권이든, auth.js checkAuthStatus) = 2027 출석판·칭찬판 10/30칸·반 명단 한 번에(최대 60장)·표시 숨기기. 잠긴 판도 고르고 미리보기는 되지만 '미리보기 · 이용권' 워터마크가 찍히고 인쇄 버튼이 안내 상자로 보낸다. 하루 3장은 localStorage crs_stk_day로 센다(브라우저를 지우면 풀림 — 일부러 막을 만큼 막지 않는다). 구매 버튼: /support.html#pass(24시간 1,000원), /church-pack/(5,000원), /support.html#code-section.
+- 남은 구멍(알고 둔 것): auth.js에 이용권 코드가 그대로 있고, checkAuthStatus는 localStorage만 믿는다. 고치려면 코드 확인을 서버로(Supabase crossero 프로젝트에 해시 표 + 확인 함수) 옮겨야 하고 18개 페이지가 함께 바뀐다 — 만두 결정 대기.
 - 다음 후보(만두 결정 대기): 유료 Vol.1(50종) 여부·가격, 실물 시트(계획은 mandu-plans plans/goods/2026-12-12-lamb-praise-stickers.md).
 
 ## 교회 행사 전단지 만들기 (/flyer/) — 2026-12-12 공개
