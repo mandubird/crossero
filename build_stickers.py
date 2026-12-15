@@ -375,7 +375,7 @@ def page():
         ("22mm 스티커는 무엇에 쓰나요?", "칭찬판과 출석판의 동그란 칸(지름 22~26mm)에 꼭 맞는 크기예요. 40mm는 아이 옷·공책에 붙여 주는 큰 칭찬 스티커예요."),
         ("무료로 써도 되나요?", "교회·교회학교·가정에서 아이들을 칭찬하는 데는 자유롭게 인쇄해 쓰셔도 돼요. 스티커 파일을 판매하거나 다른 사이트에 다시 올리는 것은 하지 말아 주세요."),
         ("아이 이름을 넣어도 괜찮나요?", "이름은 지금 쓰는 기기의 브라우저에만 저장되고 서버로 보내지 않아요. 다 쓴 뒤에는 ‘이름 지우기’를 누르세요."),
-        ("반 아이들 이름을 한 번에 넣어 인쇄할 수 있나요?", "이용권이 있으면 반 명단 전체(최대 60장)를 한 번에 인쇄하고 아래 표시도 지울 수 있어요. 24시간 이용권(1,000원)이면 그날 필요한 판을 다 뽑을 수 있고, 성탄~설 절기팩(5,000원)에도 들어 있어요. 이용권이 없으면 칭찬판 20칸에 교회 이름만 넣어 무료로 인쇄할 수 있어요."),
+        ("반 아이들 이름을 한 번에 넣어 인쇄할 수 있나요?", "이용권이 있으면 반 명단 전체(최대 60장)를 한 번에 인쇄하고 아래 표시도 지울 수 있어요. 24시간 이용권(1,000원)이면 그날 필요한 판을 다 뽑을 수 있고, 교회 절기팩(5,900원)에도 들어 있어요. 부활절 스티커팩까지 필요하면 교사용 올인원(6,900원)을 선택하세요. 이용권이 없으면 칭찬판 20칸에 교회 이름만 넣어 무료로 인쇄할 수 있어요."),
         ("2027 출석판은 무료인가요?", "2027 출석판과 칭찬판 10칸·30칸은 이용권 기능이에요. 이용권 없이도 판을 고르고 이름을 넣어 미리보기는 볼 수 있어요."),
         ("추수감사주일 날짜가 우리 교회와 달라요.", "출석판의 추수감사(11월 셋째 주일)는 많이 쓰는 날을 표시한 거예요. 교회마다 다르니 필요하면 손으로 고쳐 쓰세요. 설날(2월 7일)과 부활절(3월 28일)은 2027년 달력 기준이에요."),
     ]
@@ -405,7 +405,7 @@ def page():
     tpls = {"p10": praise_board(10), "p20": praise_board(20), "p30": praise_board(30), "a27": attend_board(2027)}
     tplh = "".join(f'<template id="tpl-{k}">{v}</template>' for k, v in tpls.items())
     rel = [("🐣", "부활절 어린양 스티커 12종", "종려주일·고난주간·부활절용 · A4 인쇄 파일 2,900원", "/teachers/stickers/easter/"),
-           ("📅", "성탄~설 교회 절기팩", "겨울 절기 인쇄물을 우리 교회 이름으로 · 5,000원", "/church-pack/"),
+           ("📅", "성탄~설 교회 절기팩", "출석판·칭찬판 맞춤 제작과 절기 자료 · 5,900원", "/church-pack/"),
            ("🧩", "주일학교 성경 퍼즐", "다 풀면 ‘성경 퍼즐 완성!’ 스티커", "/teachers/sunday-school-puzzles.html"),
            ("⛺", "겨울성경학교 진행 꾸러미", "진행표·공과·퀴즈·수료증", "/teachers/bible-school/"),
            ("🧠", "성경 암송 챌린지", "외우면 ‘말씀을 배웠어요’ 스티커", "/memorize/"),
@@ -440,8 +440,8 @@ def page():
 <div id="stPassOn" hidden><label style="font-weight:400"><input type="checkbox" id="stBrand"> 아래쪽 ‘십자가로세로’ 표시 숨기기</label></div>
 <div class="st-lock" id="stLock">🆓 <b>칭찬판 20칸</b>은 교회 이름만 넣어 무료로 인쇄돼요.<br>🔒 <b>이용권</b>이 있으면 1월 새 반 준비가 한 번에 끝나요.
 <ul><li>부서·반, 약속, <b>아이 이름</b> 넣기</li><li><b>2027 출석판</b>과 칭찬판 10칸·30칸</li><li>반 명단 전체를 <b>한 번에</b> (최대 60장)</li><li>아래 ‘십자가로세로’ 표시 숨기기</li></ul>
-<div class="st-buy"><a class="b1" href="/support.html#pass" data-ga="stk_buy" data-ga-label="pass">24시간 이용권 1,000원</a><a class="b2" href="/church-pack/" data-ga="stk_buy" data-ga-label="church_pack">성탄~설 절기팩 5,000원</a><a class="b3" href="/support.html#code-section">코드가 있어요</a></div>
-<p style="margin:6px 0 0;font-size:13px;color:#556">24시간 이용권이면 반 명단 출석판·칭찬판을 그날 다 뽑을 수 있어요. 절기팩은 2월 8일까지 무제한이고 부활절 스티커팩도 함께 드려요.</p></div>
+<div class="st-buy"><a class="b1" href="/support.html#pass" data-ga="stk_buy" data-ga-label="pass">24시간 이용권 1,000원</a><a class="b2" href="/church-pack/" data-ga="stk_buy" data-ga-label="church_pack">교회 절기팩 5,900원</a><a class="b3" href="/support.html#code-section">코드가 있어요</a></div>
+<p style="margin:6px 0 0;font-size:13px;color:#556">24시간 이용권이면 반 명단 출석판·칭찬판을 그날 다 뽑을 수 있어요. 절기팩은 2월 8일까지 무제한이에요. 부활절 스티커팩은 별도 2,900원이며, 교사용 올인원 6,900원에 포함돼요.</p></div>
 </div>
 <div class="st-tools"><button type="button" class="main" id="stPrint">🖨️ 인쇄하기</button><span id="stCount" style="align-self:center;font-size:14px;color:#556"></span></div>
 <div id="stStage"><div id="stPaper"></div></div>
