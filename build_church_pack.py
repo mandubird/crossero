@@ -136,7 +136,7 @@ def buy_html():
     rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td></tr>" for a, b, c in PASSES)
     return (f'<div class="cp-buybox" id="buy"><div class="cp-price"><small>{esc(PACK_NAME)}</small><b>{price}</b>'
             f'<span>지금부터 {esc(PACK_UNTIL_TEXT)}까지 · 출석판·칭찬판 맞춤 제작 · 인쇄 무제한 · 자동 결제 없음</span>'
-            f'<div class="cp-allinone"><b>🐑 {esc(ALLINONE_NAME)} · {ALLINONE_PRICE:,}원</b><span>교회 절기팩 전체 + 부활절 어린양 스티커팩 PDF·PNG</span><span>두 코드(S1 + E1)를 함께 보내 드려요.</span></div></div>{how}'
+            f'</div><div class="cp-allinone"><b>🐑 {esc(ALLINONE_NAME)} · {ALLINONE_PRICE:,}원</b><span>교회 절기팩 전체 + 부활절 어린양 스티커팩 PDF·PNG</span><span>두 코드(S1 + E1)를 함께 보내 드려요.</span></div>{how}'
             '<p class="cp-have" id="cpHave" hidden></p></div>'
             '<details class="cp-other"><summary>다른 기간 이용권 보기</summary>'
             f'<table class="r-table"><thead><tr><th>기간</th><th>금액</th><th>인쇄</th></tr></thead><tbody>{rows}</tbody></table>'
