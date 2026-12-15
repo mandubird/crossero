@@ -2,7 +2,7 @@
 """교회 절기팩 판매 페이지 (/church-pack/). 실행: python3 build_church_pack.py → 마지막에 python3 site_chrome.py
 기존 이용권 체계(auth.js, 계좌이체 + 구글 신청서 + 이메일 코드)를 그대로 쓴다. 새로 더한 것은 '성탄~설 절기팩' 한 가지:
 auth.js LONG_PASS 의 "CRS-S1-" (끝나는 날이 PACK_UNTIL 로 정해진 무제한 인쇄 이용권). 발급은 6개월·1년권처럼 ISSUED_LONG_CODES 에 적는다.
-실제 구매자는 1천~3천원 이용권을 사므로(2026-02~12 신청서 기준) 절기팩은 5천원대로 두고, 기존 이용권 표도 같이 보여 준다.
+절기팩 5,900원과 교사용 올인원 6,900원을 함께 안내한다. 올인원은 절기팩 기능과 부활절 스티커팩을 포함한다.
 한 해 절기 달력으로 '언제 무엇을 쓰는지'를 보여 주고, 자료는 무료라는 점과 이용권이 더해 주는 것을 솔직하게 나눈다.
 
 결제 버튼은 BUY_MODE 로 바꾼다.
@@ -18,8 +18,10 @@ from build_dictionary import SITE, ROOT, esc
 import build_reading as br
 
 PATH = "/church-pack/"
-PRICE = 5000
+PRICE = 5900
+ALLINONE_PRICE = 6900
 PACK_NAME = "성탄~설 교회 절기팩"
+ALLINONE_NAME = "교사용 올인원 패키지"
 PACK_UNTIL = "2027-02-08"     # auth.js LONG_PASS["CRS-S1-"].until 과 같게
 PACK_UNTIL_TEXT = "2027년 2월 8일"
 BUY_MODE = "form"        # "form" | "link"
@@ -70,6 +72,8 @@ SEASONS = [
 
 UNLOCKS = [
     ("⛪", "교회 이름·로고", "말씀카드, 통독표, 활동지, 필사 용지, 행사 전단지에 우리 교회 이름과 로고가 들어가요."),
+    ("🐑", "출석판·칭찬판 맞춤 제작", "부서·반·약속·아이 이름을 넣고 2027 출석판과 칭찬판 10칸·30칸을 만들어요."),
+    ("📋", "반 명단 한 번에", "최대 60명 명단을 한 번에 생성하고 인쇄물 아래쪽 십자가로세로 표시도 숨길 수 있어요."),
     ("🧼", "표시·워터마크 없이", "말씀카드 워터마크와 전단지 아래쪽 '십자가로세로' 표시를 지울 수 있어요."),
     ("🖨️", "기간 동안 인쇄 무제한", "퍼즐·활동지·카드를 몇 장이든 인쇄하고 이미지로 저장해요."),
     ("⚡", "정답 바로 보기", "퍼즐 정답을 30초 기다리지 않고 바로 확인해요."),
@@ -80,7 +84,8 @@ FAQ = [
     ("절기팩은 언제까지 쓸 수 있나요?", f"산 날부터 {PACK_UNTIL_TEXT}(설 연휴)까지예요. 성탄, 송구영신, 새해 통독, 겨울성경학교, 설 가정예배를 한 번에 준비할 수 있어요."),
     ("사순절·부활절까지 쓰고 싶어요.", "6개월 이용권(10,000원)이나 1년 이용권(20,000원)을 고르시면 사순절·부활절과 가정의 달 자료까지 같은 기능으로 쓸 수 있어요."),
     ("교회에서 여러 사람이 써도 되나요?", "같은 교회 안이라면 사무실 컴퓨터와 담당 선생님 휴대폰처럼 여러 기기에 같은 코드를 넣어 쓸 수 있어요. 코드는 기기마다 한 번씩 입력해요."),
-    ("부활절 어린양 스티커팩도 들어 있나요?", "네. 절기팩을 사시면 부활절 어린양 스티커팩(따로 사면 2,900원) 코드도 함께 보내 드려요. 스티커 파일은 기간이 끝난 뒤에도 같은 코드로 다시 받을 수 있어요."),
+    ("절기팩에 부활절 스티커팩도 포함되나요?", "아니요. 교회 절기팩 5,900원에는 출석판·칭찬판 맞춤 제작 기능과 절기 자료가 포함되고, 부활절 어린양 스티커팩은 별도 상품 2,900원이에요. 두 상품을 함께 쓰려면 교사용 올인원 패키지 6,900원을 선택해 주세요."),
+    ("교사용 올인원 패키지에는 무엇이 들어 있나요?", "교회 절기팩의 모든 기능과 절기 자료에 부활절 어린양 스티커팩 PDF·PNG가 더해져요. 절기팩 이용 코드(CRS-S1-)와 스티커팩 코드(CRS-E1-)를 각각 보내 드려요."),
     ("자동으로 다시 결제되나요?", "아니요. 기간이 끝나면 그대로 끝나고, 자동 결제는 없어요."),
     ("결제는 어떻게 하나요?", "계좌로 입금하고 신청서를 쓰시면, 입금을 확인한 뒤 이메일로 이용 코드를 보내 드려요. 코드는 후원 페이지의 코드 입력 칸에 넣으면 바로 열려요."),
 ]
@@ -125,13 +130,13 @@ def buy_html():
                '<p class="r-note">결제가 끝나면 이용 코드를 이메일로 보내 드려요.</p>')
     else:
         how = (f'<ol class="cp-steps"><li><b>입금</b><span>{(esc(BANK) + " (" + esc(BANK_NAME) + ")") if BANK else "이용권 전용 사업자 계좌 준비 중 (공개 전에 들어갑니다)"}</span></li>'
-               f'<li><b>신청서 쓰기</b><span>이용권 종류에서 <b>{esc(PACK_NAME)}</b>을 골라 주세요</span>'
+               f'<li><b>신청서 쓰기</b><span>신청서에서 <b>교회 절기팩 5,900원</b> 또는 <b>교사용 올인원 패키지 6,900원</b>을 골라 주세요.</span>'
                f'<a class="r-btn main cp-buy" href="{FORM_URL}" target="_blank" rel="noopener" data-ga="church_pack_buy" data-ga-label="form">🎫 신청서 쓰기 →</a></li>'
-               '<li><b>코드 받기</b><span>입금을 확인하면 이메일로 이용 코드와 부활절 어린양 스티커팩 코드를 함께 보내 드려요. <a href="/support.html#code-section">이용 코드 넣는 곳</a> · <a href="/teachers/stickers/easter/">스티커팩 받는 곳</a></span></li></ol>')
+               '<li><b>코드 받기</b><span>절기팩은 CRS-S1- 이용 코드를, 올인원은 CRS-S1-와 CRS-E1- 코드를 이메일로 보내 드려요. <a href="/support.html#code-section">이용 코드 넣는 곳</a> · <a href="/teachers/stickers/easter/">스티커팩 받는 곳</a></span></li></ol>')
     rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td></tr>" for a, b, c in PASSES)
     return (f'<div class="cp-buybox" id="buy"><div class="cp-price"><small>{esc(PACK_NAME)}</small><b>{price}</b>'
-            f'<span>지금부터 {esc(PACK_UNTIL_TEXT)}까지 · 인쇄 무제한 · 자동 결제 없음</span>'
-            f'<span class="cp-gift">🎁 덤: <a href="/teachers/stickers/easter/">부활절 어린양 스티커팩</a>(2,900원) 함께 드려요</span></div>{how}'
+            f'<span>지금부터 {esc(PACK_UNTIL_TEXT)}까지 · 출석판·칭찬판 맞춤 제작 · 인쇄 무제한 · 자동 결제 없음</span>'
+            f'<div class="cp-allinone"><b>🐑 {esc(ALLINONE_NAME)} · {ALLINONE_PRICE:,}원</b><span>교회 절기팩 전체 + 부활절 어린양 스티커팩 PDF·PNG</span><span>두 코드(S1 + E1)를 함께 보내 드려요.</span></div></div>{how}'
             '<p class="cp-have" id="cpHave" hidden></p></div>'
             '<details class="cp-other"><summary>다른 기간 이용권 보기</summary>'
             f'<table class="r-table"><thead><tr><th>기간</th><th>금액</th><th>인쇄</th></tr></thead><tbody>{rows}</tbody></table>'
@@ -140,7 +145,7 @@ def buy_html():
 
 
 CSS = """
-.cp-price .cp-gift{display:block;margin:-4px 0 12px;font-size:14px;color:#5a3d00;background:#fff3c4;border-radius:10px;padding:6px 10px}.cp-price .cp-gift a{color:#7a4a00;font-weight:700}
+ .cp-allinone{margin:12px 0;padding:12px 14px;border:1px solid #e5c46b;border-radius:12px;background:#fff8e6;text-align:left}.cp-allinone b{display:block;color:#725000;font-size:16px}.cp-allinone span{display:block;color:#66563b;font-size:13.5px;line-height:1.6;margin-top:3px}
 .cp-hero{background:linear-gradient(135deg,#0b3d73,#1d5fa8);color:#fff;border-radius:18px;padding:24px 20px;margin:6px 0 18px}
 .cp-hero h1{color:#fff;margin:4px 0 8px}.cp-hero p{margin:0;font-size:16px;line-height:1.8;opacity:.95;word-break:keep-all}
 .cp-hero .k{display:inline-block;background:#ffd43b;color:#5a3d00;font-weight:800;font-size:13px;border-radius:14px;padding:3px 10px}
@@ -192,8 +197,8 @@ JS = r"""
 
 
 def build():
-    desc = ("성탄~설 교회 절기팩 5,000원. 성탄 성극, 송구영신·신년예배, 새해 통독, 겨울성경학교, 설 가정예배 자료를 "
-            "우리 교회 이름과 로고로 무제한 인쇄하세요. 자료는 모두 무료, 이용권은 교회 이름·로고와 무제한 인쇄.")
+    desc = ("성탄~설 교회 절기팩 5,900원. 교회 이름·로고, 부서·반·아이 이름을 넣은 2027 출석판·칭찬판, 반 명단 최대 60장 일괄 제작과 절기 자료를 "
+            "우리 교회 이름으로 맞춤 제작하세요. 교사용 올인원 패키지 6,900원은 부활절 어린양 스티커팩 PDF·PNG까지 포함합니다.")
     ld = br.jsonld(
         {"@context": "https://schema.org", "@type": "Product", "name": "십자가로세로 " + PACK_NAME,
          "description": desc, "url": SITE + PATH, "brand": {"@type": "Brand", "name": "십자가로세로"},
@@ -205,10 +210,10 @@ def build():
         br.faq_ld(FAQ))
     unlocks = "".join(f"<div><i>{i}</i><b>{esc(t)}</b><span>{esc(s)}</span></div>" for i, t, s in UNLOCKS)
     body = f"""<main class="r-wrap">
-<div class="cp-hero"><span class="k">성탄~설 교회 절기팩 · 5,000원</span>
+<div class="cp-hero"><span class="k">성탄~설 교회 절기팩 · 5,900원</span>
 <h1>성탄부터 설까지, 우리 교회 이름으로 인쇄하세요</h1>
 <p>성탄 성극과 초청 전단지, 송구영신 순서와 새해 말씀카드, 새해 통독표, 겨울성경학교 활동지, 설 가정예배 순서지까지. 겨울 절기 인쇄물을 한 번에 준비하세요.</p></div>
-<p class="r-sub">자료는 누구나 무료로 쓸 수 있어요. 절기팩은 그 자료를 <b>우리 교회 인쇄물</b>로 만들어 주는 이용권이에요.</p>
+<p class="r-sub">기본 자료는 무료로 볼 수 있어요. 절기팩은 <b>교회 맞춤 출석판·칭찬판 제작과 반 명단 일괄 생성</b>까지 열어 주는 교사용 이용권이에요. 부활절 스티커팩까지 필요하면 6,900원 올인원을 선택하세요.</p>
 <a class="r-btn main" href="#buy">가격 보기 ↓</a> <a class="r-btn sub" href="#cal">올해 달력 보기 ↓</a>
 <h2>이용권으로 열리는 것</h2>
 <div class="cp-un">{unlocks}</div>
@@ -221,7 +226,7 @@ def build():
 {seller_html()}
 <p class="r-note">처음 오셨다면 <a href="/flyer/">교회 행사 전단지</a>, <a href="/c/">교회 초대 QR</a>이나 <a href="/newyear/">송구영신·신년 예배 순서</a>부터 무료로 써 보세요. 이용권 코드는 <a href="/support.html#pass">후원 페이지</a>에서 입력해요.</p>
 </main>"""
-    html = br.page_head("성탄~설 교회 절기팩 5,000원 | 겨울 절기 인쇄물을 우리 교회 이름으로 | 십자가로세로", desc, PATH, ld, extra_css=CSS)
+    html = br.page_head("성탄~설 교회 절기팩 5,900원 · 교사용 올인원 6,900원 | 십자가로세로", desc, PATH, ld, extra_css=CSS)
     html += "\n" + body + "\n" + br.tail(JS)
     os.makedirs(os.path.join(ROOT, "church-pack"), exist_ok=True)
     with open(os.path.join(ROOT, "church-pack", "index.html"), "w", encoding="utf-8") as f:
