@@ -90,6 +90,7 @@ CAL_CSS = """
 @media screen{.cal-sheet:not(.on){display:none}}
 .cal-top{position:relative;flex:0 0 38%;background:#dbe4ef;overflow:hidden}
 .cal-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cal-top{background-size:cover;background-position:center}
 .cal-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:3.2cqw 4cqw;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.28) 0,rgba(0,0,0,0) 38%,rgba(0,0,0,.62) 100%);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .cal-mo{display:flex;align-items:baseline;gap:2cqw;text-shadow:0 1px 4px rgba(0,0,0,.45)}
 .cal-mo b{font-size:11cqw;line-height:1;font-weight:800}.cal-mo span{font-size:2.6cqw;letter-spacing:.3cqw;opacity:.95}
@@ -124,6 +125,9 @@ CAL_CSS = """
   .cal-sheet:last-of-type{break-after:auto;page-break-after:auto}
   body[data-pm=one] .cal-sheet:not(.on){display:none!important}
   .cal-top,.cal-top img,.cal-ov{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* 아이폰 인쇄에서 사진(img)이 검게 나오는 문제(2026-12-19 만두 제보): 아이폰에서는 같은 사진을 배경으로 인쇄 */
+  html.ios .cal-top img{visibility:hidden}
+  html.ios .cal-sheet.lite .cal-top::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.5)}
   body:not(.has-pass) .cname{display:none!important}
 }
 """
@@ -154,7 +158,7 @@ JS_CAL = r"""
       cls='cd'+(dow===0?' sun':dow===6?' sat':'')+(hol?' hol':'');
       h+='<div class="'+cls+'"><i>'+d+'</i>'+(hol?'<em>'+hol+'</em>':'')+(ev?'<em class="ev">'+ev+'</em>':'')+'<span>'+esc(plan)+'</span></div>';
     }
-    return '<div class="cal-top"><img alt="" decoding="async"><div class="cal-ov"><div class="cal-mo"><b>'+m+'</b><span>2027 '+MON[m-1]+'</span></div>'+
+    return '<div class="cal-top"><img alt="" decoding="sync"><div class="cal-ov"><div class="cal-mo"><b>'+m+'</b><span>2027 '+MON[m-1]+'</span></div>'+
       '<div class="cal-v"><p></p><cite></cite></div></div></div><div class="cal-grid">'+h+'</div>'+
       '<div class="cal-foot"><span class="cname"></span><span class="cr"></span><span>crossero.com · 말씀·통독 달력</span></div>';
   }
@@ -165,12 +169,14 @@ JS_CAL = r"""
     var sh=$('sh'+m),id=photoId(m),p=PH[id],v=verse(m),img=sh.querySelector('img'),src=UP[m]&&cfg(m).up?UP[m]:'/images/studio/'+id+'.jpg';
     if(img.getAttribute('data-s')!==src){img.setAttribute('data-s',src);img.removeAttribute('src');}
     if(sh.classList.contains('on')||sh.getAttribute('data-load')){if(img.getAttribute('src')!==src)img.src=src;}
+    if(img.getAttribute('src')){var tp=sh.querySelector('.cal-top');var bg='url("'+img.getAttribute('src')+'")';if(tp.style.backgroundImage!==bg)tp.style.backgroundImage=bg;}
     sh.querySelector('.cal-v p').textContent=v.t?'“'+v.t+'”':'';sh.querySelector('.cal-v cite').textContent=v.r;
     sh.querySelector('.cr').textContent=(UP[m]&&cfg(m).up)?'':credit(p);
     sh.classList.toggle('lite',!!S.lite);
     var nm=$('cn')?$('cn').value.trim():'';sh.querySelector('.cname').textContent=nm;
   }
-  function loadImg(m){var sh=$('sh'+m);sh.setAttribute('data-load','1');fillSheet(m);var im=sh.querySelector('img');return new Promise(function(res){if(im.complete&&im.naturalWidth)return res();im.onload=im.onerror=function(){res();};setTimeout(res,8000);});}
+  try{if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');}catch(e){}
+  function loadImg(m){var sh=$('sh'+m);sh.setAttribute('data-load','1');fillSheet(m);var im=sh.querySelector('img');return new Promise(function(res){var dec=function(){if(im.decode)im.decode().then(res,res);else res();};if(im.complete&&im.naturalWidth)return dec();im.onload=dec;im.onerror=function(){res();};setTimeout(res,8000);});}
   function fillAll(){for(var q=1;q<=12;q++)fillSheet(q);}
   function show(mm){
     cur=mm;var q,b=document.querySelectorAll('#calTabs button');
