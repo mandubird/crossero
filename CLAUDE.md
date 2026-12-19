@@ -1,4 +1,4 @@
-## 🔴 2026-12-19 상품 정책 변경 (미리보기 브랜치 coloring, main 반영 시 이 항목이 우선)
+## 🔴 2026-12-19 상품 정책 변경 (main 공개됨 — 이 항목이 가장 우선)
 - **성경 핵심 사건 색칠북 32장: 3,900원** (/teachers/coloring/). 노아의 홍수 1장 무료, 31장 + 전체 PDF는 CRS-C1- 코드 잠금. 1일·7일·1개월 이용권·절기팩 코드로는 안 열림.
 - **교사용 올인원 패키지: 8,900원**(6,900원에서 변경) = 절기팩 + 부활절 스티커팩 + 색칠북. 발급은 S1 + E1 + C1 세 코드.
 - **칭찬판·출석판 맞춤 출력**(부서·반·약속·이름, 2027 출석판, 10·30칸, 반 명단, 표시 숨기기)은 S1(절기팩·올인원)과 H6·Y1(6개월·1년) 코드만. 1일·7일·1개월 이용권으로는 안 열림. 무료 칭찬판 20칸(교회 이름만)은 그대로.
@@ -17,7 +17,7 @@
 - 2026-12-15 가격·상품 안내를 바꿀 때는 `build_church_pack.py`, `church-pack/index.html`, `support.html`, `build_stickers_easter.py`, `teachers/stickers/easter/index.html`, `teachers/stickers/index.html`를 함께 확인한다. 디자인·CSS·기존 코드 포맷을 유지하고, 소스 생성기와 생성된 HTML을 함께 갱신한다.
 - **이용권 발송 메모에 이름 금지(2026-12-19)**: auth.js는 공개 JS(crossero.com/auth.js)라서 `// [발송] 날짜`만 적는다. 받은 사람 이름·이메일은 비공개 `mandu-plans/tools/passes/issued.txt`에만 적는다. DEVLOG·CLAUDE.md에도 구매자 실명을 쓰지 않는다.
 - **S1(절기팩·올인원) 코드는 미리 만들어 두지 않는다** — 미리 적으면 공개 JS에서 바로 쓸 수 있게 되기 때문. 팔 때마다 새로 만든다: `python3 -c "import secrets;print('CRS-S1-'+''.join(secrets.choice('ABCDEFGHJKMNPQRSTUVWXYZ23456789') for _ in range(4)))"` → auth.js ISSUED_LONG_CODES에 `"코드": "발급일", // [발송] 날짜` 한 줄 → main 푸시 → 배포 뒤 메일 발송 → issued.txt에 이름 기록. 올인원이면 E1도 함께(위 스티커팩 항목).
-- 구글 신청서는 만두가 직접 수정한다. GitHub 작업에서 구글 신청서를 수정했다고 가정하지 않는다.
+- 구글 신청서(편집 주소 docs.google.com/forms/d/1fLJt14U-nrSjykRBhUhXNya2MEURHu2mcZltIySYm0w/edit)는 만두가 부탁하면 Claude가 만두의 Chrome(Claude in Chrome)으로 고친다. 2026-12-19: '신청 종류'에 '성경 핵심 사건 색칠북 … / 3,900원' 추가, 올인원 항목을 '… + 성경 색칠북 32장) / 8,900원'으로 수정함(게시 주소에서 반영 확인). 가격·상품을 바꾸면 신청서도 같이 확인한다.
 
 # 십자가로세로 (crossero.com) 작업 메모
 
