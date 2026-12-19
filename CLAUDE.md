@@ -3,6 +3,7 @@
 - **교사용 올인원 패키지: 8,900원**(6,900원에서 변경) = 절기팩 + 부활절 스티커팩 + 색칠북. 발급은 S1 + E1 + C1 세 코드.
 - **칭찬판·출석판 맞춤 출력**(부서·반·약속·이름, 2027 출석판, 10·30칸, 반 명단, 표시 숨기기)은 S1(절기팩·올인원)과 H6·Y1(6개월·1년) 코드만. 1일·7일·1개월 이용권으로는 안 열림. 무료 칭찬판 20칸(교회 이름만)은 그대로.
 - 색칠북 코드 발급: 비공개 mandu-plans/tools/coloring-pack/codes.txt 에서 메모 없는 코드를 보내고 날짜 메모(받은 사람은 비공개 tools/passes/issued.txt). 코드 추가·끄기: `python3 make_pack.py --src <인쇄용 png 폴더> --crossero <경로> [--new 20]` → teachers/coloring/f/, images/coloring/, images/og/coloring.png 갱신.
+- **교사 가이드**(2026-12-19 만두 요청): 그림마다 A4 1장. coloring_guides.py(이야기·찾아보기·질문 3개·한 마디·기도·교사 참고) + 본문 구절은 빌드 때 BIBLE.csv 개역한글 원문(없으면 빌드 오류). 그림 인쇄 때 뒷장으로 함께 인쇄(체크 해제 가능), 32장 한꺼번에 인쇄도 있음. 그림을 아이 눈높이로 바꾼 곳은 note에 솔직하게 적는다.
 - 페이지: `python3 build_coloring.py && python3 site_chrome.py` (데이터 coloring_data.py). build_coloring은 성경 사전 사건 32쪽에 '색칠하기' 버튼(COLOR-CTA 표시)도 넣고, build_dictionary.render_entry도 같은 버튼을 만든다.
 
 ## 🔴 2026-12-15 현재 상품 정책 — 아래 이전 기록보다 이 항목이 우선(올인원 가격·구성은 위 2026-12-19 항목이 우선)

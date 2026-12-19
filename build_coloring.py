@@ -16,6 +16,9 @@ from build_dictionary import SITE, ROOT, esc
 import build_reading as br
 import build_church_pack as CP
 import coloring_data as D
+import coloring_guides as G
+import json
+import verse_lib as vl
 
 PATH = "/teachers/coloring/"
 OUT = os.path.join(ROOT, "teachers", "coloring")
@@ -59,6 +62,22 @@ CSS = """
 """
 
 
+def guide_data():
+    """그림마다 교사 가이드 데이터. 구절은 BIBLE.csv(개역한글) 원문을 그대로 넣고, 없으면 빌드를 멈춘다."""
+    T = vl.load_text()
+    out = {}
+    for i, (slug, name, sub, ref) in enumerate(D.SCENES, 1):
+        g = G.GUIDES[slug]
+        b, c, v = g["verse"]
+        txt = T.get((vl.KO_BOOKS.index(b) + 1, c, v))
+        if not txt:
+            raise SystemExit(f"구절 없음: {slug} {b} {c}:{v}")
+        out[slug] = {"no": i, "name": name, "sub": sub, "ref": ref, "vref": f"{b} {c}:{v}", "verse": txt,
+                     "story": g["story"], "find": g["find"], "ask": g["ask"], "word": g["word"], "pray": g["pray"], "note": g.get("note", "")}
+    assert len(out) == 32
+    return out
+
+
 def page():
     price = f"{D.PRICE:,}원"
     allp = f"{D.ALLINONE_PRICE:,}원"
@@ -72,6 +91,7 @@ def page():
         ("어떻게 받나요?", f"계좌로 {price}을 입금하고 신청서를 쓰시면, 입금을 확인한 뒤 이메일로 코드를 보내 드려요. 이 페이지의 ‘코드 넣기’ 칸에 코드를 넣으면 32장이 모두 열리고, 한 장씩 또는 32장 전체 PDF로 인쇄할 수 있어요."),
         ("이용권(1일·7일·1개월)이나 절기팩 코드로도 열리나요?", "아니요. 색칠북은 따로 사는 인쇄 파일 상품이라 CRS-C1-로 시작하는 색칠북 전용 코드로만 열려요. 교사용 올인원 패키지를 사시면 절기팩 코드(CRS-S1-)·스티커팩 코드(CRS-E1-)와 함께 색칠북 코드(CRS-C1-)도 보내 드려요."),
         ("그림은 어떻게 만들었나요?", "기존 색칠북이나 출판물을 따라 그리지 않고 새로 만든 그림이에요. 장면마다 성경 본문과 대조해 본문에 없는 요소는 넣지 않았어요(예: 예수님 탄생 장면에 동물·별 없음, 만나 장면에 메추라기 있음, 열두 정탐꾼은 정확히 12명). 유치부를 생각해 무서운 표현은 피했어요. 십자가 장면은 먼 언덕의 빈 십자가로 그렸어요."),
+        ("교사 가이드는 무엇인가요?", "그림마다 A4 한 장짜리 교사용 안내예요. 오늘의 말씀(개역한글 원문), 아이들에게 들려줄 3~4문장 이야기, 그림에서 찾아보기, 함께 나눌 질문 3개, 오늘의 한 마디, 짧은 기도가 들어 있어요. 그림을 인쇄하면 함께 인쇄되고(끌 수도 있어요), 32장을 한꺼번에 인쇄할 수도 있어요. 그림이 아이 눈높이로 바꾼 부분은 ‘교사 참고’로 솔직하게 적어 두었어요."),
         ("인쇄는 어떻게 하나요?", "A4 세로, ‘실제 크기(100%)’ 또는 ‘용지에 맞춤’으로 인쇄하세요. 사방 10mm 여백이 들어 있어 가정용 프린터에서도 잘리지 않아요. 300dpi라 선이 또렷해요."),
         ("한 번 사면 계속 쓸 수 있나요?", "네. 기간 제한이 없고 같은 코드로 몇 번이든 다시 인쇄할 수 있어요. 이 기기에서는 코드를 기억해 두어 다음에 오면 바로 열려요."),
         ("다른 교회와 같이 써도 되나요?", "구매하신 교회·부서 안에서 아이들 수만큼 인쇄해 쓰시는 건 괜찮아요. 코드나 파일을 다른 사이트·단톡방에 올리는 건 하지 말아 주세요."),
@@ -94,7 +114,7 @@ def page():
         return (f'<figure class="cb{" isfree" if free else ""}" id="{slug}" data-s="{slug}" data-n="{esc(name)}"><span class="no">{i}</span>{tag}'
                 f'<span class="th"><img src="{IMG}/{slug}_t.jpg" alt="{esc(name)} 색칠 그림{"" if free else " 견본"}" width="300" height="450" loading="lazy">{lock}</span>'
                 f'<figcaption><b>{esc(name)}</b><a href="/dictionary/{slug}.html">{esc(ref)} · 사건 읽기</a></figcaption>'
-                f'<button type="button" class="pr" data-ga="coloring_print" data-ga-label="{slug}">🖨️ A4 인쇄</button></figure>')
+                f'<button type="button" class="pr" data-ga="coloring_print" data-ga-label="{slug}">🖨️ 그림 + 가이드 인쇄</button></figure>')
     grid_ot = "".join(card(i + 1, s) for i, s in enumerate(ot))
     grid_nt = "".join(card(i + 21, s) for i, s in enumerate(nt))
     bank = (esc(CP.BANK) + " (" + esc(CP.BANK_NAME) + ")") if CP.BANK else "이용권 계좌 준비 중"
@@ -112,8 +132,9 @@ def page():
             '<input id="cbCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CRS-C1-XXXX-XXXX-XXXX">'
             '<div class="r-tools" style="margin-top:10px"><button type="button" class="r-btn main" id="cbGo">🔓 열기</button></div>'
             '<p class="cb-msg" id="cbMsg" role="status"></p>'
-            '<button type="button" class="cb-all" id="cbAll" data-ga="coloring_download_all">📄 32장 전체 PDF 내려받기</button>'
-            '<p class="r-note" id="cbNote" hidden>위 그림마다 ‘A4 인쇄’ 버튼이 생겼어요. <button type="button" id="cbForget" style="border:0;background:none;color:#0b5cad;text-decoration:underline;font-size:13.5px;cursor:pointer;padding:0">이 기기에서 코드 지우기</button></p></div>')
+            '<button type="button" class="cb-all" id="cbAll" data-ga="coloring_download_all">📄 32장 전체 PDF 내려받기 (그림)</button>'
+            '<button type="button" class="cb-all" id="cbAllG" data-ga="coloring_guides_all">📝 교사 가이드 32장 한꺼번에 인쇄</button>'
+            '<p class="r-note" id="cbNote" hidden>위 그림마다 ‘그림 + 가이드 인쇄’ 버튼이 생겼어요. <button type="button" id="cbForget" style="border:0;background:none;color:#0b5cad;text-decoration:underline;font-size:13.5px;cursor:pointer;padding:0">이 기기에서 코드 지우기</button></p></div>')
     body = f"""<main class="r-wrap">
 <p class="r-crumb"><a href="/teachers/">교사 허브</a> › 성경 색칠북</p>
 <h1>성경 핵심 사건 색칠북 32장</h1>
@@ -124,14 +145,16 @@ def page():
 <li><b>🧒 유치부·초등부 눈높이</b><span>굵은 선, 큰 칸, 귀여운 그림체. 무서운 장면은 피하고 십자가는 먼 언덕의 빈 십자가로</span></li>
 <li><b>🖨️ A4 300dpi 인쇄용</b><span>사방 10mm 여백이라 집·교회 프린터에서도 잘리지 않아요. 한 장씩 또는 32장 PDF로</span></li>
 <li><b>🔗 사건 읽기 → 색칠 → 퍼즐</b><span>그림마다 성경 사건 사전으로 연결돼요. 이야기를 읽고, 색칠하고, 퍼즐로 복습해요</span></li>
+<li><b>📝 그림마다 교사 가이드 1장</b><span>그림을 인쇄하면 뒷장에 ‘들려줄 이야기·본문 말씀(개역한글)·그림에서 찾아보기·함께 나눌 질문 3개·기도’가 함께 나와요. 준비 없이 바로 수업해요</span></li>
 <li><b>🎨 직접 새로 그린 그림</b><span>다른 색칠북·출판물을 따라 그리지 않은 오리지널. 한 번 사면 기간 제한 없이 다시 인쇄</span></li>
 </ul>
-<div class="cb-free"><img src="{IMG}/{D.FREE}_t.jpg" alt="노아의 홍수 색칠 그림" width="300" height="450"><div><h2 style="margin:0 0 6px">노아의 홍수 1장은 무료예요</h2><p class="r-p" style="margin:0 0 10px">아이들과 먼저 써 보세요. 방주로 짝지어 들어가는 동물들과 노아 가족 8명(창 7:13)을 그렸어요.</p><button type="button" class="r-btn main" id="cbFree" data-ga="coloring_print" data-ga-label="free">🖨️ 무료로 A4 인쇄하기</button></div></div>
+<div class="cb-free"><img src="{IMG}/{D.FREE}_t.jpg" alt="노아의 홍수 색칠 그림" width="300" height="450"><div><h2 style="margin:0 0 6px">노아의 홍수 1장은 무료예요</h2><p class="r-p" style="margin:0 0 10px">아이들과 먼저 써 보세요. 방주로 짝지어 들어가는 동물들과 노아 가족 8명(창 7:13)을 그렸어요. 교사 가이드 1장도 함께 인쇄돼요.</p><button type="button" class="r-btn main" id="cbFree" data-ga="coloring_print" data-ga-label="free">🖨️ 그림 + 교사 가이드 무료 인쇄</button> <button type="button" class="r-btn sub" id="cbFreeG" data-ga="coloring_guide_preview" data-ga-label="free">📝 교사 가이드만 보기</button></div></div>
 <h2>구약 20장</h2>
 <div class="cb-grid">{grid_ot}</div>
 <h2>신약 12장</h2>
 <div class="cb-grid">{grid_nt}</div>
 <p class="r-note">미리보기에는 ‘견본’ 글자와 자물쇠가 있어요. 코드로 여는 인쇄 파일에는 없어요.</p>
+<p class="r-p"><label><input type="checkbox" id="cbWithGuide" checked> 그림을 인쇄할 때 <b>교사 가이드 1장</b>도 함께 인쇄하기</label></p>
 {buy}
 {code}
 <h2>수업에서 이렇게 쓰세요</h2>
@@ -145,7 +168,8 @@ def page():
 {br.faq_html(faq)}
 </main>
 <script src="/teachers/coloring/pack.js"></script>"""
-    return "\n".join([h, body, br.tail(JS)])
+    gjs = "<script>window.CB_GUIDES=" + json.dumps(guide_data(), ensure_ascii=False).replace("</", "<\\/") + ";</script>\n"
+    return "\n".join([h, body.replace('<script src="/teachers/coloring/pack.js"></script>', gjs + '<script src="/teachers/coloring/pack.js"></script>'), br.tail(JS)])
 
 
 JS = r"""
@@ -153,17 +177,46 @@ JS = r"""
   var K='crs_coloring_code', key=null, keys=null, F='/teachers/coloring/f/';
   var inp=document.getElementById('cbCode'), msg=document.getElementById('cbMsg'), go=document.getElementById('cbGo'), all=document.getElementById('cbAll'), note=document.getElementById('cbNote');
   function say(t,c){msg.textContent=t;msg.className='cb-msg'+(c?' '+c:'');}
-  function printUrl(url,title){
+  var GCSS='@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#222}'+
+   '.pg{width:210mm;height:297mm;box-sizing:border-box;page-break-after:always;break-after:page;overflow:hidden}.pg:last-child{page-break-after:auto;break-after:auto}'+
+   '.pg img{display:block;width:210mm;height:297mm;object-fit:contain}'+
+   '.gd{padding:15mm 16mm 10mm;font-size:12.6pt;line-height:1.62;word-break:keep-all}.gd .hd{display:flex;align-items:baseline;gap:8px;border-bottom:2.5px solid #4a2a1f;padding-bottom:6px;margin-bottom:10px}'+
+   '.gd .no{background:#4a2a1f;color:#fff;border-radius:999px;padding:1px 10px;font-weight:800;font-size:11pt}.gd h1{font-size:21pt;margin:0}.gd .sub{color:#6b5a4e;font-size:11pt;margin-left:auto}'+
+   '.gd .vs{background:#fff7dc;border:1.5px solid #e0b84a;border-radius:10px;padding:9px 13px;margin:0 0 10px}.gd .vs b{display:block;font-size:10.5pt;color:#7a5200;margin-bottom:2px}'+
+   '.gd h2{font-size:13.5pt;margin:12px 0 4px;color:#4a2a1f}.gd p{margin:0}.gd ul,.gd ol{margin:2px 0 0;padding-left:22px}.gd li{margin:2px 0}'+
+   '.gd .wd{margin-top:12px;border:2px dashed #e0a800;border-radius:10px;padding:8px 12px;font-weight:800;font-size:13.5pt;text-align:center}'+
+   '.gd .tl{display:flex;gap:6px;margin:4px 0 0}.gd .tl div{flex:1;border:1px solid #d9cbbd;border-radius:8px;padding:5px 8px;font-size:10.5pt;line-height:1.4}.gd .tl b{display:block;font-size:11pt}'+
+   '.gd .cut{margin-top:12px;border:2px dashed #999;border-radius:6px;padding:10px 14px;text-align:center}.gd .cut small{display:block;font-size:9pt;color:#888}.gd .cut b{display:block;font-size:14pt;margin:3px 0}.gd .cut span{font-size:11pt}'+
+   '.gd .nt{margin-top:10px;font-size:10.5pt;color:#555;background:#f4f4f4;border-radius:8px;padding:6px 10px}.gd .ft{margin-top:10px;font-size:9.5pt;color:#888;text-align:right}';
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function guideHTML(s){
+    var g=(window.CB_GUIDES||{})[s]; if(!g) return '';
+    return '<div class="pg gd"><div class="hd"><span class="no">'+g.no+'</span><h1>'+esc(g.name)+'</h1><span class="sub">교사 가이드 · '+esc(g.ref)+'</span></div>'+
+      '<div class="vs"><b>오늘의 말씀 · '+esc(g.vref)+' (개역한글)</b>“'+esc(g.verse)+'”</div>'+
+      '<h2>📖 들려줄 이야기</h2><p>'+esc(g.story)+'</p>'+
+      '<h2>🔍 그림에서 찾아보기</h2><ul>'+g.find.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+      '<h2>💬 함께 이야기해요</h2><ol>'+g.ask.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>'+
+      '<div class="wd">오늘의 한 마디 · '+esc(g.word)+'</div>'+
+      '<h2>🙏 함께 기도해요</h2><p>'+esc(g.pray)+'</p>'+
+      '<h2>⏱️ 20분 수업 순서</h2><div class="tl"><div><b>① 이야기 5분</b>말씀 읽고 이야기 들려주기</div><div><b>② 색칠 12분</b>찾아보기 하며 색칠</div><div><b>③ 나눔 3분</b>질문 나누고 기도</div></div>'+
+      '<div class="cut"><small>✂ 오려서 아이에게 주세요</small><b>'+esc(g.word)+'</b><span>'+esc(g.vref)+'</span></div>'+
+      (g.note?'<div class="nt">교사 참고 · '+esc(g.note)+'</div>':'')+
+      '<div class="ft">십자가로세로 성경 핵심 사건 색칠북 · crossero.com</div></div>';
+  }
+  function printJob(pages,title){
     var f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
     var d=f.contentWindow.document;
-    d.open(); d.write('<!doctype html><html><head><title>'+title+'<\/title><style>@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0}img{display:block;width:210mm;height:297mm;object-fit:contain}<\/style><\/head><bo'+'dy><img id="im" src="'+url+'"><\/bo'+'dy><\/html>'); d.close();
-    var im=d.getElementById('im');
-    function go(){ setTimeout(function(){ f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function(){f.remove();},60000); },150); }
-    if(im.complete) go(); else im.onload=go;
+    var html=pages.map(function(p){return p.img?'<div class="pg"><img src="'+p.img+'"></div>':guideHTML(p.guide);}).join('');
+    d.open(); d.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(title)+'<\/title><style>'+GCSS+'<\/style><\/head><bo'+'dy>'+html+'<\/bo'+'dy><\/html>'); d.close();
+    var ims=[].slice.call(d.images), left=ims.length;
+    function go(){ setTimeout(function(){ f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function(){f.remove();},60000); },250); }
+    if(!left) go(); else ims.forEach(function(im){ if(im.complete){ if(--left===0) go(); } else im.onload=im.onerror=function(){ if(--left===0) go(); }; });
   }
+  function withGuide(){ var c=document.getElementById('cbWithGuide'); return !c||c.checked; }
+  function scenePages(img,s){ var p=[{img:img}]; if(withGuide()) p.push({guide:s}); return p; }
   function open(on){
     [].forEach.call(document.querySelectorAll('.cb'),function(c){ c.classList.toggle('open',on); });
-    all.style.display=on?'block':'none'; note.hidden=!on;
+    all.style.display=on?'block':'none'; document.getElementById('cbAllG').style.display=on?'block':'none'; note.hidden=!on;
   }
   async function tryCode(c, quiet){
     if(!window.crypto||!crypto.subtle){say('이 브라우저에서는 열 수 없어요. 크롬·사파리 최신 버전으로 열어 주세요.','bad');return;}
@@ -172,7 +225,7 @@ JS = r"""
     try{
       if(!keys){ var r=await fetch(F+'keys.json',{cache:'no-cache'}); keys=await r.json(); }
       var u=await ColoringPack.unlock(c, keys);
-      if(u.ok){ key=u.key; try{localStorage.setItem(K,c.trim());}catch(e){} open(true); say('32장이 모두 열렸어요. 그림마다 ‘A4 인쇄’를 누르세요.','ok'); if(window.gtag) gtag('event','coloring_unlock'); }
+      if(u.ok){ key=u.key; try{localStorage.setItem(K,c.trim());}catch(e){} open(true); say('32장이 모두 열렸어요. 그림마다 ‘그림 + 가이드 인쇄’를 누르세요.','ok'); if(window.gtag) gtag('event','coloring_unlock'); }
       else { open(false); if(!quiet) say('맞지 않는 코드예요. 받은 이메일의 코드를 다시 확인해 주세요.','bad'); else { say(''); try{localStorage.removeItem(K);}catch(e){} } }
     }catch(e){ say('파일을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.','bad'); }
     go.disabled=false;
@@ -183,14 +236,15 @@ JS = r"""
   }
   go.addEventListener('click',function(){tryCode(inp.value,false);});
   inp.addEventListener('keydown',function(e){if(e.key==='Enter')tryCode(inp.value,false);});
-  document.getElementById('cbFree').addEventListener('click',function(){ printUrl('/images/coloring/the-flood-a4.png','노아의 홍수 색칠'); });
+  document.getElementById('cbFree').addEventListener('click',function(){ printJob([{img:'/images/coloring/the-flood-a4.png'},{guide:'the-flood'}],'노아의 홍수 색칠'); });
+  document.getElementById('cbFreeG').addEventListener('click',function(){ printJob([{guide:'the-flood'}],'노아의 홍수 교사 가이드'); });
   [].forEach.call(document.querySelectorAll('.cb button.pr'),function(b){
     b.addEventListener('click',async function(){
       var c=b.closest('.cb'), s=c.getAttribute('data-s'), n=c.getAttribute('data-n');
-      if(c.classList.contains('isfree')){ printUrl('/images/coloring/the-flood-a4.png',n+' 색칠'); return; }
+      if(c.classList.contains('isfree')){ printJob(scenePages('/images/coloring/the-flood-a4.png',s),n+' 색칠'); return; }
       if(!key){ location.hash='#code'; return; }
       var t=b.textContent; b.disabled=true; b.textContent='준비하는 중…';
-      try{ printUrl(await getBlob(s+'.bin','image/png'), n+' 색칠'); }catch(e){ say('인쇄 파일을 열지 못했어요. 잠시 뒤 다시 눌러 주세요.','bad'); }
+      try{ printJob(scenePages(await getBlob(s+'.bin','image/png'),s), n+' 색칠'); }catch(e){ say('인쇄 파일을 열지 못했어요. 잠시 뒤 다시 눌러 주세요.','bad'); }
       b.disabled=false; b.textContent=t;
     });
   });
@@ -200,6 +254,7 @@ JS = r"""
     try{ var url=await getBlob('all.bin','application/pdf'), a=document.createElement('a'); a.href=url; a.download='성경_핵심사건_색칠북_32장_A4.pdf'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){ say('내려받지 못했어요. 잠시 뒤 다시 눌러 주세요.','bad'); }
     all.disabled=false; all.textContent=t;
   });
+  document.getElementById('cbAllG').addEventListener('click',function(){ if(!key) return; printJob(Object.keys(window.CB_GUIDES).map(function(k){return {guide:k};}),'교사 가이드 32장'); });
   document.getElementById('cbForget').addEventListener('click',function(){try{localStorage.removeItem(K);}catch(e){} key=null; open(false); inp.value=''; say('이 기기에서 코드를 지웠어요.');});
   var saved=null; try{saved=localStorage.getItem(K);}catch(e){}
   if(saved){ inp.value=saved; tryCode(saved,true); }
