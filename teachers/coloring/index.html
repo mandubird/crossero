@@ -151,6 +151,7 @@ body:not(.has-pass).has-name .cn-lock{display:block}
 @media (min-width:641px){.subnav-in{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 8px}.sn-chip{text-align:center}}
 @media (max-width:640px){.subnav-in{gap:5px;padding:8px 8px}.sn-chip{padding:5px 9px;font-size:12.5px}}
 .sn-chip.on{background:#0073e6;border-color:#0073e6;color:#fff!important;font-weight:700}
+@media print{.nav,.subnav,.playinfo{display:none!important}}
 .site-more{max-width:var(--w-read);margin:34px auto 8px;padding:0 16px}
 .site-more h2{font-size:16px;margin:0 0 10px;color:#334}
 .sm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -353,7 +354,7 @@ body:not(.has-pass).has-name .cn-lock{display:block}
   // 그래서 인쇄할 쪽을 이 페이지 안 #cbPrint에 넣고, 인쇄할 때만 나머지를 숨긴다.
   var PCSS='@media screen{#cbPrint{display:none!important}}'+
     '@media print{@page{size:A4 portrait;margin:0}html.cbp,html.cbp body{margin:0!important;padding:0!important;background:#fff!important;min-width:0!important}'+
-    'html.cbp body>*:not(#cbPrint){display:none!important}html.cbp #cbPrint{display:block!important}}'+
+    'html.cbp body>*:not(#cbPrint){display:none!important}html.cbp #cbPrint{display:block!important}html.cbp #cbPrint,html.cbp #cbPrint *{visibility:visible!important}}'+
     '#cbPrint{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#222;background:#fff}'+
     GCSS.replace(/(^|\})([^{}@]+)\{/g,function(m,a,sel){return a+sel.split(',').map(function(x){return '#cbPrint '+x.trim();}).join(',')+'{';});
   function printJob(pages,title){

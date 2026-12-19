@@ -581,6 +581,7 @@ header h1#dynamicTitle{font-size:16px;font-weight:400;margin:1em 0;color:inherit
 @media (min-width:641px){.subnav-in{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 8px}.sn-chip{text-align:center}}
 @media (max-width:640px){.subnav-in{gap:5px;padding:8px 8px}.sn-chip{padding:5px 9px;font-size:12.5px}}
 .sn-chip.on{background:#0073e6;border-color:#0073e6;color:#fff!important;font-weight:700}
+@media print{.nav,.subnav,.playinfo{display:none!important}}
 .site-more{max-width:var(--w-read);margin:34px auto 8px;padding:0 16px}
 .site-more h2{font-size:16px;margin:0 0 10px;color:#334}
 .sm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -2224,11 +2225,14 @@ async function processPrint() {
   const dateStr = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
   const timeStr = `${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}`;
   document.title = `십자가로세로_${church}_${dateStr}_${timeStr}`;
+  // 아이폰 사파리는 print()가 바로 돌아온다. 그 자리에서 인쇄 영역을 지우면 빈 종이가 나올 수 있어, 정리는 인쇄 뒤 화면을 다시 만질 때 한다(데스크톱은 인쇄 창이 닫힌 뒤 바로).
+  function crsPrint(td){var t=Date.now();window.print();if(Date.now()-t>400){if(td)td();return;}var t0=Date.now(),E=['pointerdown','keydown','touchstart'];var f=function(){if(Date.now()-t0<1500)return;E.forEach(function(e){window.removeEventListener(e,f,true);});if(td)td();};E.forEach(function(e){window.addEventListener(e,f,true);});}
   const doPrint = () => {
     setTimeout(() => {
-      window.print();
-      document.title = originalTitle;
-      printWrapper.style.display = 'none';
+      crsPrint(() => {
+        document.title = originalTitle;
+        printWrapper.style.display = 'none';
+      });
     }, 300);
   };
   if (qrImg.complete && qrImg.naturalWidth) {

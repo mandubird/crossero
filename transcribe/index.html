@@ -131,7 +131,7 @@ body:not(.has-pass).has-name .cn-lock{display:block}
   .tr-wrap{max-width:none;padding:0}
   .tr-sheet{border:0;box-shadow:none;border-radius:0;padding:0;margin:0}
   body:not(.has-pass) .cname{display:none!important}
-  .tr-pfoot{display:block!important;position:fixed;left:0;right:0;bottom:-8mm;text-align:center;font-size:8pt;color:#777}
+  /* .tr-pfoot(페이지 아래 고정 표시)는 크롬에서 빈 2쪽을 만들어 뺐다(2026-12-19). 장마다 .tr-foot에 crossero.com 표시가 있다. */
 }
 .tr-pfoot{display:none}
 </style>
@@ -151,6 +151,7 @@ body:not(.has-pass).has-name .cn-lock{display:block}
 @media (min-width:641px){.subnav-in{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 8px}.sn-chip{text-align:center}}
 @media (max-width:640px){.subnav-in{gap:5px;padding:8px 8px}.sn-chip{padding:5px 9px;font-size:12.5px}}
 .sn-chip.on{background:#0073e6;border-color:#0073e6;color:#fff!important;font-weight:700}
+@media print{.nav,.subnav,.playinfo{display:none!important}}
 .site-more{max-width:var(--w-read);margin:34px auto 8px;padding:0 16px}
 .site-more h2{font-size:16px;margin:0 0 10px;color:#334}
 .sm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}

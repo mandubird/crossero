@@ -337,9 +337,10 @@ JS = r"""
     document.body.setAttribute('data-p','board');
     track('stk_print',{b:S.b,pass:pass?1:0,n:names().length,named:church?1:0});
     setTimeout(render,400);
-    setTimeout(function(){window.print();},60);
+    setTimeout(function(){crsPrint(function(){document.body.removeAttribute('data-p');$('stPrintBox').innerHTML='';});},60);
   };
-  window.addEventListener('afterprint',function(){document.body.removeAttribute('data-p');$('stPrintBox').innerHTML='';});
+  // 아이폰 사파리는 print()가 바로 돌아온다. 그 자리에서 인쇄 영역을 지우면 빈 종이가 나올 수 있어, 정리는 인쇄 뒤 화면을 다시 만질 때 한다(데스크톱은 인쇄 창이 닫힌 뒤 바로).
+  function crsPrint(td){var t=Date.now();window.print();if(Date.now()-t>400){if(td)td();return;}var t0=Date.now(),E=['pointerdown','keydown','touchstart'];var f=function(){if(Date.now()-t0<1500)return;E.forEach(function(e){window.removeEventListener(e,f,true);});if(td)td();};E.forEach(function(e){window.addEventListener(e,f,true);});}
   [].forEach.call(document.querySelectorAll('a[data-dl]'),function(a){a.addEventListener('click',function(){track('stk_download',{f:a.getAttribute('data-dl')});});});
   $('cn').value=church;$('cn').addEventListener('input',function(){church=this.value.trim().slice(0,30);try{localStorage.setItem('crs_church',church);}catch(e){}render();});
   $('stCls').value=S.cls;$('stCls').addEventListener('input',function(){S.cls=this.value.slice(0,14);render();save();});

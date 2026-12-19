@@ -277,9 +277,10 @@ JS_CAL = r"""
     if(mode==='all'&&!pass){toast('12달 묶음 인쇄는 이용권 기능이에요. 이 달은 무료로 인쇄할 수 있어요.');$('calAllNote').style.display='block';return;}
     document.body.setAttribute('data-pm',mode);
     var ms=mode==='all'?[1,2,3,4,5,6,7,8,9,10,11,12]:[cur];
-    Promise.all(ms.map(loadImg)).then(function(){track('calendar_print',{mode:mode,pass:pass?1:0,named:($('cn')&&$('cn').value.trim())?1:0,lite:S.lite?1:0});window.print();});
+    Promise.all(ms.map(loadImg)).then(function(){track('calendar_print',{mode:mode,pass:pass?1:0,named:($('cn')&&$('cn').value.trim())?1:0,lite:S.lite?1:0});crsPrint(function(){document.body.setAttribute('data-pm','one');});});
   }
-  window.addEventListener('afterprint',function(){document.body.setAttribute('data-pm','one');});
+  // 아이폰 사파리는 print()가 바로 돌아온다. 그 자리에서 인쇄 영역을 지우면 빈 종이가 나올 수 있어, 정리는 인쇄 뒤 화면을 다시 만질 때 한다(데스크톱은 인쇄 창이 닫힌 뒤 바로).
+  function crsPrint(td){var t=Date.now();window.print();if(Date.now()-t>400){if(td)td();return;}var t0=Date.now(),E=['pointerdown','keydown','touchstart'];var f=function(){if(Date.now()-t0<1500)return;E.forEach(function(e){window.removeEventListener(e,f,true);});if(td)td();};E.forEach(function(e){window.addEventListener(e,f,true);});}
   $('calPrintOne').onclick=function(){doPrint('one');};
   $('calPrintAll').onclick=function(){doPrint('all');};
   document.body.setAttribute('data-pm','one');

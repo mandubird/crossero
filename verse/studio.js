@@ -365,6 +365,29 @@
     return loadFont(S.font).then(function () { render(c, p.w, p.h, true); return new Promise(function (res) { c.toBlob(res, type || 'image/png', 0.95); }); });
   }
   function fname(ext) { return '말씀카드-' + (S.verse ? S.verse.ref.replace(/\s|:/g, '_') : 'verse') + '-' + S.preset + '.' + ext; }
+  /* 인쇄: 숨긴 iframe의 print()는 아이폰 사파리가 무시하고 바깥 페이지 전체를 인쇄한다(2026-12-19 색칠북에서 확인).
+     그래서 인쇄할 쪽을 이 페이지 안 #vsPrintBox에 넣고, 인쇄할 때만 나머지를 숨긴다(@media print). 
+     아이폰은 print()가 바로 돌아오므로 정리는 인쇄 뒤 화면을 다시 만질 때 한다. */
+  function pagePrint(pageSize, innerCss, html) {
+    var st = $('vsPrintCss'); if (!st) { st = document.createElement('style'); st.id = 'vsPrintCss'; document.head.appendChild(st); }
+    st.textContent = '@media screen{#vsPrintBox{display:none!important}}@media print{@page{size:' + pageSize + ';margin:0}html.vsp,html.vsp body{margin:0!important;padding:0!important;background:#fff!important;min-width:0!important}html.vsp body>*:not(#vsPrintBox){display:none!important}html.vsp #vsPrintBox{display:block!important}html.vsp #vsPrintBox,html.vsp #vsPrintBox *{visibility:visible!important}}' +
+      '#vsPrintBox{-webkit-print-color-adjust:exact;print-color-adjust:exact}' + innerCss.replace(/(^|\})([^{}@]+)\{/g, function (m, a, sel) { return a + sel.split(',').map(function (x) { return '#vsPrintBox ' + x.trim(); }).join(',') + '{'; });
+    var box = $('vsPrintBox'); if (!box) { box = document.createElement('div'); box.id = 'vsPrintBox'; box.setAttribute('aria-hidden', 'true'); document.body.appendChild(box); }
+    box.innerHTML = html; document.documentElement.classList.add('vsp'); void box.offsetHeight;
+    var ims = [].slice.call(box.querySelectorAll('img')), left = ims.length, done = false;
+    function go() {
+      if (done) return; done = true;
+      setTimeout(function () {
+        var t = Date.now(), end = function () { document.documentElement.classList.remove('vsp'); box.innerHTML = ''; };
+        window.print();
+        if (Date.now() - t > 400) { end(); return; }
+        var t0 = Date.now(), E = ['pointerdown', 'keydown', 'touchstart'];
+        var f = function () { if (Date.now() - t0 < 1500) return; E.forEach(function (e) { window.removeEventListener(e, f, true); }); end(); };
+        E.forEach(function (e) { window.addEventListener(e, f, true); });
+      }, 300);
+    }
+    if (!left) go(); else ims.forEach(function (im) { if (im.complete) { if (--left === 0) go(); } else im.onload = im.onerror = function () { if (--left === 0) go(); }; });
+  }
   function download(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
 
   /* ---------- 컨트롤 만들기 ---------- */
@@ -560,11 +583,10 @@
     $('vsPrint').addEventListener('click', function () {
       var p = preset();
       exportBlob('image/png').then(function (b) {
-        var url = URL.createObjectURL(b), fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+        var url = URL.createObjectURL(b);
+        var MM = { A4: [210, 297], A5: [148, 210], A6: [105, 148] }, d = p.mm ? MM[p.mm] : (p.w > p.h ? [297, 210] : [210, 297]);
         var size = p.mm ? p.mm + ' portrait' : (p.w > p.h ? 'A4 landscape' : 'A4 portrait');
-        fr.srcdoc = '<!doctype html><html><head><style>@page{size:' + size + ';margin:0}html,body{margin:0;height:100%}img{width:100%;height:100%;object-fit:contain;display:block}</style></head><body><img src="' + url + '"></body></html>';
-        document.body.appendChild(fr);
-        fr.onload = function () { setTimeout(function () { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { download(b, fname('png')); } setTimeout(function () { fr.remove(); }, 60000); }, 400); };
+        pagePrint(size, '.one{width:' + d[0] + 'mm;height:' + (d[1] - 1) + 'mm;overflow:hidden}.one img{width:100%;height:100%;object-fit:contain;display:block}', '<div class="one"><img src="' + url + '" alt=""></div>');
         pgDone(); track('studio_print', { preset: S.preset });
       });
     });
@@ -652,11 +674,8 @@
         for (var i = 0; i < u.length; i += per) {
           html += '<div class="pg">'; u.slice(i, i + per).forEach(function (x) { html += '<img src="' + x + '">'; }); html += '</div>';
         }
-        var css = '@page{size:A4 portrait;margin:0}html,body{margin:0}.pg{width:210mm;height:297mm;display:grid;grid-template-columns:repeat(' + l.c + ',' + l.w + 'mm);grid-template-rows:repeat(' + l.r + ',' + l.h + 'mm);justify-content:center;align-content:center;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}img{width:' + l.w + 'mm;height:' + l.h + 'mm;display:block;box-sizing:border-box;' + (bpages.cut ? 'outline:0.2mm dashed #9aa;outline-offset:-0.1mm;' : '') + '}';
-        var fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
-        fr.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><style>' + css + '</style></head><body>' + html + '</body></html>';
-        document.body.appendChild(fr);
-        fr.onload = function () { setTimeout(function () { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) {} setTimeout(function () { fr.remove(); }, 120000); }, 600); };
+        var css = '.pg{width:210mm;height:296mm;display:grid;grid-template-columns:repeat(' + l.c + ',' + l.w + 'mm);grid-template-rows:repeat(' + l.r + ',' + l.h + 'mm);justify-content:center;align-content:center;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}.pg img{width:' + l.w + 'mm;height:' + l.h + 'mm;display:block;box-sizing:border-box;' + (bpages.cut ? 'outline:0.2mm dashed #9aa;outline-offset:-0.1mm;' : '') + '}';
+        pagePrint('A4 portrait', css, html);
         track('studio_batch_print', { n: u.length, layout: l.k });
       });
     }

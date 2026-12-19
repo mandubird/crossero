@@ -321,9 +321,10 @@ JS = r"""
     else{pg.textContent='@media print{@page{size:A4 portrait;margin:12mm}}';}
     document.body.setAttribute('data-p',k);
     track('bschool_print',{k:k,t:S.th,d:S.len,pass:pass?1:0,named:church?1:0,n:k==='cert'?names().length:0});
-    setTimeout(function(){window.print();},50);
+    setTimeout(function(){crsPrint(function(){document.body.removeAttribute('data-p');$('bsPrintBox').innerHTML='';});},50);
   }
-  window.addEventListener('afterprint',function(){document.body.removeAttribute('data-p');$('bsPrintBox').innerHTML='';});
+  // 아이폰 사파리는 print()가 바로 돌아온다. 그 자리에서 인쇄 영역을 지우면 빈 종이가 나올 수 있어, 정리는 인쇄 뒤 화면을 다시 만질 때 한다(데스크톱은 인쇄 창이 닫힌 뒤 바로).
+  function crsPrint(td){var t=Date.now();window.print();if(Date.now()-t>400){if(td)td();return;}var t0=Date.now(),E=['pointerdown','keydown','touchstart'];var f=function(){if(Date.now()-t0<1500)return;E.forEach(function(e){window.removeEventListener(e,f,true);});if(td)td();};E.forEach(function(e){window.addEventListener(e,f,true);});}
   $('bsCopy').onclick=function(){
     var tb=document.querySelectorAll('.bs-tb[data-t="'+S.th+'"][data-len="'+S.len+'"]'),out=['['+S.prog+' 진행표 · 주제: '+th().title+']'];
     [].forEach.call(tb,function(t){out.push('');out.push('■ '+t.caption.textContent.split(' · ')[0]);[].forEach.call(t.tBodies[0].rows,function(r){out.push(r.cells[0].textContent+' '+r.cells[1].innerText.replace(/\n/g,' · ')+' ('+r.cells[2].textContent+')');});});

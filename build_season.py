@@ -108,9 +108,10 @@ JS = r"""
         c.querySelector('.pt').textContent=d.text; c.querySelector('.pr').textContent=d.ref; box.appendChild(c); });
       document.body.classList.add('printall');
       if(window.crsTrack)window.crsTrack('season_print_all',{season:window.__SEASON,count:D.length});
-      window.print();
+      crsPrint(function(){ document.body.classList.remove('printall'); });
     });
-    window.addEventListener('afterprint',function(){ document.body.classList.remove('printall'); });
+    // 아이폰 사파리는 print()가 바로 돌아온다. 그 자리에서 인쇄 영역을 지우면 빈 종이가 나올 수 있어, 정리는 인쇄 뒤 화면을 다시 만질 때 한다(데스크톱은 인쇄 창이 닫힌 뒤 바로).
+    function crsPrint(td){var t=Date.now();window.print();if(Date.now()-t>400){if(td)td();return;}var t0=Date.now(),E=['pointerdown','keydown','touchstart'];var f=function(){if(Date.now()-t0<1500)return;E.forEach(function(e){window.removeEventListener(e,f,true);});if(td)td();};E.forEach(function(e){window.addEventListener(e,f,true);});}
   }
 })();
 """

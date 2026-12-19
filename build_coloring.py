@@ -206,7 +206,7 @@ JS = r"""
   // 그래서 인쇄할 쪽을 이 페이지 안 #cbPrint에 넣고, 인쇄할 때만 나머지를 숨긴다.
   var PCSS='@media screen{#cbPrint{display:none!important}}'+
     '@media print{@page{size:A4 portrait;margin:0}html.cbp,html.cbp body{margin:0!important;padding:0!important;background:#fff!important;min-width:0!important}'+
-    'html.cbp body>*:not(#cbPrint){display:none!important}html.cbp #cbPrint{display:block!important}}'+
+    'html.cbp body>*:not(#cbPrint){display:none!important}html.cbp #cbPrint{display:block!important}html.cbp #cbPrint,html.cbp #cbPrint *{visibility:visible!important}}'+
     '#cbPrint{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#222;background:#fff}'+
     GCSS.replace(/(^|\})([^{}@]+)\{/g,function(m,a,sel){return a+sel.split(',').map(function(x){return '#cbPrint '+x.trim();}).join(',')+'{';});
   function printJob(pages,title){
