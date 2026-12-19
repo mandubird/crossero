@@ -1,3 +1,10 @@
+## 2026-12-19 공개 auth.js에서 구매자 이름 제거 (main)
+- 왜: auth.js는 crossero.com/auth.js로 누구나 열 수 있는 공개 파일인데, 발송 메모에 구매자 실명이 적혀 있었음(만두 "이름정리부터").
+- 한 것: 발송 메모를 `// [발송] 날짜`만 남김, 코드↔이름 기록은 비공개 mandu-plans/tools/passes/issued.txt로 옮김. CLAUDE.md·DEVLOG의 실명도 뺌. 코드 자체·검증 방식은 그대로(이용자 영향 없음).
+- 한계: GitHub 옛 커밋에는 이름이 남아 있음(기록 지우기는 하지 않음).
+- CLAUDE.md에 S1 코드 만드는 방법 추가: 12-15 올인원 판매 때 미리 만든 S1 코드가 없어서 ChatGPT가 새로 만들었음. S1은 미리 만들면 공개 JS에서 바로 쓸 수 있으므로 팔 때마다 만든다.
+- 다음: 코드 확인을 Supabase(crossero 프로젝트)로 옮기는 작업(만두 "순차적으로").
+
 ## 2026-12-19 남아 있던 절기팩 옛 가격(5,000원) 표기 정정 (main)
 - 왜: 12-15 가격 개편(절기팩 5,900원) 뒤에도 전단지 잠금 안내와 교사 허브 NEW 띠에 '5,000원'이 남아 있었음(Claude 점검 중 발견).
 - 바꾼 파일: build_flyer.py, flyer/index.html, site_chrome.py(NEW_TEACH), teachers/index.html.
@@ -9,7 +16,7 @@
 - 절기팩 5,900원에는 교회 맞춤 제작 6가지(부서·반, 약속·아이 이름, 2027 출석판, 칭찬판 10·30칸, 최대 60명 일괄 생성, 십자가로세로 표시 숨기기)와 기존 절기 자료를 포함한다.
 - 올인원 6,900원은 절기팩 전체와 부활절 어린양 스티커팩 PDF·PNG를 포함한다. 기본 절기팩에는 스티커팩을 무료 증정하지 않는다. 스티커팩 단독은 2,900원.
 - 기본 어린양 칭찬 스티커 12종과 칭찬판 20칸 빈 판 무료 정책은 유지한다(유료 부활절 스티커팩과 구분).
-- 염세은님은 기존 S1 + E1 코드 쌍으로 올인원 혜택을 특별 제공. S1 발급 주석을 발송 완료로 정리하고, E1 비공개 발급 기록을 올인원 제공으로 명확히 함. E1은 keys.json에 실제 활성 상태인지 암호화 키 해제로 확인.
+- 2026-12-15 올인원 구매자 1명은 기존 S1 + E1 코드 쌍으로 올인원 혜택을 특별 제공. S1 발급 주석을 발송 완료로 정리하고, E1 비공개 발급 기록을 올인원 제공으로 명확히 함. E1은 keys.json에 실제 활성 상태인지 암호화 키 해제로 확인.
 - 바꾼 파일: build_church_pack.py, church-pack/index.html, support.html, build_stickers_easter.py, teachers/stickers/easter/index.html, teachers/stickers/index.html, auth.js, CLAUDE.md; 비공개 mandu-plans/tools/easter-pack/codes.txt.
 - 기존 HTML/CSS와 S1/E1 코드 형식은 유지. S1 코드가 공개 auth.js에 노출되는 기존 보안 한계는 해결하지 않았으며, 서버 측 인증으로 이전할 별도 과제로 기록.
 - 구글 신청서는 만두가 직접 수정 예정이며 GitHub에서는 변경하지 않음.

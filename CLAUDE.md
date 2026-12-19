@@ -4,9 +4,11 @@
 - **교사용 올인원 패키지: 6,900원**. 교회 절기팩 전체 + 부활절 어린양 스티커팩(PDF 40mm·22mm, 투명 PNG 24장). 발급은 S1 + E1 두 코드를 함께 보낸다.
 - **부활절 어린양 스티커팩 단독: 2,900원**. E1 코드 하나로 파일을 연다. 절기팩 5,900원에는 포함되지 않는다. 올인원 6,900원에만 포함된다.
 - **기본 어린양 칭찬 스티커 12종 PDF·PNG와 칭찬판 20칸 빈 판은 계속 무료**. 유료 부활절 어린양 스티커팩과 다른 상품이다.
-- 염세은님 특별 제공: 기존 발급 S1 코드와 E1 코드를 교사용 올인원 혜택으로 제공. E1은 비공개 저장소 `mandu-plans/tools/easter-pack/codes.txt`에서 권한 등록 메모 완료, 공개 저장소 `teachers/stickers/easter/f/keys.json`에서도 실제 코드로 파일 키를 해제할 수 있음을 확인함.
+- 2026-12-15 올인원 첫 구매 1건: 기존 발급 S1 코드와 E1 코드를 교사용 올인원 혜택으로 제공. E1은 비공개 저장소 `mandu-plans/tools/easter-pack/codes.txt`에서 권한 등록 메모 완료, 공개 저장소 `teachers/stickers/easter/f/keys.json`에서도 실제 코드로 파일 키를 해제할 수 있음을 확인함.
 - **보안 주의**: S1 코드는 `auth.js`의 공개 클라이언트 JS에 존재해 소스 열람자가 볼 수 있다. 이번 수정은 기존 코드 형식과 검증 흐름을 유지했으며, 공개 인증 방식을 안전하다고 표현하지 않는다. 후속 보안 작업은 Supabase 등 서버 측 비공개 인증으로 이전하는 별도 작업으로 진행한다.
 - 2026-12-15 가격·상품 안내를 바꿀 때는 `build_church_pack.py`, `church-pack/index.html`, `support.html`, `build_stickers_easter.py`, `teachers/stickers/easter/index.html`, `teachers/stickers/index.html`를 함께 확인한다. 디자인·CSS·기존 코드 포맷을 유지하고, 소스 생성기와 생성된 HTML을 함께 갱신한다.
+- **이용권 발송 메모에 이름 금지(2026-12-19)**: auth.js는 공개 JS(crossero.com/auth.js)라서 `// [발송] 날짜`만 적는다. 받은 사람 이름·이메일은 비공개 `mandu-plans/tools/passes/issued.txt`에만 적는다. DEVLOG·CLAUDE.md에도 구매자 실명을 쓰지 않는다.
+- **S1(절기팩·올인원) 코드는 미리 만들어 두지 않는다** — 미리 적으면 공개 JS에서 바로 쓸 수 있게 되기 때문. 팔 때마다 새로 만든다: `python3 -c "import secrets;print('CRS-S1-'+''.join(secrets.choice('ABCDEFGHJKMNPQRSTUVWXYZ23456789') for _ in range(4)))"` → auth.js ISSUED_LONG_CODES에 `"코드": "발급일", // [발송] 날짜` 한 줄 → main 푸시 → 배포 뒤 메일 발송 → issued.txt에 이름 기록. 올인원이면 E1도 함께(위 스티커팩 항목).
 - 구글 신청서는 만두가 직접 수정한다. GitHub 작업에서 구글 신청서를 수정했다고 가정하지 않는다.
 
 # 십자가로세로 (crossero.com) 작업 메모
