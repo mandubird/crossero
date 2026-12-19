@@ -90,7 +90,7 @@ window.addEventListener('DOMContentLoaded', updatePremiumUI);
 const VALID_CODES_D1 = [
   "CRS-D1-X3G6",  // [발송] 2026-09-03
   "CRS-D1-FHVX",  // [발송] 2026-10-30
-  "CRS-D1-6KST",  // [발송] 2026-12-19 (운영자 테스트)
+  "CRS-D1-6KST",
   "CRS-D1-9SGZ",
   "CRS-D1-Q6SF",
   "CRS-D1-GN6R",
