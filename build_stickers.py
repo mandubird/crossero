@@ -8,7 +8,7 @@
 - 만드는 파일: images/stickers/png/*.png(투명 1000px), png-notext/*.png, teachers/stickers/*.pdf, teachers/stickers/lamb-stickers-png.zip
 - 칭찬판·출석판은 페이지에서 이름을 넣어 바로 인쇄(SVG). 이름은 이 기기 localStorage(crs_stk_v1)에만 저장.
   무료: 칭찬판 20칸, 교회 이름만 넣어 인쇄, 아래 표시 있음.
-  이용권(auth.js checkAuthStatus): 부서·반·약속·아이 이름 넣기, 10칸·30칸·2027 출석판, 반 명단 전체 한 번에, 아래 표시 숨기기.
+  절기팩·올인원(S1 코드, auth.js checkAuthStatus의 code가 CRS-S1-) 전용(2026-12-19부터, 1일·7일·1개월 이용권 제외): 부서·반·약속·아이 이름 넣기, 10칸·30칸·2027 출석판, 반 명단 전체 한 번에, 아래 표시 숨기기.
   (2026-12-13 유료화 강화: 빈 10·30칸·출석판 PDF는 무료 내려받기에서 뺌)
 """
 import base64
@@ -298,7 +298,7 @@ JS = r"""
   var KEY='crs_stk_v1';
   function $(i){return document.getElementById(i);}
   function track(n,p){if(window.crsTrack)window.crsTrack(n,p||{});}
-  var pass=false;try{pass=!!(typeof checkAuthStatus==='function'&&checkAuthStatus());}catch(e){}
+  var pass=false;try{var _u=(typeof checkAuthStatus==='function')&&checkAuthStatus();pass=!!(_u&&/^CRS-(S1|H6|Y1)-/i.test(_u.code||''));}catch(e){}  // 2026-12-19: 절기팩·올인원(S1)과 6개월·1년 이용권만, 1일·7일·1개월 이용권으로는 안 열림
   var FREE={p20:1};
   function locked(){return !pass&&!FREE[S.b];}
   var S={b:'p20',names:'',cls:'',goal:'',brand:true};
@@ -322,8 +322,8 @@ JS = r"""
   function scale(){var st=$('stStage'),pp=$('stPaper');pp.style.transform='none';var w=st.clientWidth-24,k=Math.min(1,w/794);pp.style.transform='scale('+k+')';st.style.height=(1123*k+24)+'px';}
   function render(){
     var n=names(),lk=locked(),bd=board(n[0]||'');if(lk)mark(bd);$('stPaper').innerHTML='';$('stPaper').appendChild(bd);scale();
-    $('stPrint').textContent=lk?'🔒 이용권으로 인쇄':'🖨️ 인쇄하기';
-    $('stCount').textContent=pass?(n.length>1?n.length+'장 한꺼번에 인쇄돼요':''):(lk?'이 판은 이용권으로 인쇄해요. 아래 미리보기는 볼 수 있어요.':'무료: 교회 이름만 넣은 칭찬판이 인쇄돼요');
+    $('stPrint').textContent=lk?'🔒 절기팩으로 인쇄':'🖨️ 인쇄하기';
+    $('stCount').textContent=pass?(n.length>1?n.length+'장 한꺼번에 인쇄돼요':''):(lk?'이 판은 교회 절기팩으로 인쇄해요. 아래 미리보기는 볼 수 있어요.':'무료: 교회 이름만 넣은 칭찬판이 인쇄돼요');
     [].forEach.call(document.querySelectorAll('[data-b]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-b')===S.b?'true':'false');});
     $('stGoalWrap').style.display='contents';
   }
@@ -347,7 +347,7 @@ JS = r"""
   $('stNames').value=S.names;$('stNames').addEventListener('input',function(){S.names=this.value.slice(0,3000);render();save();});
   $('stClear').onclick=function(){S.names='';$('stNames').value='';render();save();};
   if(pass)[].forEach.call(document.querySelectorAll('.st-seg .lk'),function(b){b.classList.remove('lk');});
-  if(!pass){[].forEach.call(document.querySelectorAll('#stPaidFields input,#stPaidFields textarea'),function(x){x.disabled=true;x.placeholder='이용권이 있으면 쓸 수 있어요';});}else{[].forEach.call(document.querySelectorAll('.st-pl'),function(x){x.hidden=true;});}
+  if(!pass){[].forEach.call(document.querySelectorAll('#stPaidFields input,#stPaidFields textarea'),function(x){x.disabled=true;x.placeholder='교회 절기팩이 있으면 쓸 수 있어요';});}else{[].forEach.call(document.querySelectorAll('.st-pl'),function(x){x.hidden=true;});}
   $('stPassOn').hidden=!pass;$('stLock').style.display=pass?'none':'';$('stBrand').checked=!S.brand;
   $('stBrand').onchange=function(){S.brand=!this.checked;render();save();};
   window.addEventListener('resize',scale);
@@ -368,15 +368,15 @@ USES = [  # (스티커 번호, 언제)
 def page():
     title = "주일학교 칭찬 스티커 무료 인쇄 | 어린양 칭찬 스티커 12종 · 칭찬판 · 2027 출석판 | 십자가로세로"
     desc = ("교회학교 선생님이 매주 쓰는 어린양 칭찬 스티커 12종(칭찬·기도·말씀·참여·사랑·출석). A4 스티커 용지 PDF, 투명 PNG, "
-            "칭찬판 20칸(교회 이름)도 무료. 아이 이름 넣기와 2027 출석판은 이용권으로.")
+            "칭찬판 20칸(교회 이름)도 무료. 아이 이름 넣기와 2027 출석판은 교회 절기팩으로.")
     faq = [
         ("스티커는 어떤 종이에 인쇄하나요?", "문구점이나 온라인에서 파는 A4 전지 스티커 라벨지(한 장이 통째로 스티커인 종이)에 인쇄한 뒤 점선을 따라 가위로 오리면 돼요. 일반 종이에 인쇄해 풀로 붙여도 됩니다. 40mm 원형 펀치가 있으면 더 빨라요."),
         ("인쇄하면 크기가 달라져요.", "인쇄 창에서 배율을 ‘실제 크기’ 또는 100%로 고르세요. ‘페이지에 맞춤’으로 인쇄하면 스티커가 칭찬판 칸보다 작게 나와요."),
         ("22mm 스티커는 무엇에 쓰나요?", "칭찬판과 출석판의 동그란 칸(지름 22~26mm)에 꼭 맞는 크기예요. 40mm는 아이 옷·공책에 붙여 주는 큰 칭찬 스티커예요."),
         ("무료로 써도 되나요?", "교회·교회학교·가정에서 아이들을 칭찬하는 데는 자유롭게 인쇄해 쓰셔도 돼요. 스티커 파일을 판매하거나 다른 사이트에 다시 올리는 것은 하지 말아 주세요."),
         ("아이 이름을 넣어도 괜찮나요?", "이름은 지금 쓰는 기기의 브라우저에만 저장되고 서버로 보내지 않아요. 다 쓴 뒤에는 ‘이름 지우기’를 누르세요."),
-        ("반 아이들 이름을 한 번에 넣어 인쇄할 수 있나요?", "이용권이 있으면 부서·반·약속·아이 이름을 넣고 2027 출석판과 칭찬판 10칸·30칸을 만들 수 있어요. 반 명단 전체(최대 60장)도 한 번에 인쇄하고 아래 표시를 숨길 수 있어요. 24시간 이용권(1,000원) 또는 교회 절기팩(5,900원)으로 이용할 수 있고, 부활절 스티커팩까지 원하면 교사용 올인원(6,900원)을 선택하세요. 이용권이 없으면 칭찬판 20칸에 교회 이름만 넣어 무료로 인쇄할 수 있어요."),
-        ("2027 출석판은 무료인가요?", "2027 출석판과 칭찬판 10칸·30칸은 이용권 기능이에요. 이용권 없이도 판을 고르고 이름을 넣어 미리보기는 볼 수 있어요."),
+        ("반 아이들 이름을 한 번에 넣어 인쇄할 수 있나요?", "교회 절기팩(5,900원)이 있으면 부서·반·약속·아이 이름을 넣고 2027 출석판과 칭찬판 10칸·30칸을 만들 수 있어요. 반 명단 전체(최대 60장)도 한 번에 인쇄하고 아래 표시를 숨길 수 있어요. 부활절 스티커팩과 성경 색칠북까지 원하면 교사용 올인원(8,900원)을 선택하세요. 6개월·1년 이용권으로도 열리고, 1일·7일·1개월 이용권으로는 열리지 않아요. 절기팩이 없으면 칭찬판 20칸에 교회 이름만 넣어 무료로 인쇄할 수 있어요."),
+        ("2027 출석판은 무료인가요?", "2027 출석판과 칭찬판 10칸·30칸은 교회 절기팩 기능이에요. 절기팩 없이도 판을 고르고 이름을 넣어 미리보기는 볼 수 있어요."),
         ("추수감사주일 날짜가 우리 교회와 달라요.", "출석판의 추수감사(11월 셋째 주일)는 많이 쓰는 날을 표시한 거예요. 교회마다 다르니 필요하면 손으로 고쳐 쓰세요. 설날(2월 7일)과 부활절(3월 28일)은 2027년 달력 기준이에요."),
     ]
     ld = br.jsonld(
@@ -400,12 +400,12 @@ def page():
           ("🐑", "칭찬판 20칸 (빈 판)", "이름 없이 바로 인쇄", "praise-board-20.pdf")]
     dlh = '<div class="st-dl">' + "".join(
         f'<a href="{PATH}{fn}" download data-dl="{fn}"><i>{i}</i><span style="color:inherit;font-size:inherit"><b>{esc(n)}</b><span>{esc(d)}</span></span></a>' for i, n, d, fn in dl) + "</div>"
-    dlh += '<p class="st-tip" style="margin-top:4px">📅 <b>2027 출석판</b>과 칭찬판 10칸·30칸은 <a href="#make">아래</a>에서 이름을 넣어 만들어요(이용권).</p>'
+    dlh += '<p class="st-tip" style="margin-top:4px">📅 <b>2027 출석판</b>과 칭찬판 10칸·30칸은 <a href="#make">아래</a>에서 이름을 넣어 만들어요(교회 절기팩).</p>'
     uses = "".join(f'<li><img src="/images/stickers/png/{n:02d}-{D.STICKERS[n - 1][3]}_t.png" alt="" width="34" height="34">{u}</li>' for n, u in USES)
     tpls = {"p10": praise_board(10), "p20": praise_board(20), "p30": praise_board(30), "a27": attend_board(2027)}
     tplh = "".join(f'<template id="tpl-{k}">{v}</template>' for k, v in tpls.items())
     rel = [("🐣", "부활절 어린양 스티커 12종", "종려주일·고난주간·부활절용 · A4 인쇄 파일 2,900원", "/teachers/stickers/easter/"),
-           ("📅", "성탄~설 교회 절기팩", "출석판·칭찬판 맞춤 제작과 절기 자료 · 5,900원 / 스티커 포함 올인원 6,900원", "/church-pack/"),
+           ("📅", "성탄~설 교회 절기팩", "출석판·칭찬판 맞춤 제작과 절기 자료 · 5,900원 / 스티커·색칠북 포함 올인원 8,900원", "/church-pack/"),
            ("🧩", "주일학교 성경 퍼즐", "다 풀면 ‘성경 퍼즐 완성!’ 스티커", "/teachers/sunday-school-puzzles.html"),
            ("⛺", "겨울성경학교 진행 꾸러미", "진행표·공과·퀴즈·수료증", "/teachers/bible-school/"),
            ("🧠", "성경 암송 챌린지", "외우면 ‘말씀을 배웠어요’ 스티커", "/memorize/"),
@@ -432,16 +432,16 @@ def page():
 <div class="st-form">
 <label for="cn">교회 이름 (선택)</label><input id="cn" type="text" maxlength="30" placeholder="예: 은혜교회" autocomplete="off">
 <div id="stPaidFields">
-<label for="stCls">부서·반 <span class="st-pl">🔒 이용권</span></label><input id="stCls" type="text" maxlength="14" placeholder="예: 유년부 사랑반" autocomplete="off">
-<span id="stGoalWrap" style="display:contents"><label for="stGoal">다 모으면 (약속·선물) <span class="st-pl">🔒 이용권</span></label><input id="stGoal" type="text" maxlength="22" placeholder="예: 선생님과 떡볶이 파티" autocomplete="off"></span>
-<label for="stNames">아이 이름 (한 줄에 한 명, 비워 두면 빈 판) <span class="st-pl">🔒 이용권</span></label><textarea id="stNames" placeholder="김하늘&#10;이바다&#10;박온유"></textarea>
+<label for="stCls">부서·반 <span class="st-pl">🔒 절기팩</span></label><input id="stCls" type="text" maxlength="14" placeholder="예: 유년부 사랑반" autocomplete="off">
+<span id="stGoalWrap" style="display:contents"><label for="stGoal">다 모으면 (약속·선물) <span class="st-pl">🔒 절기팩</span></label><input id="stGoal" type="text" maxlength="22" placeholder="예: 선생님과 떡볶이 파티" autocomplete="off"></span>
+<label for="stNames">아이 이름 (한 줄에 한 명, 비워 두면 빈 판) <span class="st-pl">🔒 절기팩</span></label><textarea id="stNames" placeholder="김하늘&#10;이바다&#10;박온유"></textarea>
 <p class="r-note" style="margin:4px 0 0">이름은 이 기기의 브라우저에만 저장되고 어디에도 보내지 않아요. <button type="button" id="stClear" style="border:0;background:none;color:#0b5cad;text-decoration:underline;font-size:13.5px;cursor:pointer;padding:0">이름 지우기</button></p>
 </div>
 <div id="stPassOn" hidden><label style="font-weight:400"><input type="checkbox" id="stBrand"> 아래쪽 ‘십자가로세로’ 표시 숨기기</label></div>
-<div class="st-lock" id="stLock">🆓 <b>칭찬판 20칸</b>은 교회 이름만 넣어 무료로 인쇄돼요.<br>🔒 <b>이용권</b>이 있으면 1월 새 반 준비가 한 번에 끝나요.
+<div class="st-lock" id="stLock">🆓 <b>칭찬판 20칸</b>은 교회 이름만 넣어 무료로 인쇄돼요.<br>🔒 <b>교회 절기팩</b>이 있으면 1월 새 반 준비가 한 번에 끝나요.
 <ul><li>부서·반, 약속, <b>아이 이름</b> 넣기</li><li><b>2027 출석판</b>과 칭찬판 10칸·30칸</li><li>반 명단 전체를 <b>한 번에</b> (최대 60장)</li><li>아래 ‘십자가로세로’ 표시 숨기기</li></ul>
-<div class="st-buy"><a class="b1" href="/support.html#pass" data-ga="stk_buy" data-ga-label="pass">24시간 이용권 1,000원</a><a class="b2" href="/church-pack/" data-ga="stk_buy" data-ga-label="church_pack">교회 절기팩 5,900원</a><a class="b3" href="/support.html#code-section">코드가 있어요</a></div>
-<p style="margin:6px 0 0;font-size:13px;color:#556">24시간 이용권이면 반 명단 출석판·칭찬판을 그날 다 뽑을 수 있어요. 절기팩은 2월 8일까지 무제한이에요. 부활절 스티커팩은 별도 2,900원이며, 교사용 올인원 6,900원에 포함돼요.</p></div>
+<div class="st-buy"><a class="b2" href="/church-pack/" data-ga="stk_buy" data-ga-label="church_pack">교회 절기팩 5,900원</a><a class="b1" href="/church-pack/#buy" data-ga="stk_buy" data-ga-label="allinone">교사용 올인원 8,900원</a><a class="b3" href="/support.html#code-section">코드가 있어요</a></div>
+<p style="margin:6px 0 0;font-size:13px;color:#556">절기팩은 2월 8일까지 무제한이에요. 1일·7일·1개월 이용권으로는 열리지 않아요. 교사용 올인원 8,900원에는 부활절 스티커팩과 <a href="/teachers/coloring/">성경 색칠북 32장</a>도 들어 있어요.</p></div>
 </div>
 <div class="st-tools"><button type="button" class="main" id="stPrint">🖨️ 인쇄하기</button><span id="stCount" style="align-self:center;font-size:14px;color:#556"></span></div>
 <div id="stStage"><div id="stPaper"></div></div>
