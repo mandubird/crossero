@@ -3406,6 +3406,42 @@
   </url>
   <!-- GREETINGS-END -->
 
+  <!-- CHURCHPACK-START -->
+  <url>
+    <loc>https://crossero.com/church-pack/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- CHURCHPACK-END -->
+
+  <!-- EASTER-STK-START -->
+  <url>
+    <loc>https://crossero.com/teachers/stickers/easter/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- EASTER-STK-END -->
+
+  <!-- STICKERS-START -->
+  <url>
+    <loc>https://crossero.com/teachers/stickers/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- STICKERS-END -->
+
+  <!-- COLORING-START -->
+  <url>
+    <loc>https://crossero.com/teachers/coloring/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- COLORING-END -->
+
   <!-- TEACH-START -->
   <url>
     <loc>https://crossero.com/teachers/</loc>
@@ -3453,40 +3489,4 @@
     <priority>0.8</priority>
   </url>
   <!-- TODAY-END -->
-
-  <!-- CHURCHPACK-START -->
-  <url>
-    <loc>https://crossero.com/church-pack/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <!-- CHURCHPACK-END -->
-
-  <!-- EASTER-STK-START -->
-  <url>
-    <loc>https://crossero.com/teachers/stickers/easter/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <!-- EASTER-STK-END -->
-
-  <!-- STICKERS-START -->
-  <url>
-    <loc>https://crossero.com/teachers/stickers/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- STICKERS-END -->
-
-  <!-- COLORING-START -->
-  <url>
-    <loc>https://crossero.com/teachers/coloring/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- COLORING-END -->
 </urlset>
