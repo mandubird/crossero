@@ -324,8 +324,7 @@ body:not(.has-pass).has-name .cn-lock{display:block}
   var K='crs_coloring_code', key=null, keys=null, F='/teachers/coloring/f/';
   var inp=document.getElementById('cbCode'), msg=document.getElementById('cbMsg'), go=document.getElementById('cbGo'), all=document.getElementById('cbAll'), note=document.getElementById('cbNote');
   function say(t,c){msg.textContent=t;msg.className='cb-msg'+(c?' '+c:'');}
-  var GCSS='@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#222}'+
-   '.pg{width:210mm;height:297mm;box-sizing:border-box;page-break-after:always;break-after:page;overflow:hidden}.pg:last-child{page-break-after:auto;break-after:auto}'+
+  var GCSS='.pg{width:210mm;height:296mm;box-sizing:border-box;page-break-after:always;break-after:page;overflow:hidden}.pg:last-child{page-break-after:auto;break-after:auto}'+
    '.pg img{display:block;width:210mm;height:297mm;object-fit:contain}'+
    '.gd{padding:15mm 16mm 10mm;font-size:12.6pt;line-height:1.62;word-break:keep-all}.gd .hd{display:flex;align-items:baseline;gap:8px;border-bottom:2.5px solid #4a2a1f;padding-bottom:6px;margin-bottom:10px}'+
    '.gd .no{background:#4a2a1f;color:#fff;border-radius:999px;padding:1px 10px;font-weight:800;font-size:11pt}.gd h1{font-size:21pt;margin:0}.gd .sub{color:#6b5a4e;font-size:11pt;margin-left:auto}'+
@@ -350,13 +349,29 @@ body:not(.has-pass).has-name .cn-lock{display:block}
       (g.note?'<div class="nt">교사 참고 · '+esc(g.note)+'</div>':'')+
       '<div class="ft">십자가로세로 성경 핵심 사건 색칠북 · crossero.com</div></div>';
   }
+  // 휴대폰(특히 아이폰 사파리)은 숨긴 iframe의 print()를 무시하고 바깥 페이지 전체를 인쇄한다.
+  // 그래서 인쇄할 쪽을 이 페이지 안 #cbPrint에 넣고, 인쇄할 때만 나머지를 숨긴다.
+  var PCSS='@media screen{#cbPrint{display:none!important}}'+
+    '@media print{@page{size:A4 portrait;margin:0}html.cbp,html.cbp body{margin:0!important;padding:0!important;background:#fff!important;min-width:0!important}'+
+    'html.cbp body>*:not(#cbPrint){display:none!important}html.cbp #cbPrint{display:block!important}}'+
+    '#cbPrint{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#222;background:#fff}'+
+    GCSS.replace(/(^|\})([^{}@]+)\{/g,function(m,a,sel){return a+sel.split(',').map(function(x){return '#cbPrint '+x.trim();}).join(',')+'{';});
   function printJob(pages,title){
-    var f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
-    var d=f.contentWindow.document;
-    var html=pages.map(function(p){return p.img?'<div class="pg"><img src="'+p.img+'"></div>':guideHTML(p.guide);}).join('');
-    d.open(); d.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(title)+'<\/title><style>'+GCSS+'<\/style><\/head><bo'+'dy>'+html+'<\/bo'+'dy><\/html>'); d.close();
-    var ims=[].slice.call(d.images), left=ims.length;
-    function go(){ setTimeout(function(){ f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function(){f.remove();},60000); },250); }
+    var st=document.getElementById('cbPrintCss');
+    if(!st){ st=document.createElement('style'); st.id='cbPrintCss'; st.textContent=PCSS; document.head.appendChild(st); }
+    var box=document.getElementById('cbPrint');
+    if(!box){ box=document.createElement('div'); box.id='cbPrint'; box.setAttribute('aria-hidden','true'); document.body.appendChild(box); }
+    box.innerHTML=pages.map(function(p){return p.img?'<div class="pg"><img src="'+p.img+'" alt=""></div>':guideHTML(p.guide);}).join('');
+    var ims=[].slice.call(box.querySelectorAll('img')), left=ims.length, done=false, oldT=document.title;
+    document.documentElement.classList.add('cbp'); void box.offsetHeight;
+    function go(){ if(done) return; done=true; setTimeout(function(){
+      document.title=title;
+      // 아이폰은 print()가 바로 돌아오고 afterprint도 일찍 올 수 있어, 인쇄 화면이 다 만들어지기 전에 되돌리면 페이지 전체가 인쇄된다.
+      // 그래서 인쇄 뒤 사용자가 페이지를 다시 만질 때(1.5초 이후) 되돌린다. 화면 표시에는 영향 없음(@media print 안의 규칙).
+      var t0=Date.now(), end=function(){ if(Date.now()-t0<1500) return; document.documentElement.classList.remove('cbp'); document.title=oldT; ['pointerdown','keydown','touchstart'].forEach(function(ev){window.removeEventListener(ev,end,true);}); };
+      ['pointerdown','keydown','touchstart'].forEach(function(ev){window.addEventListener(ev,end,true);});
+      setTimeout(function(){ window.print(); },150);
+    },200); }
     if(!left) go(); else ims.forEach(function(im){ if(im.complete){ if(--left===0) go(); } else im.onload=im.onerror=function(){ if(--left===0) go(); }; });
   }
   function withGuide(){ var c=document.getElementById('cbWithGuide'); return !c||c.checked; }
