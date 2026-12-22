@@ -11,6 +11,7 @@ from build_dictionary import esc, head, FOOTER, SITE, ROOT
 from build_christmas import CSS as CX_CSS
 from verse_lib import KO_BOOKS, load_text
 from newyear_service_data import ITEMS, GROUPS, KIND_NAME
+OG_IMG = SITE + "/images/og/newyear-service.png"  # 공유 미리보기(gen_og_newyear.py, 2026-12-23)
 
 OUT = os.path.join(ROOT, "newyear")
 BY = {x["slug"]: x for x in ITEMS}
@@ -85,7 +86,7 @@ def render_hub():
                 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "송구영신·신년 예배", "item": SITE + path}]},
                 faq_ld(HUB_FAQ))
-    out = [head(title, desc, path, ld).replace("</head>", CSS + "\n</head>", 1), '<main class="wrap">']
+    out = [head(title, desc, path, ld, image=OG_IMG).replace("</head>", CSS + "\n</head>", 1), '<main class="wrap">']
     out.append('<div class="crumb"><a href="/">홈</a> › 송구영신·신년 예배</div>')
     out.append('<h1>🎆 송구영신·신년 예배 순서와 대본</h1><div class="sub">12월 31일 밤부터 새해 첫 주일까지 바로 쓰는 자료</div>')
     out.append('<div class="summary">송구영신예배와 신년감사예배, 가정 신년예배의 순서 예시를 시간표로 정리하고, 예배 안에서 함께 읽을 성경 낭독 대본, 인도자와 회중이 주고받는 고백문, 3~4분 스킷 대본을 모았습니다. 모두 교회 사정에 맞게 고쳐서 무료로 인쇄해 쓰실 수 있습니다.</div>')
@@ -121,7 +122,7 @@ def render_item(x, text, bidx):
                     {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "송구영신·신년 예배", "item": SITE + "/newyear/"},
                     {"@type": "ListItem", "position": 3, "name": x["title"], "item": SITE + path}]},
                 faq_ld(faq))
-    out = [head(title, desc, path, ld).replace("</head>", CSS + "\n</head>", 1), '<main class="wrap">']
+    out = [head(title, desc, path, ld, image=OG_IMG).replace("</head>", CSS + "\n</head>", 1), '<main class="wrap">']
     out.append(f'<div class="crumb"><a href="/">홈</a> › <a href="/newyear/">송구영신·신년 예배</a> › {esc(x["title"])}</div>')
     icon = {"order": "🕛", "reading": "📖", "confess": "🙏", "skit": "🎭"}[k]
     out.append(f'<h1>{icon} {esc(x["title"])}</h1><div class="sub">{esc(x["sub"])}</div>')

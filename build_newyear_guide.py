@@ -115,7 +115,7 @@ def render():
         {"@type": "ListItem", "position": 4, "name": "송구영신예배 가이드", "item": SITE + PATH}]}
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n'
                  for x in (article_ld, howto_ld, faq_ld, crumb_ld))
-    h = head(TITLE, DESC, PATH, ld).replace(NAV, NAV.replace(" nav-active", ""))
+    h = head(TITLE, DESC, PATH, ld, image=SITE + "/images/og/newyear-guide.png").replace(NAV, NAV.replace(" nav-active", ""))
     h = h.replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
 
     need = table(["참석 인원", "준비할 카드(약 1.2배)", "A4 8장씩 인쇄 시"],

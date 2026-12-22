@@ -641,7 +641,7 @@
   <!-- CDOWN-START -->
   <url>
     <loc>https://crossero.com/verse/new-year/countdown/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -650,7 +650,7 @@
   <!-- NYGUIDE-START -->
   <url>
     <loc>https://crossero.com/verse/new-year/guide/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -884,7 +884,7 @@
   <!-- SEASON-START -->
   <url>
     <loc>https://crossero.com/verse/new-year/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3193,7 +3193,7 @@
   <!-- NYSVC-START -->
   <url>
     <loc>https://crossero.com/newyear/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

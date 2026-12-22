@@ -89,7 +89,7 @@ def render():
     app_ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "송구영신 카운트다운", "url": SITE + PATH, "applicationCategory": "LifestyleApplication",
               "inLanguage": "ko", "operatingSystem": "Web", "description": DESC, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (app_ld, faq_ld))
-    h = head(TITLE, DESC, PATH, ld).replace(NAV, NAV.replace(" nav-active", "")).replace('og:type" content="article"', 'og:type" content="website"')
+    h = head(TITLE, DESC, PATH, ld, image=bd.SITE + "/images/og/newyear-countdown.png").replace(NAV, NAV.replace(" nav-active", "")).replace('og:type" content="article"', 'og:type" content="website"')
     h = h.replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
     faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)
     body = f"""<main>

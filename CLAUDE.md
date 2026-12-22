@@ -107,6 +107,7 @@
 ## 송구영신·신년 예배 자료 (/newyear/)
 - 생성: `python3 build_newyear_service.py && python3 site_chrome.py`. 내용은 newyear_service_data.py (kind: order 예배 순서 / reading 개역한글 낭독 / confess 고백문 / skit 스킷, 상상 대사는 True 표시 → ✱).
 - 성탄 성극(/christmas/, build_christmas.py, build_dictionary.py가 생성)과 같은 형식과 CSS를 씀. 찬송 번호는 확인한 것만 적기.
+- 공유 이미지: `OG_FONT_DIR=<Pretendard 폴더> python3 gen_og_newyear.py` → images/og/newyear-guide·countdown·service.png (진행 가이드·카운트다운·/newyear/). 다음 해에는 YEAR만 바꿈.
 - 성경 지도 이미지 확대는 /map-zoom.js (img.zoomable). build_map_page.py, build_routes.py에서 불러옴.
 
 ## 성탄~설 교회 절기팩 (/church-pack/) — 2026-12-12 공개, 2026-12-15 가격·상품 정책 개편
