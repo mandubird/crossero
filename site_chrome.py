@@ -80,6 +80,9 @@ a.card:hover,.sm-card:hover,.hh-card:hover{border-color:var(--c-main)!important}
 .nav::-webkit-scrollbar{display:none}
 .nav .nav-item{flex:0 0 auto;padding:11px 15px!important;font-size:15px!important}
 @media (max-width:640px){.nav{justify-content:space-between!important;gap:0!important;padding:2px 4px!important}.nav .nav-item{padding:11px 3.5px!important;font-size:13px!important}}
+.mnav{display:none}
+@media (max-width:640px){.nav{overflow:visible!important;padding:0!important}.nav>.nav-item{display:none!important}.mnav{display:flex;position:relative;width:100%}.mn-g{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px 6px;border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:inherit;text-decoration:none!important;cursor:pointer;min-height:48px;box-sizing:border-box}.mn-g i{font-style:normal;font-size:17px;line-height:1.1}.mn-g.on{color:var(--c-main);font-weight:800;box-shadow:inset 0 -3px 0 var(--c-main)}.mn-g[aria-expanded=true]{background:var(--c-soft)}.mn-p{position:absolute;left:0;right:0;top:100%;z-index:120;display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#fff;border-bottom:1px solid var(--c-line);box-shadow:0 8px 18px rgba(0,0,0,.12)}.mn-p[hidden]{display:none}.mn-p a{padding:10px 14px;border-radius:var(--r-pill);border:1px solid var(--c-line-soft);background:var(--c-soft);color:var(--c-navy)!important;font-size:14.5px;font-weight:700;text-decoration:none!important}}
+@media print{.mnav{display:none!important}}
 .subnav{background:#fff;border-bottom:1px solid #e5e5e5}
 .subnav-in{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px;max-width:var(--w-read);margin:0 auto}
 .sn-chip{flex:0 0 auto;padding:6px 11px;border-radius:16px;border:1px solid var(--c-line-soft);background:var(--c-soft);color:#33506e!important;font-size:13px;text-decoration:none!important;white-space:nowrap}
@@ -220,9 +223,37 @@ def active_key(path):
     return None
 
 
+# 모바일 메뉴(640px 이하): 쓰는 목적에 따라 5묶음. 묶음을 누르면 아래에 그 묶음 메뉴가 펼쳐진다(2026-12-23).
+MNAV = [
+    ("🏠", "홈", ["home"], [("홈", "/")]),
+    ("📖", "말씀", ["today", "reading", "guide", "cards"], [("오늘의 말씀", "/today/"), ("말씀 뽑기", "/verse/"), ("통독", "/reading/"), ("말씀카드", "/cards/")]),
+    ("📚", "성경공부", ["dict", "map"], [("성경사전", "/dictionary/"), ("성경지도", "/dictionary/map/"), ("성경공부 가이드", "/guide/")]),
+    ("🧩", "퍼즐·퀴즈", ["puzzle", "quiz"], [("성경 퍼즐", "/list.html"), ("성경퀴즈", "/quiz/")]),
+    ("🍎", "교사", ["teacher"], [("교사허브", "/teachers/"), ("활동지 만들기", "/worksheet/"), ("교회 절기팩", "/church-pack/")]),
+]
+
+
+def mnav_html(key):
+    out = []
+    for i, (ic, t, keys, links) in enumerate(MNAV):
+        on = " on" if key in keys else ""
+        if len(links) == 1:
+            out.append(f'<a class="mn-g{on}" href="{links[0][1]}"><i>{ic}</i>{t}</a>')
+        else:
+            out.append(f'<button class="mn-g{on}" type="button" aria-expanded="false" aria-controls="mnP{i}" data-mn="{i}"><i>{ic}</i>{t}</button>')
+    panels = "".join(
+        f'<div class="mn-p" id="mnP{i}" hidden>' + "".join(f'<a href="{h}" data-ga="mnav_click" data-ga-label="{lt}">{lt}</a>' for lt, h in links) + '</div>'
+        for i, (ic, t, keys, links) in enumerate(MNAV) if len(links) > 1)
+    js = ('<script>(function(){var m=document.currentScript.parentNode,bs=m.querySelectorAll("button.mn-g");'
+          'function close(){[].forEach.call(bs,function(b){b.setAttribute("aria-expanded","false");var p=document.getElementById(b.getAttribute("aria-controls"));if(p)p.hidden=true;});}'
+          '[].forEach.call(bs,function(b){b.addEventListener("click",function(e){e.stopPropagation();var o=b.getAttribute("aria-expanded")==="true";close();if(!o){b.setAttribute("aria-expanded","true");document.getElementById(b.getAttribute("aria-controls")).hidden=false;}});});'
+          'document.addEventListener("click",function(e){if(!m.contains(e.target))close();});})();</script>')
+    return '<div class="mnav">' + "".join(out) + panels + js + '</div>'
+
+
 def nav_html(key):
     rows = [f'  <a href="{h}" class="nav-item{" nav-active" if k == key else ""}">{t}</a>' for k, t, h in NAV_ITEMS]
-    return '<nav class="nav">\n' + "\n".join(rows) + "\n</nav>"
+    return '<nav class="nav">\n' + "\n".join(rows) + "\n" + mnav_html(key) + "\n</nav>"
 
 
 def subnav_html(path, s):
