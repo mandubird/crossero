@@ -1,4 +1,6 @@
 ## 2026-12-23
+- 화면 정리(site_chrome.py): 홈·교사 허브 NEW 표시는 앞 3개만(NEW_MAX), 나머지는 '새로 나온 자료 더 보기'로 접음. 달려가노라·온쉼 홍보는 주제 맞는 쪽에만(PILGRIM_PATHS 사전·지도·성경 본문 / ONSUIM_PATHS 묵상·모임·오늘의 말씀, 약 800쪽 → 363쪽), 모바일 떠 있는 알약은 1개만, 알약이 있으면 모바일 후원 마스코트 숨김, 이용권 사용 중이면 후원 마스코트 숨김.
+- 유료 견본: 절기팩 페이지에 '무료와 절기팩, 이렇게 달라요'(실제 칭찬판 20칸 양식으로 그린 전/후 그림, gen_pack_samples.py → images/samples/board-free·pack.jpg). 후원 페이지 이용권 신청에 교회 이름 넣은 말씀카드 견본 3장(기존 images/cards/church-sample-*). data-ga cp_cmp_to_stickers, pass_sample_click, pass_sample_to_studio.
 - 송구영신 보완: 새해 말씀뽑기에 '2027 성경 통독표' 안내 상자 추가(build_season.py, data-ga season_to_reading2027). 카톡 공유 이미지 3장 새로 그림(gen_og_newyear.py → images/og/newyear-guide·countdown·service.png) → 진행 가이드·카운트다운·예배 순서(/newyear/ 13쪽) og:image 교체(생성기 3곳도 같게). sitemap은 4쪽 lastmod만.
 - 이용권 보안 마무리(만두 '시작'): 공개 기록에 남은 판매 코드 중 관리자 코드는 새 코드로 바꾸고 옛 코드 끔, 절기팩 구매자용 새 S1 코드 발급(같은 끝날 2/8, 옛 코드는 만두가 새 코드를 메일로 보낸 뒤 끔), 1개월권 3개는 1월 초 끝나므로 그대로. 새 코드는 저장소에 적지 않음. auth.js 하루 한 번 재확인 보완: 코드 없는 저장값은 지우고, 확인 시각이 미래면 다시 확인.
 - 1월 전 추가 작업 6가지(이용권 보안 검수, 공통 디자인, 페이지 간 연결, 송구영신 SEO, 유료 미리보기, 교사 체험단)를 저장소·배포 사이트·서버와 대조 → SCOPE_2026-12-23.md(이미 있음/고칠 것/새로 할 것, 12/31 전·1월 순서). 코드 변경 없음, 보안 세부 내용은 공개 문서에 적지 않음.

@@ -34,6 +34,11 @@
 - **S1(절기팩·올인원) 코드는 미리 만들어 두지 않는다** — 미리 적으면 공개 JS에서 바로 쓸 수 있게 되기 때문. 팔 때마다 새로 만든다: `python3 -c "import secrets;print('CRS-S1-'+''.join(secrets.choice('ABCDEFGHJKMNPQRSTUVWXYZ23456789') for _ in range(4)))"` → auth.js ISSUED_LONG_CODES에 `"코드": "발급일", // [발송] 날짜` 한 줄 → main 푸시 → 배포 뒤 메일 발송 → issued.txt에 이름 기록. 올인원이면 E1도 함께(위 스티커팩 항목).
 - 구글 신청서(편집 주소 docs.google.com/forms/d/1fLJt14U-nrSjykRBhUhXNya2MEURHu2mcZltIySYm0w/edit)는 만두가 부탁하면 Claude가 만두의 Chrome(Claude in Chrome)으로 고친다. 2026-12-19: '신청 종류'에 '성경 핵심 사건 색칠북 … / 3,900원' 추가, 올인원 항목을 '… + 성경 색칠북 32장) / 8,900원'으로 수정함(게시 주소에서 반영 확인). 가격·상품을 바꾸면 신청서도 같이 확인한다.
 
+## 2026-12-23 화면 규칙 (만두 결정)
+- NEW 표시는 3개만: site_chrome.NEW_HOME·NEW_TEACH의 앞 3개가 NEW 카드, 나머지는 접힌 '더 보기'. 순서 = 중요한 순.
+- 다른 서비스 홍보(달려가노라·온쉼)는 site_chrome.PILGRIM_PATHS·ONSUIM_PATHS 페이지에만. 모바일 떠 있는 버튼은 1개만.
+- 절기팩 전/후 견본: `python3 gen_pack_samples.py`(cairosvg·Pretendard 필요). 칭찬판 양식을 바꾸면 다시 돌린다.
+
 # 십자가로세로 (crossero.com) 작업 메모
 
 정적 HTML 사이트. `build_*.py` 생성기가 페이지를 만들고, main에 푸시하면 Vercel이 배포한다.
