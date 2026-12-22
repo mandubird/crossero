@@ -1,3 +1,7 @@
+## 2026-12-23
+- 이용권 코드 확인을 서버로 옮김(만두 "코드 목록 옮기자"). auth.js에서 코드 63개 삭제 → Supabase crossero_passes(해시만)·crossero_pass_redeem·crossero_pass_issue(운영자 전용). 발송 기록 있는 9개 + 관리자 코드만 옮김(발송일 기준 기간), 안 판 코드·발송 기록 없는 옛 코드는 폐기. 하루 한 번 저장값 재확인(가짜 값 삭제). 칭찬판 맞춤 권한 판정에 kind 추가.
+- 검수: SQL(anon 역할)로 정상·만료·폐기·관리자 응답 확인, anon은 표·발급 함수 접근 불가 확인. 미리보기(pass-srv)에서 Chrome으로 코드 적용→배지·리다이렉트, 가짜 저장값 자동 삭제, 관리자 코드로 칭찬판 맞춤 칸 열림 확인.
+
 ## 2026-12-22
 - P0 마무리(만두 승인): ① GA4 이벤트를 Clarity에도 같은 이름으로(ga-events.js crsTrack), 중복 3곳 정리(rx.js Clarity 직접 호출, 통독 오늘 분량 버튼 이중 기록, 교회 상자 무료 인쇄는 season_print_all_click label church_box) ② 구매 흐름 이벤트 product_view·checkout_start·entitlement_activated(auth.js·색칠북·스티커팩) ③ 운영자 제외 ?internal=1·관리자 코드 기기 ④ 교사 허브 순서: 검색→3문항 도우미→소개→새 자료 띠→대상별 ⑤ 절기 말씀뽑기 결과 버튼: 꾸미기·카드 저장·공유 + '다른 형식·책갈피' 접기.
 - ANALYTICS_BASELINE_2026-12-22.md(Clarity 30일·3일·히트맵·서치콘솔·판매 기준선), REVIEW_SPEC 갱신(최종 결정·일정·P0 결과·이용권 보안 설계·측정 정의).
