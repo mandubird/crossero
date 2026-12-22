@@ -295,6 +295,68 @@ def _cat_crumb(e):
     return f'<a href="/dictionary/{c[1]}/">{c[2]}</a> › ' if c else ""
 
 
+_PLACE_EVENTS = None
+
+
+def _place_events():
+    """지명·인물 → 관련 사건(사건 항목의 related·본문 언급 기준)."""
+    global _PLACE_EVENTS
+    if _PLACE_EVENTS is None:
+        _PLACE_EVENTS = {}
+        for ev in ENTRIES:
+            if ev["type"] != "사건":
+                continue
+            for x in [BY_SLUG[s] for s in ev["related"] if s in BY_SLUG] + mentioned_entries(ev):
+                if x["type"] in ("지명", "인물"):
+                    lst = _PLACE_EVENTS.setdefault(x["slug"], [])
+                    if ev not in lst:
+                        lst.append(ev)
+    return _PLACE_EVENTS
+
+
+def render_activities(e):
+    """수업·활동으로 이어 보기(2026-12-23): 인물 → 관련 사건 색칠·인물 퀴즈·활동지, 사건 → 활동지, 지명 → 이곳의 사건.
+    새 배너 없이 기존 .cards 카드 모양. 이벤트 이름은 기존 data-ga(dictionary_to_coloring 등)와 같은 규칙."""
+    import coloring_data as _CD
+    from build_verse_index import parse as _vp
+    import urllib.parse as _up
+    cards = []
+    if e["type"] == "인물":
+        color = {x[0] for x in _CD.SCENES}
+        seen = []
+        for x in _place_events().get(e["slug"], []) + [BY_SLUG[s] for s in e["related"] if s in BY_SLUG] + mentioned_entries(e):
+            if x["slug"] in color and x not in seen:
+                seen.append(x)
+        def _hits(x):  # 그 사건 글에 이 인물 이름이 많이 나올수록 먼저
+            t = x["summary"] + " ".join(" ".join(ps) for _h, ps in x["sections"])
+            return -max(t.count(n) for n in re.split(r"과 |와 |·", e["name"]) if n)
+        seen = [x for x in sorted(seen, key=_hits) if _hits(x) <= -2]  # 두 번 이상 나오는 사건만
+        for x in seen[:2]:
+            cards.append(f'<a class="card" href="/teachers/coloring/#{x["slug"]}" data-ga="dictionary_to_coloring" data-ga-label="{esc(e["slug"])}">'
+                         f'<b>🎨 {esc(x["name"])} 색칠하기</b><span>성경 핵심 사건 색칠북 · A4 인쇄</span></a>')
+        from build_quiz import PEOPLE as _QP
+        if any(q[1] == e["name"] for q in _QP):
+            cards.append(f'<a class="card" href="/quiz/people/" data-ga="dictionary_to_quiz" data-ga-label="{esc(e["slug"])}">'
+                         f'<b>👤 성경 인물 퀴즈</b><span>{esc(e["name"])}도 나오는 4지선다 퀴즈</span></a>')
+    if e["type"] in ("인물", "사건") and e["refs"]:
+        p = _vp(e["refs"][0][0])
+        if p:
+            b, c1, v1, c2, v2 = p
+            q = {"b": b, "c": c1, "vf": v1}
+            if c2 == c1 and v2:
+                q["vt"] = v2
+            cards.append(f'<a class="card" href="/worksheet/?{_up.urlencode(q)}" data-ga="dictionary_to_worksheet" data-ga-label="{esc(e["slug"])}">'
+                         f'<b>🧩 {esc(e["refs"][0][0])} 활동지</b><span>빈칸 채우기·단어 찾기 · 정답지 포함 A4</span></a>')
+    if e["type"] == "지명":
+        for ev in _place_events().get(e["slug"], [])[:4]:
+            cards.append(f'<a class="card" href="/dictionary/{ev["slug"]}.html" data-ga="place_to_event" data-ga-label="{esc(e["slug"])}">'
+                         f'<b>📜 {esc(ev["name"])}</b><span>이곳에서 일어난 사건 · {esc(ev["sub"])}</span></a>')
+    if not cards:
+        return ""
+    h = "이곳에서 일어난 사건" if e["type"] == "지명" else "수업·활동으로 이어 보기"
+    return f'<h2>{h}</h2><div class="cards">' + "".join(cards) + "</div>"
+
+
 def render_entry(e):
     path = f"/dictionary/{e['slug']}.html"
     if e["type"] == "성경 책":
@@ -392,6 +454,10 @@ def render_entry(e):
             out.append('<h2>관련 퍼즐</h2><div class="cards">' + "".join(
                 f'<a class="card" href="/play.html?id={p}" data-ga="dictionary_to_puzzle" data-ga-label="{esc(e["slug"])}">'
                 f'<b>{esc(TITLES.get(p, p))}</b><span>퍼즐 풀기 →</span></a>' for p in e["puzzles"]) + "</div>")
+
+    _act = render_activities(e)
+    if _act:
+        out.append(_act)
 
     rel = [BY_SLUG[s] for s in e["related"] if s in BY_SLUG]
     if e["type"] == "성경 책":
