@@ -3424,15 +3424,6 @@
   </url>
   <!-- EASTER-STK-END -->
 
-  <!-- STICKERS-START -->
-  <url>
-    <loc>https://crossero.com/teachers/stickers/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- STICKERS-END -->
-
   <!-- COLORING-START -->
   <url>
     <loc>https://crossero.com/teachers/coloring/</loc>
@@ -3489,4 +3480,13 @@
     <priority>0.8</priority>
   </url>
   <!-- TODAY-END -->
+
+  <!-- STICKERS-START -->
+  <url>
+    <loc>https://crossero.com/teachers/stickers/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- STICKERS-END -->
 </urlset>

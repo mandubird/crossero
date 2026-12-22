@@ -316,7 +316,7 @@ JS = r"""
   }
   function mark(s){
     var ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g');g.setAttribute('class','st-wm');
-    for(var y=40;y<297;y+=62){var t=document.createElementNS(ns,'text');t.setAttribute('x','105');t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('transform','rotate(-28 105 '+y+')');t.setAttribute('font-size','15');t.setAttribute('font-weight','800');t.setAttribute('fill','#e23b3b');t.setAttribute('fill-opacity','.22');t.textContent='미리보기 · 이용권';g.appendChild(t);}
+    for(var y=40;y<297;y+=62){var t=document.createElementNS(ns,'text');t.setAttribute('x','105');t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('transform','rotate(-28 105 '+y+')');t.setAttribute('font-size','15');t.setAttribute('font-weight','800');t.setAttribute('fill','#e23b3b');t.setAttribute('fill-opacity','.22');t.textContent='미리보기 · 절기팩';g.appendChild(t);}
     s.appendChild(g);return s;
   }
   function scale(){var st=$('stStage'),pp=$('stPaper');pp.style.transform='none';var w=st.clientWidth-24,k=Math.min(1,w/794);pp.style.transform='scale('+k+')';st.style.height=(1123*k+24)+'px';}
@@ -377,7 +377,7 @@ def page():
         ("무료로 써도 되나요?", "교회·교회학교·가정에서 아이들을 칭찬하는 데는 자유롭게 인쇄해 쓰셔도 돼요. 스티커 파일을 판매하거나 다른 사이트에 다시 올리는 것은 하지 말아 주세요."),
         ("아이 이름을 넣어도 괜찮나요?", "이름은 지금 쓰는 기기의 브라우저에만 저장되고 서버로 보내지 않아요. 다 쓴 뒤에는 ‘이름 지우기’를 누르세요."),
         ("반 아이들 이름을 한 번에 넣어 인쇄할 수 있나요?", "교회 절기팩(5,900원)이 있으면 부서·반·약속·아이 이름을 넣고 2027 출석판과 칭찬판 10칸·30칸을 만들 수 있어요. 반 명단 전체(최대 60장)도 한 번에 인쇄하고 아래 표시를 숨길 수 있어요. 부활절 스티커팩과 성경 색칠북까지 원하면 교사용 올인원(8,900원)을 선택하세요. 6개월·1년 이용권으로도 열리고, 1일·7일·1개월 이용권으로는 열리지 않아요. 절기팩이 없으면 칭찬판 20칸에 교회 이름만 넣어 무료로 인쇄할 수 있어요."),
-        ("2027 출석판은 무료인가요?", "2027 출석판과 칭찬판 10칸·30칸은 교회 절기팩 기능이에요. 절기팩 없이도 판을 고르고 이름을 넣어 미리보기는 볼 수 있어요."),
+        ("2027 출석판은 무료인가요?", "2027 출석판과 칭찬판 10칸·30칸은 교회 절기팩 기능이에요(6개월·1년 이용권으로도 열려요). 절기팩 없이도 판을 고르고 이름을 넣어 미리보기는 볼 수 있어요."),
         ("추수감사주일 날짜가 우리 교회와 달라요.", "출석판의 추수감사(11월 셋째 주일)는 많이 쓰는 날을 표시한 거예요. 교회마다 다르니 필요하면 손으로 고쳐 쓰세요. 설날(2월 7일)과 부활절(3월 28일)은 2027년 달력 기준이에요."),
     ]
     ld = br.jsonld(
@@ -416,7 +416,7 @@ def page():
     body = f"""<main class="r-wrap">
 <p style="margin:0"><a href="/teachers/">← 교사 허브</a></p>
 <h1>주일학교 칭찬 스티커, 어린양 12종 무료 인쇄</h1>
-<div class="st-sum"><b>결론부터:</b> 교회학교에서 매주 쓰는 <b>어린양 칭찬 스티커 12종</b>(칭찬·기도·말씀·참여·사랑·출석)을 A4 스티커 용지에 바로 인쇄하세요. 스티커와 <a href="#make">칭찬판 20칸</a>(교회 이름 넣기)은 무료, 가입 없이 써요. 아이 이름·부서를 넣은 판과 <a href="#make">2027 출석판</a>은 이용권(24시간 1,000원)으로 반 전체를 한 번에 뽑을 수 있어요.</div>
+<div class="st-sum"><b>결론부터:</b> 교회학교에서 매주 쓰는 <b>어린양 칭찬 스티커 12종</b>(칭찬·기도·말씀·참여·사랑·출석)을 A4 스티커 용지에 바로 인쇄하세요. 스티커와 <a href="#make">칭찬판 20칸</a>(교회 이름 넣기)은 무료, 가입 없이 써요. 아이 이름·부서를 넣은 판과 <a href="#make">2027 출석판</a>은 교회 절기팩(5,900원)이나 6개월·1년 이용권으로 반 전체를 한 번에 뽑을 수 있어요.</div>
 <div class="st-season">🗓️ <b>지금 준비하면 좋아요:</b> 2027년 첫 주일은 <b>1월 3일</b>이에요. 새 반이 시작되는 날 출석판과 칭찬판을 나눠 주고, 1월 겨울성경학교 때도 같은 스티커를 쓰면 아이들이 어린양을 기억해요.</div>
 <div class="r-bar"><span>🆓 스티커 무료</span><span>🔒 가입 없음</span><span>🖨️ A4 스티커 용지</span><span>🐑 12종 · 6가지 상황</span></div>
 <h2>스티커 12종, 이럴 때 주세요</h2>
@@ -442,7 +442,7 @@ def page():
 <div class="st-lock" id="stLock">🆓 <b>칭찬판 20칸</b>은 교회 이름만 넣어 무료로 인쇄돼요.<br>🔒 <b>교회 절기팩</b>이 있으면 1월 새 반 준비가 한 번에 끝나요.
 <ul><li>부서·반, 약속, <b>아이 이름</b> 넣기</li><li><b>2027 출석판</b>과 칭찬판 10칸·30칸</li><li>반 명단 전체를 <b>한 번에</b> (최대 60장)</li><li>아래 ‘십자가로세로’ 표시 숨기기</li></ul>
 <div class="st-buy"><a class="b2" href="/church-pack/" data-ga="stk_buy" data-ga-label="church_pack">교회 절기팩 5,900원</a><a class="b1" href="/church-pack/#buy" data-ga="stk_buy" data-ga-label="allinone">교사용 올인원 8,900원</a><a class="b3" href="/support.html#code-section">코드가 있어요</a></div>
-<p style="margin:6px 0 0;font-size:13px;color:#556">절기팩은 2월 8일까지 무제한이에요. 1일·7일·1개월 이용권으로는 열리지 않아요. 교사용 올인원 8,900원에는 부활절 스티커팩과 <a href="/teachers/coloring/">성경 색칠북 32장</a>도 들어 있어요.</p></div>
+<p style="margin:6px 0 0;font-size:13px;color:#556">절기팩은 2월 8일까지 무제한이에요. 6개월·1년 이용권으로도 열리고, 1일·7일·1개월 이용권으로는 열리지 않아요. 교사용 올인원 8,900원에는 부활절 스티커팩과 <a href="/teachers/coloring/">성경 색칠북 32장</a>도 들어 있어요.</p></div>
 </div>
 <div class="st-tools"><button type="button" class="main" id="stPrint">🖨️ 인쇄하기</button><span id="stCount" style="align-self:center;font-size:14px;color:#556"></span></div>
 <div id="stStage"><div id="stPaper"></div></div>
@@ -453,7 +453,7 @@ def page():
 {relh}
 <h2>자주 묻는 질문</h2>
 {br.faq_html(faq)}
-<p class="r-note">어린양 그림은 십자가로세로가 직접 그렸어요. 말씀은 개역한글(BIBLE.csv)과 글자 그대로 맞췄어요.</p>
+<p class="r-note">어린양 그림은 십자가로세로가 직접 그렸어요. 말씀은 개역한글 본문과 글자 그대로 맞췄어요.</p>
 <div id="stPrintBox"></div>
 {tplh}
 </main>"""
