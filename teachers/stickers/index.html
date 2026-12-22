@@ -345,7 +345,7 @@ body:not(.has-pass).has-name .cn-lock{display:block}
   var KEY='crs_stk_v1';
   function $(i){return document.getElementById(i);}
   function track(n,p){if(window.crsTrack)window.crsTrack(n,p||{});}
-  var pass=false;try{var _u=(typeof checkAuthStatus==='function')&&checkAuthStatus();pass=!!(_u&&/^CRS-(S1|H6|Y1)-/i.test(_u.code||''));}catch(e){}  // 2026-12-19: 절기팩·올인원(S1)과 6개월·1년 이용권만, 1일·7일·1개월 이용권으로는 안 열림
+  var pass=false;try{var _u=(typeof checkAuthStatus==='function')&&checkAuthStatus();pass=!!(_u&&(/^(S1|H6|Y1|ADM)$/.test(_u.kind||'')||/^CRS-(S1|H6|Y1)-/i.test(_u.code||'')));}catch(e){}  // 2026-12-19: 절기팩·올인원(S1)과 6개월·1년 이용권만, 1일·7일·1개월 이용권으로는 안 열림
   var FREE={p20:1};
   function locked(){return !pass&&!FREE[S.b];}
   var S={b:'p20',names:'',cls:'',goal:'',brand:true};
