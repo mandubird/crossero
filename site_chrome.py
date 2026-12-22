@@ -67,6 +67,10 @@ CSS = """
 .btn-sub,.r-btn.sub,.m-btn.sub,.vbtn.sub{background:#fff!important;color:var(--c-navy)!important;border:1px solid var(--c-sub-line)!important;border-radius:var(--r-btn)}
 .btn-sub:hover,.r-btn.sub:hover,.m-btn.sub:hover,.vbtn.sub:hover{background:var(--c-soft)!important}
 .btn-main:focus-visible,.btn-sub:focus-visible,.r-btn:focus-visible,.m-btn:focus-visible,.vbtn:focus-visible,.cta:focus-visible,a.card:focus-visible,.sm-card:focus-visible{outline:3px solid var(--c-accent);outline-offset:2px}
+/* 무료·유료·미리보기 표시(4단계): 어디서나 같은 모양 */
+.tag{display:inline-block;padding:1px 8px;border-radius:var(--r-pill);font-size:12px;font-weight:800;line-height:1.6;vertical-align:middle;white-space:nowrap}
+.tag-free{background:#e6f4ea;color:var(--c-free)}.tag-paid{background:#fff1e6;color:var(--c-paid)}.tag-preview{background:#eef2f6;color:#445}
+.nb-c .tag{margin-top:6px}
 /* 공용 카드: 모서리 14px, 테두리 회색 하나, 여백·글자 크기 통일 */
 a.card,.sm-card,.hh-card,.nb-list a{border-radius:var(--r-card)!important;border-color:var(--c-line)!important}
 a.card,.sm-card{padding:14px 16px!important}
@@ -370,13 +374,25 @@ NEW_TEACH = [("o", "🎨", "성경 핵심 사건 색칠북 32장", "천지창조
 NEW_MAX = 3
 
 
+# NEW 카드의 무료·유료 표시(주소 기준). 없으면 표시 안 함.
+NEW_TAG = {"/teachers/coloring/": ("paid", "3,900원 · 1장 무료"), "/church-pack/": ("paid", "5,900원"),
+           "/teachers/stickers/": ("free", "무료"), "/reading/2027/": ("free", "무료"), "/reading/calendar/": ("free", "무료"),
+           "/reading/church/": ("free", "무료"), "/worksheet/": ("free", "무료"), "/flyer/": ("free", "무료"), "/c/": ("free", "무료"),
+           "/newyear/": ("free", "무료"), "/greetings/new-year/images.html": ("free", "무료"), "/reading/check/": ("free", "무료")}
+
+
+def _tag(h):
+    t = NEW_TAG.get(h)
+    return f'<em class="tag tag-{t[0]}" style="position:static;box-shadow:none">{t[1]}</em>' if t else ""
+
+
 def newband_html(kind):
     items = NEW_TEACH if kind == "teach" else NEW_HOME
     # NEW 표시는 앞의 3개만(2026-12-23 만두 결정). 나머지는 '더 보기'로 접어 둔다. 순서 = 중요한 순.
-    g = "".join(f'<a class="nb-c {c}" href="{h}" data-ga="newband_click" data-ga-label="{kind}:{t}"><em>NEW</em><i>{ic}</i><span style="flex:1"><b>{t}</b><span>{d}</span></span></a>' for c, ic, t, d, h in items[:NEW_MAX])
+    g = "".join(f'<a class="nb-c {c}" href="{h}" data-ga="newband_click" data-ga-label="{kind}:{t}"><em>NEW</em><i>{ic}</i><span style="flex:1"><b>{t}</b><span>{d}</span>{_tag(h)}</span></a>' for c, ic, t, d, h in items[:NEW_MAX])
     rest = items[NEW_MAX:]
     more = ('<details class="nb-more"><summary>새로 나온 자료 더 보기 (' + str(len(rest)) + ')</summary><div class="nb-list">'
-            + "".join(f'<a href="{h}" data-ga="newband_click" data-ga-label="{kind}:{t}"><i>{ic}</i><span><b>{t}</b><small>{d}</small></span></a>' for c, ic, t, d, h in rest)
+            + "".join(f'<a href="{h}" data-ga="newband_click" data-ga-label="{kind}:{t}"><i>{ic}</i><span><b>{t} {_tag(h)}</b><small>{d}</small></span></a>' for c, ic, t, d, h in rest)
             + '</div></details>') if rest else ''
     return f'<!--NEWBAND--><div class="newband{" wide" if kind == "teach" else ""}">{g}</div>{more}<!--/NEWBAND-->'
 

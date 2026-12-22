@@ -429,7 +429,7 @@ def page():
 <ol class="st-how">{uses}</ol>
 <h2 id="make">칭찬판·출석판 만들기</h2>
 <p class="r-p">판을 고르고 이름을 넣으면 A4로 인쇄돼요. 22mm 스티커가 칸에 꼭 맞아요.</p>
-<div class="st-seg" role="group" aria-label="판 고르기"><button type="button" data-b="p20">칭찬판 20칸 (무료)</button><button type="button" data-b="p10" class="lk">칭찬판 10칸</button><button type="button" data-b="p30" class="lk">칭찬판 30칸</button><button type="button" data-b="a27" class="lk">2027 출석판</button></div>
+<div class="st-seg" role="group" aria-label="판 고르기"><button type="button" data-b="p20">칭찬판 20칸 <span class="tag tag-free">무료</span></button><button type="button" data-b="p10" class="lk">칭찬판 10칸 <span class="tag tag-paid">절기팩</span></button><button type="button" data-b="p30" class="lk">칭찬판 30칸 <span class="tag tag-paid">절기팩</span></button><button type="button" data-b="a27" class="lk">2027 출석판 <span class="tag tag-paid">절기팩</span></button></div>
 <div class="st-form">
 <label for="cn">교회 이름 (선택)</label><input id="cn" type="text" maxlength="30" placeholder="예: 은혜교회" autocomplete="off">
 <div id="stPaidFields">

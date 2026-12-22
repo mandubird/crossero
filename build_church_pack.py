@@ -149,7 +149,7 @@ CSS = """
 .cp-hero{background:linear-gradient(135deg,#0b3d73,#1d5fa8);color:#fff;border-radius:18px;padding:24px 20px;margin:6px 0 18px}
 .cp-hero h1{color:#fff;margin:4px 0 8px}.cp-hero p{margin:0;font-size:16px;line-height:1.8;opacity:.95;word-break:keep-all}
 .cp-hero .k{display:inline-block;background:#ffd43b;color:#5a3d00;font-weight:800;font-size:13px;border-radius:14px;padding:3px 10px}
-.cp-cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 6px}.cp-cmp figure{margin:0;border:1px solid #d6e4f7;border-radius:14px;overflow:hidden;background:#fff}.cp-cmp img{display:block;width:100%;height:auto}.cp-cmp figcaption{padding:8px 10px;font-size:13.5px;line-height:1.45;color:#33506e}.cp-cmp figcaption b{display:inline-block;margin-right:6px;padding:1px 9px;border-radius:999px;background:#e9eef5;color:#0b3d73;font-size:12.5px}.cp-cmp figure+figure figcaption b{background:#0073e6;color:#fff}
+.cp-cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 6px}.cp-cmp figure{margin:0;border:1px solid #d6e4f7;border-radius:14px;overflow:hidden;background:#fff}.cp-cmp img{display:block;width:100%;height:auto}.cp-cmp figcaption{padding:8px 10px;font-size:13.5px;line-height:1.45;color:#33506e}.cp-cmp figcaption b{margin-right:6px}
 .cp-un{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0 6px}
 .cp-un div{border:1px solid #dbe6f3;border-radius:14px;padding:14px;background:#fff}
 .cp-un i{font-style:normal;font-size:26px}.cp-un b{display:block;color:#0b3d73;font-size:16.5px;margin:4px 0}.cp-un span{font-size:14px;color:#556;line-height:1.6;word-break:keep-all}
@@ -220,8 +220,8 @@ def build():
 <div class="cp-un">{unlocks}</div>
 <h2>무료와 절기팩, 이렇게 달라요</h2>
 <p class="r-p">같은 칭찬판 20칸 양식이에요. 무료로는 교회 이름만 넣을 수 있고, 절기팩으로는 아이 이름·반·약속을 넣고 아래 십자가로세로 표시를 숨겨 인쇄해요. 반 명단을 붙여 넣으면 아이마다 한 장씩 한꺼번에 나와요(최대 60장).</p>
-<div class="cp-cmp"><figure><img src="/images/samples/board-free.jpg" width="600" height="849" loading="lazy" alt="무료 칭찬판 견본: 교회 이름만 들어가고 아래에 십자가로세로 표시가 있어요"><figcaption><b>무료</b> 교회 이름만 · 아래 표시 있음</figcaption></figure>
-<figure><img src="/images/samples/board-pack.jpg" width="600" height="849" loading="lazy" alt="절기팩 칭찬판 견본: 아이 이름 김하늘, 유년부 2반, 약속 '선생님과 간식 파티'가 들어가고 표시가 없어요"><figcaption><b>절기팩</b> 이름·반·약속 넣기 · 표시 숨기기</figcaption></figure></div>
+<div class="cp-cmp"><figure><img src="/images/samples/board-free.jpg" width="600" height="849" loading="lazy" alt="무료 칭찬판 견본: 교회 이름만 들어가고 아래에 십자가로세로 표시가 있어요"><figcaption><b class="tag tag-free">무료</b> 교회 이름만 · 아래 표시 있음</figcaption></figure>
+<figure><img src="/images/samples/board-pack.jpg" width="600" height="849" loading="lazy" alt="절기팩 칭찬판 견본: 아이 이름 김하늘, 유년부 2반, 약속 '선생님과 간식 파티'가 들어가고 표시가 없어요"><figcaption><b class="tag tag-paid">절기팩</b> 이름·반·약속 넣기 · 표시 숨기기</figcaption></figure></div>
 <p class="r-p"><a href="/teachers/stickers/" data-ga="cp_cmp_to_stickers">내 교회 이름으로 칭찬판 미리 보기 →</a></p>
 <h2 id="cal">교회 절기 달력: 언제 무엇을 쓰나요</h2>
 <p class="r-p">지금 시기는 초록색으로 보여요. 성탄부터 설까지는 절기팩에, 사순절·부활절부터는 6개월·1년 이용권에 들어가요.</p>

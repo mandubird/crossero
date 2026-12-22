@@ -110,7 +110,7 @@ def page():
         slug, name, sub, ref = s
         free = slug == D.FREE
         lock = "" if free else '<span class="lk" aria-hidden="true"><i>🔒</i></span>'
-        tag = '<span class="free">무료</span>' if free else ""
+        tag = '<span class="free tag tag-free">무료</span>' if free else ""
         return (f'<figure class="cb{" isfree" if free else ""}" id="{slug}" data-s="{slug}" data-n="{esc(name)}"><span class="no">{i}</span>{tag}'
                 f'<span class="th"><img src="{IMG}/{slug}_t.jpg" alt="{esc(name)} 색칠 그림{"" if free else " 견본"}" width="300" height="450" loading="lazy">{lock}</span>'
                 f'<figcaption><b>{esc(name)}</b><a href="/dictionary/{slug}.html">{esc(ref)} · 사건 읽기</a></figcaption>'
