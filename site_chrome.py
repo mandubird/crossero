@@ -105,6 +105,13 @@ CSS = """
 .nb-c em{position:absolute;top:-10px;left:12px;font-style:normal;font-weight:800;font-size:11.5px;letter-spacing:.5px;background:#ff3b30;color:#fff;padding:2px 9px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 @keyframes nbglow{0%,100%{box-shadow:0 0 0 0 rgba(255,212,59,.0),0 4px 12px rgba(0,0,0,.12)}50%{box-shadow:0 0 0 4px rgba(255,212,59,.55),0 4px 16px rgba(0,0,0,.18)}}
 @media (prefers-reduced-motion:reduce){.nb-c{animation:none}}
+.nb-more{max-width:var(--w-col);margin:-6px auto 18px}.newband.wide+.nb-more{max-width:none;margin:-4px 0 14px}
+.nb-more summary{cursor:pointer;font-size:14px;font-weight:700;color:#0b5cad;padding:6px 2px}
+.nb-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:6px}
+.nb-list a{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #cfe0f7;border-radius:14px;background:#f4f8ff;text-decoration:none!important;color:#0b3d73!important}
+.nb-list i{font-style:normal;font-size:22px;flex:none}.nb-list b{display:block;font-size:14.5px}.nb-list small{display:block;font-size:12.5px;color:#556}
+@media (max-width:1279px){body:has(.pg-pill) .peek{display:none}}
+body:has(#premium-badge) .peek{display:none}
 .home-hub{max-width:var(--w-col);margin:0 auto 22px}
 .gh-hero{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#fff4ec,#ffe3e3);border:2px solid #f3b7a8;border-radius:20px;padding:14px 16px;margin:4px 0 16px;text-decoration:none!important;color:#5a1d14!important;box-shadow:0 6px 18px rgba(179,32,42,.12)}
 .gh-hero img{width:92px;height:auto;border-radius:12px;flex:none;box-shadow:0 3px 10px rgba(0,0,0,.15)}
@@ -143,7 +150,6 @@ CSS = """
 .pg-pill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;position:fixed;left:8px;bottom:14px;z-index:80;width:48px;height:48px;box-sizing:border-box;background:#fff7ed;border:1px solid #fdba74;border-radius:50%;padding:0;text-decoration:none;color:#7c2d12;font-size:10px;font-weight:800;line-height:1.2;box-shadow:0 3px 10px rgba(0,0,0,.18);transform:translateY(130px);opacity:0;transition:transform .45s ease,opacity .45s ease}
 .pg-pill.on{transform:none;opacity:.94}
 .pg-pill.pg-p2{background:#0b5cad;border-color:#0b5cad;color:#fff}
-#pgPill{bottom:68px}
 .pg-pill img{width:22px;height:auto;image-rendering:pixelated;display:block}
 .pg-pill i{font-style:normal;font-size:17px;line-height:1.15}
 .pg-side{display:none!important}
@@ -297,10 +303,18 @@ NEW_HOME = [("g", "🐑", "양띠 새해 인사 이미지 5종", "카톡·DM으�
 NEW_TEACH = [("o", "🎨", "성경 핵심 사건 색칠북 32장", "천지창조~바울의 회심 · 노아의 홍수 1장 무료 · A4", "/teachers/coloring/"), ("o", "🐑", "어린양 칭찬 스티커 12종", "칭찬판·2027 출석판 · A4 스티커 용지 무료 인쇄", "/teachers/stickers/"), ("", "🖨️", "2027 통독표 인쇄", "날짜별 읽을 범위 A4 4장 · 교회 이름 넣기", "/reading/2027/"), ("g", "🗓️", "말씀·통독 달력", "월별 A4 인쇄 · 우리 교회 사진으로 꾸미기", "/reading/calendar/"), ("o", "⛪", "새해 통독 꾸러미", "진도 벽보 · 성도 참여표 · 광고 문구", "/reading/church/"), ("", "🧩", "성경 활동지 만들기", "빈칸 채우기·단어 찾기 · 정답지 포함 A4", "/worksheet/"), ("o", "🖨️", "교회 행사 전단지", "성탄·송구영신·신년 특새·겨울성경학교 · 글자만 바꿔 인쇄", "/flyer/"), ("g", "📱", "교회 초대 QR 페이지", "인쇄한 뒤에도 고칠 수 있는 QR · 예배 시간·지도·전화", "/c/"), ("", "🎆", "송구영신·신년 예배 대본", "순서 예시 · 낭독 · 고백문 · 스킷", "/newyear/"), ("g", "🎫", "성탄~설 교회 절기팩", "5,900원 · 겨울 절기 인쇄물에 우리 교회 이름과 로고", "/church-pack/")]
 
 
+NEW_MAX = 3
+
+
 def newband_html(kind):
     items = NEW_TEACH if kind == "teach" else NEW_HOME
-    g = "".join(f'<a class="nb-c {c}" href="{h}" data-ga="newband_click" data-ga-label="{kind}:{t}"><em>NEW</em><i>{ic}</i><span style="flex:1"><b>{t}</b><span>{d}</span></span></a>' for c, ic, t, d, h in items)
-    return f'<!--NEWBAND--><div class="newband{" wide" if kind == "teach" else ""}">{g}</div><!--/NEWBAND-->'
+    # NEW 표시는 앞의 3개만(2026-12-23 만두 결정). 나머지는 '더 보기'로 접어 둔다. 순서 = 중요한 순.
+    g = "".join(f'<a class="nb-c {c}" href="{h}" data-ga="newband_click" data-ga-label="{kind}:{t}"><em>NEW</em><i>{ic}</i><span style="flex:1"><b>{t}</b><span>{d}</span></span></a>' for c, ic, t, d, h in items[:NEW_MAX])
+    rest = items[NEW_MAX:]
+    more = ('<details class="nb-more"><summary>새로 나온 자료 더 보기 (' + str(len(rest)) + ')</summary><div class="nb-list">'
+            + "".join(f'<a href="{h}" data-ga="newband_click" data-ga-label="{kind}:{t}"><i>{ic}</i><span><b>{t}</b><small>{d}</small></span></a>' for c, ic, t, d, h in rest)
+            + '</div></details>') if rest else ''
+    return f'<!--NEWBAND--><div class="newband{" wide" if kind == "teach" else ""}">{g}</div>{more}<!--/NEWBAND-->'
 
 
 
@@ -355,25 +369,39 @@ def explore_html():
     return ('<!--EXPLORE--><section class="explore"><h2>성경 콘텐츠 둘러보기</h2>' + "".join(rows) + '</section><!--/EXPLORE-->')
 
 
-def pilgrim_html():
-    """'달려가노라' 순례 게임 노출: PC 왼쪽 옆면 카드(1280px 이상) + 모바일 하단 왼쪽 알약(스크롤 후)."""
+# 다른 서비스 홍보(2026-12-23 만두 결정: 페이지 주제와 맞는 곳에만, 모바일은 떠 있는 버튼 1개만)
+# 달려가노라(바울 순례 게임) = 성경사전·지도·성경 본문 / 온쉼(3D 기도실) = 묵상·모임·오늘의 말씀
+PILGRIM_PATHS = ("dictionary/", "bible/")
+ONSUIM_PATHS = ("quiet/", "meeting/", "today/")
+
+
+def pilgrim_html(pil=True, ons=True):
+    """PC 왼쪽 옆면 카드(1280px 이상) + 모바일 하단 왼쪽 알약 1개(스크롤 후)."""
     base = "https://dallyeoganora.vercel.app/?utm_source=crossero&utm_medium=%s&utm_campaign=%s"
-    ons = "https://onsuim.vercel.app/?utm_source=crossero&utm_medium=%s&utm_campaign=%s"
-    return ('<!--PILGRIM--><aside class="pg-side" id="pgSide" aria-label="바울과 함께 순례자의 길">'
-            '<button class="pg-x" id="pgX" aria-label="닫기" type="button">×</button>'
-            f'<a href="{base % ("side", "pc_left")}" target="_blank" rel="noopener" data-ga="pilgrim_side_click" data-ga-label="pc_left">'
-            '<img src="/images/paul-face.png" alt="" width="84" height="92"><b>바울과 함께<br>순례자의 길</b><span>달려가노라 · 하루 한 걸음 순례 게임</span><i>순례 시작 →</i></a>'
-            f'<a class="pg-strip" href="{ons % ("side_strip", "pc_left_strip")}" target="_blank" rel="noopener" data-ga="onsuim_side_click" data-ga-label="pc_left_strip">🕊️ 온라인 기도실 입장 →<small>온쉼 · 3D 기도 마을</small></a></aside>'
-            f'<a class="pg-pill" id="pgPill" href="{base % ("float", "mobile_pill")}" target="_blank" rel="noopener" data-ga="pilgrim_side_click" data-ga-label="mobile_pill" aria-label="바울과 순례자의 길">'
-            '<img src="/images/paul-face.png" alt="" width="22" height="24"><span>순례길</span></a>'
-            f'<a class="pg-pill pg-p2" id="pgPill2" href="{ons % ("float", "mobile_pill2")}" target="_blank" rel="noopener" data-ga="onsuim_side_click" data-ga-label="mobile_pill2" aria-label="온라인 기도실 입장"><i aria-hidden="true">🕊️</i><span>기도실</span></a>'
-            '<script>(function(){var s=document.getElementById("pgSide"),p=document.getElementById("pgPill"),p2=document.getElementById("pgPill2");if(!s||!p)return;'
-            'var off=false;try{off=!!sessionStorage.getItem("pgOff")}catch(e){}'
-            'function hide(){off=true;try{sessionStorage.setItem("pgOff","1")}catch(e){}s.style.display="none";p.style.display="none";if(p2)p2.style.display="none"}'
-            'document.getElementById("pgX").addEventListener("click",hide);'
-            'if(off){hide();return}'
-            'var shown=false;function chk(){var h=document.documentElement.scrollHeight-innerHeight;if(!shown&&h>0&&scrollY/h>0.3){shown=true;p.classList.add("on");if(p2)p2.classList.add("on");removeEventListener("scroll",chk)}}'
-            'addEventListener("scroll",chk,{passive:true});chk();})();</script><!--/PILGRIM-->')
+    onu = "https://onsuim.vercel.app/?utm_source=crossero&utm_medium=%s&utm_campaign=%s"
+    if not (pil or ons):
+        return ""
+    side = '<aside class="pg-side" id="pgSide" aria-label="함께 보면 좋은 곳"><button class="pg-x" id="pgX" aria-label="닫기" type="button">×</button>'
+    if pil:
+        side += (f'<a href="{base % ("side", "pc_left")}" target="_blank" rel="noopener" data-ga="pilgrim_side_click" data-ga-label="pc_left">'
+                 '<img src="/images/paul-face.png" alt="" width="84" height="92"><b>바울과 함께<br>순례자의 길</b><span>달려가노라 · 하루 한 걸음 순례 게임</span><i>순례 시작 →</i></a>')
+    if ons:
+        side += (f'<a class="pg-strip" href="{onu % ("side_strip", "pc_left_strip")}" target="_blank" rel="noopener" data-ga="onsuim_side_click" data-ga-label="pc_left_strip"'
+                 + ('' if pil else ' style="margin-top:0"') + '>🕊️ 온라인 기도실 입장 →<small>온쉼 · 3D 기도 마을</small></a>')
+    side += '</aside>'
+    if pil:
+        pill = (f'<a class="pg-pill" id="pgPill" href="{base % ("float", "mobile_pill")}" target="_blank" rel="noopener" data-ga="pilgrim_side_click" data-ga-label="mobile_pill" aria-label="바울과 순례자의 길">'
+                '<img src="/images/paul-face.png" alt="" width="22" height="24"><span>순례길</span></a>')
+    else:
+        pill = (f'<a class="pg-pill pg-p2" id="pgPill" href="{onu % ("float", "mobile_pill2")}" target="_blank" rel="noopener" data-ga="onsuim_side_click" data-ga-label="mobile_pill2" aria-label="온라인 기도실 입장"><i aria-hidden="true">🕊️</i><span>기도실</span></a>')
+    js = ('<script>(function(){var s=document.getElementById("pgSide"),p=document.getElementById("pgPill");if(!s||!p)return;'
+          'var off=false;try{off=!!sessionStorage.getItem("pgOff")}catch(e){}'
+          'function hide(){off=true;try{sessionStorage.setItem("pgOff","1")}catch(e){}s.style.display="none";p.style.display="none"}'
+          'document.getElementById("pgX").addEventListener("click",hide);'
+          'if(off){hide();return}'
+          'var shown=false;function chk(){var h=document.documentElement.scrollHeight-innerHeight;if(!shown&&h>0&&scrollY/h>0.3){shown=true;p.classList.add("on");removeEventListener("scroll",chk)}}'
+          'addEventListener("scroll",chk,{passive:true});chk();})();</script>')
+    return '<!--PILGRIM-->' + side + pill + js + '<!--/PILGRIM-->'
 
 
 def playinfo_html():
@@ -573,8 +601,9 @@ def apply(path, s):
         s = s.replace("</body>", peek_html() + "\n</body>", 1)
     # 달려가노라 순례 게임 카드(PC 왼쪽 옆면·모바일 알약, 게임·후원 화면 제외)
     s = _strip(s, "PILGRIM")
-    if not path.startswith(("play.html", "play2.html", "support.html", "supporters.html", "sponsor.html")) and "</body>" in s:
-        s = s.replace("</body>", pilgrim_html() + "\n</body>", 1)
+    _pil, _ons = path.startswith(PILGRIM_PATHS), path.startswith(ONSUIM_PATHS)
+    if (_pil or _ons) and "</body>" in s:
+        s = s.replace("</body>", pilgrim_html(_pil, _ons) + "\n</body>", 1)
     # 성탄 페이지 묶음 연결(성탄 허브·하위 페이지·말씀 뽑기·말씀카드)
     s = _strip(s, "XMAS")
     if path.startswith("christmas/") or path in ("verse/christmas/index.html", "cards/christmas/index.html"):
