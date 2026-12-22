@@ -105,6 +105,9 @@ CSS = """
 .nb-c em{position:absolute;top:-10px;left:12px;font-style:normal;font-weight:800;font-size:11.5px;letter-spacing:.5px;background:#ff3b30;color:#fff;padding:2px 9px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 @keyframes nbglow{0%,100%{box-shadow:0 0 0 0 rgba(255,212,59,.0),0 4px 12px rgba(0,0,0,.12)}50%{box-shadow:0 0 0 4px rgba(255,212,59,.55),0 4px 16px rgba(0,0,0,.18)}}
 @media (prefers-reduced-motion:reduce){.nb-c{animation:none}}
+.teach-line{max-width:var(--w-col);margin:22px auto 0;padding:12px 14px;background:#f4f8ff;border:1px solid #cfe0f7;border-radius:14px;font-size:14px;line-height:1.7;color:#33506e;box-sizing:border-box}.teach-line a{font-weight:700}
+@media (max-width:640px){.teach-line{margin:18px 10px 0}}
+@media print{.teach-line{display:none}}
 .nb-more{max-width:var(--w-col);margin:-6px auto 18px}.newband.wide+.nb-more{max-width:none;margin:-4px 0 14px}
 .nb-more summary{cursor:pointer;font-size:14px;font-weight:700;color:#0b5cad;padding:6px 2px}
 .nb-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:6px}
@@ -267,6 +270,22 @@ def xmas_html(path):
 
 
 READING_PATHS = ("today/", "quiz/", "verse/index.html", "cards/index.html", "dictionary/index.html", "dictionary/books/", "dictionary/book-", "reading/")
+
+
+def teach_html(path):
+    """퍼즐 → 교사 자료 한 줄(2026-12-23). 퍼즐 글 이름이 성경 책으로 시작하면 그 책 활동지로 바로 연결."""
+    import urllib.parse as _up
+    from verse_lib import KO_BOOKS
+    book = ""
+    if path.startswith("posts/"):
+        b0 = _up.unquote(path[6:]).split("-")[0]
+        book = b0 if b0 in KO_BOOKS else ""
+    ws = "/worksheet/" + ("?" + _up.urlencode({"b": book, "c": 1}) if book else "")
+    label = f"{book} 활동지 만들기" if book else "성경 활동지 만들기"
+    return ('<!--TEACH--><p class="teach-line">🍎 주일학교·소그룹에서 쓰신다면 '
+            f'<a href="{ws}" data-ga="puzzle_to_worksheet">{label}</a>(빈칸 채우기·단어 찾기, 정답지 포함) · '
+            '<a href="/teachers/" data-ga="puzzle_to_teachers">교사 허브</a> · '
+            '<a href="/teachers/coloring/" data-ga="puzzle_to_coloring">성경 색칠북</a></p><!--/TEACH-->')
 
 
 def reading_html(path):
@@ -614,6 +633,12 @@ def apply(path, s):
     if path.startswith(READING_PATHS) and not path.startswith("reading/"):
         f0 = s.find("<footer")
         s = s[:f0] + reading_html(path) + "\n" + s[f0:]
+    # 퍼즐 → 교사 자료 한 줄(퍼즐 글·퍼즐 풀이 화면)
+    s = _strip(s, "TEACH")
+    if (path.startswith("posts/") and path != "posts/index.html") or path in ("play.html", "play2.html"):
+        f0 = s.find("<footer")
+        if f0 > 0:
+            s = s[:f0] + teach_html(path) + "\n" + s[f0:]
     # 계속 둘러보기(푸터 바로 위, 게임 화면 제외)
     s = _strip(s, "MORE")
     if not path.startswith(("play.html", "play2.html")):

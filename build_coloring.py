@@ -126,7 +126,11 @@ def page():
            f'<li><b>신청서 쓰기</b><span>이용권 종류에서 <b>{NAME}</b> 또는 <b>교사용 올인원 패키지</b>를 골라 주세요.</span>'
            f'<a class="r-btn main" href="{CP.FORM_URL}" target="_blank" rel="noopener" data-ga="coloring_buy" data-ga-label="form">🎫 신청서 쓰기 →</a></li>'
            '<li><b>코드 받기</b><span>입금을 확인하면 이메일로 코드(CRS-C1-…)를 보내 드려요. 아래 칸에 넣으면 32장이 모두 열려요.</span></li></ol>'
-           '<p class="r-note">자동 결제는 없어요. 1일·7일·1개월 이용권과 절기팩 코드로는 열리지 않는 별도 상품이에요.</p></div>')
+           '<p class="r-note">자동 결제는 없어요. 1일·7일·1개월 이용권과 절기팩 코드로는 열리지 않는 별도 상품이에요.</p>'
+           '<p class="r-note">함께 쓰면 좋은 교사 자료: <a href="/church-pack/" data-ga="coloring_to_allinone">교사용 올인원 구성 보기</a> · '
+           '<a href="/teachers/stickers/easter/" data-ga="coloring_to_easter_stickers">부활절 어린양 스티커팩</a> · '
+           '<a href="/teachers/stickers/" data-ga="coloring_to_stickers">어린양 칭찬 스티커(무료)</a> · '
+           '<a href="/teachers/" data-ga="coloring_to_teachers">교사 허브</a></p></div>')
     code = ('<div class="cb-code" id="code"><h2 style="margin-top:0">코드 넣기</h2>'
             '<label for="cbCode">이메일로 받은 색칠북 코드</label>'
             '<input id="cbCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CRS-C1-XXXX-XXXX-XXXX">'
