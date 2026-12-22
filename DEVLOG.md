@@ -1,4 +1,5 @@
 ## 2026-12-23
+- 절기팩 구매자 1명 이용기간 연장(만두 '2월 말까지'): 새로 보낸 절기팩 코드만 2027-02-28까지(서버 until_at, 3/1 0시 KST). 기능·권한 그대로. 안내 메일이 다른 주소로 가서 그동안 못 썼을 수 있어서. 옛 코드는 만두가 새 메일을 보낸 뒤 끔.
 - 화면 정리(site_chrome.py): 홈·교사 허브 NEW 표시는 앞 3개만(NEW_MAX), 나머지는 '새로 나온 자료 더 보기'로 접음. 달려가노라·온쉼 홍보는 주제 맞는 쪽에만(PILGRIM_PATHS 사전·지도·성경 본문 / ONSUIM_PATHS 묵상·모임·오늘의 말씀, 약 800쪽 → 363쪽), 모바일 떠 있는 알약은 1개만, 알약이 있으면 모바일 후원 마스코트 숨김, 이용권 사용 중이면 후원 마스코트 숨김.
 - 유료 견본: 절기팩 페이지에 '무료와 절기팩, 이렇게 달라요'(실제 칭찬판 20칸 양식으로 그린 전/후 그림, gen_pack_samples.py → images/samples/board-free·pack.jpg). 후원 페이지 이용권 신청에 교회 이름 넣은 말씀카드 견본 3장(기존 images/cards/church-sample-*). data-ga cp_cmp_to_stickers, pass_sample_click, pass_sample_to_studio.
 - 송구영신 보완: 새해 말씀뽑기에 '2027 성경 통독표' 안내 상자 추가(build_season.py, data-ga season_to_reading2027). 카톡 공유 이미지 3장 새로 그림(gen_og_newyear.py → images/og/newyear-guide·countdown·service.png) → 진행 가이드·카운트다운·예배 순서(/newyear/ 13쪽) og:image 교체(생성기 3곳도 같게). sitemap은 4쪽 lastmod만.
