@@ -143,8 +143,15 @@ function checkDonationCode(inputCode) {
         var raw = localStorage.getItem('crossero_donor');
         if (!raw) return;
         var d = JSON.parse(raw);
-        if (!d || !d.code || Date.now() > d.expiry) return;
-        if (d.checkedAt && Date.now() - d.checkedAt < 86400000) return;
+        if (!d || Date.now() > d.expiry) return;
+        // 코드 없이 저장된 값은 이 사이트가 만든 적이 없는 값이라 지운다(2026-12-23).
+        if (!d.code) {
+            localStorage.removeItem('crossero_donor');
+            if (typeof updatePremiumUI === 'function') updatePremiumUI();
+            return;
+        }
+        // 확인 시각이 미래로 적혀 있으면 믿지 않고 다시 확인한다.
+        if (d.checkedAt && d.checkedAt <= Date.now() && Date.now() - d.checkedAt < 86400000) return;
         crsPassRedeem(d.code).then(function (res) {
             if (res && res.reason === 'invalid') {
                 localStorage.removeItem('crossero_donor');
