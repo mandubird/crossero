@@ -152,10 +152,6 @@ def hub():
 <span class="badge">교사·리더</span>
 <h1>교사 허브 - 공과 자료 찾기</h1>
 <div class="sub">퍼즐, 성경사전, 게시글을 한 번에 검색하세요</div>
-<div class="summary">이번 주 공과에 쓸 자료를 빨리 찾고 싶은 교사와 리더를 위해 만들었습니다. 본문 이름이나 인물, 주제를 입력하면 퍼즐·사전·게시글에서 한꺼번에 찾아 줍니다. 예) 다윗, 요나, 십계명, 로마서</div>
-
-<div class="summary" style="margin-top:12px">교사 허브에서 찾을 수 있는 자료: 성경 가로세로 퍼즐 {len(PUZZLES)}개(책별·인물별·주제별), 인물·지명·사건 사전 {len(ENTRIES)}항목, 성경 66권 요약, 퍼즐 해설 게시글 230여 개입니다. 학년(유치부·초등부·중고등부·청년·장년)에 맞춰 고르려면 아래 대상별 모음을 이용하세요. 성탄 시즌에는 <a href="/christmas/">성탄 성극 대본·소품·활동지</a>도 함께 쓰실 수 있습니다. 겨울·여름성경학교를 준비한다면 <a href="/teachers/bible-school/">성경학교 진행 꾸러미</a>(진행표·공과·퀴즈·수료증)부터 보세요.</div>
-{HELPER}
 <div id="hub-search" style="margin:18px 0 6px;">
   <input id="q" type="search" placeholder="인물·책·주제 검색 (예: 다윗, 시편, 십계명)" aria-label="자료 검색" style="width:100%;padding:14px 16px;border:2px solid #bcd3f0;border-radius:12px;font-size:16px;">
   <div id="chips" style="margin:10px 0;display:flex;gap:8px;flex-wrap:wrap;">
@@ -169,6 +165,10 @@ def hub():
   <div id="results" class="cards"></div>
 </div>
 
+{HELPER}
+<div class="summary">이번 주 공과에 쓸 자료를 빨리 찾고 싶은 교사와 리더를 위해 만들었습니다. 본문 이름이나 인물, 주제를 입력하면 퍼즐·사전·게시글에서 한꺼번에 찾아 줍니다. 예) 다윗, 요나, 십계명, 로마서</div>
+
+<div class="summary" style="margin-top:12px">교사 허브에서 찾을 수 있는 자료: 성경 가로세로 퍼즐 {len(PUZZLES)}개(책별·인물별·주제별), 인물·지명·사건 사전 {len(ENTRIES)}항목, 성경 66권 요약, 퍼즐 해설 게시글 230여 개입니다. 학년(유치부·초등부·중고등부·청년·장년)에 맞춰 고르려면 아래 대상별 모음을 이용하세요. 성탄 시즌에는 <a href="/christmas/">성탄 성극 대본·소품·활동지</a>도 함께 쓰실 수 있습니다. 겨울·여름성경학교를 준비한다면 <a href="/teachers/bible-school/">성경학교 진행 꾸러미</a>(진행표·공과·퀴즈·수료증)부터 보세요.</div>
 <h2>대상별 퍼즐 모음</h2>
 {aud_cards}
 
@@ -206,7 +206,7 @@ def hub():
       }).filter(function(x){return x.s>0;}).sort(function(a,b){return b.s-a.s;}).map(function(x){return x.r;});
     } else { rows=rows.filter(function(r){return r.t!=='게시글';}); }
     cnt.textContent=k?('검색 결과 '+rows.length+'건'):'검색어를 입력하면 결과가 나타납니다. 아래는 추천 자료입니다.';
-    var show=rows.slice(0,k?60:12);
+    var show=rows.slice(0,k?60:6);
     res.innerHTML=show.map(function(r){return '<a class="card" href="'+r.u+'" data-ga="hub_result_click" data-ga-label="'+esc(r.t)+'"><span class="tag">'+esc(r.t)+'</span><b>'+esc(r.n)+'</b><span>'+esc(r.d)+'</span></a>';}).join('')||'<div class="note">검색 결과가 없습니다. 다른 단어로 찾아보세요.</div>';
   }
   fetch('/search-index.json').then(function(r){return r.json();}).then(function(j){data=j;render();});

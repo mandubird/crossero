@@ -124,6 +124,12 @@
   .vprint .pf{margin-top:6mm;font-size:8pt;color:#999}
 }
 
+.vmore{flex:1 1 100%;margin:2px 0 0;text-align:left}
+.vmore>summary{cursor:pointer;color:#556;font-size:14px;padding:8px 4px;list-style:none}
+.vmore>summary::-webkit-details-marker{display:none}
+.vmore>summary:before{content:'▸ '}.vmore[open]>summary:before{content:'▾ '}
+.vmore-b{display:flex;flex-wrap:wrap;gap:8px}
+
 .vchurch{margin:22px 0 0;padding:16px 16px 13px;border:2px solid #f3c37a;background:#fffaf0;border-radius:16px;text-align:left}
 .vchurch>b{display:block;font-size:17.5px;color:#7a4300;line-height:1.45}
 .vchurch>p{margin:6px 0 12px;font-size:15px;line-height:1.65;color:#4a3a20}
@@ -304,13 +310,15 @@
 <div class="vcard" id="vcard" role="link" tabindex="0" style="display:none"><div class="vtag" id="vtag"></div><p class="vtext" id="vtext"></p><div class="vref" id="vref"></div><div class="vmark">새해 말씀 뽑기 · 십자가로세로</div><div class="vhint">👆 카드를 눌러 사진·글꼴로 꾸미기 ›</div></div>
 <div class="vactions" id="vactions" style="display:none">
 <a class="vhero" id="vstudiolink" href="/verse/" data-ga="season_to_studio">🎨 사진·글꼴로 꾸며 저장<small>사진 200여 장 · 글꼴 42종 · 카톡·인스타·배경화면·인쇄</small></a>
-<button class="vbtn sub" id="vsave">📑 책갈피 이미지 저장</button>
 <button class="vbtn sub" id="vsavesq">🖼️ 카드 이미지 저장</button>
+<button class="vbtn sub" id="vshare">🔗 공유하기</button>
+<details class="vmore"><summary>다른 형식 · 책갈피</summary><div class="vmore-b">
+<button class="vbtn sub" id="vsave">📑 책갈피 이미지 저장</button>
 <button class="vbtn sub" id="vprint">🖨️ 책갈피 인쇄(4장)</button>
-<button class="vbtn sub" id="vshare">🔗 링크 공유</button>
+</div></details>
 </div>
 <div id="pgCtaSeason"></div>
-<div class="vchurch" id="church"><b>⛪ 송구영신 예배에서 함께 뽑으세요</b><p>새해 말씀 124장을 A4에 모아 인쇄해 잘라서 말씀 상자에 담으면 준비 끝이에요. <b>인쇄는 무료</b>예요.</p><div class="vchurch-btns"><button class="vbtn" type="button" data-ga="ny_church_print_free" onclick="var b=document.getElementById('vprintall');if(b)b.click();">🖨️ 말씀카드 124장 무료 인쇄</button><a class="vbtn sub" href="/verse/#church-print" data-ga="ny_church_to_batch">🎨 사진 카드로 예쁘게 · 교회 이름 넣기</a></div><p class="vnote2">교회 이름을 넣거나 워터마크 없이 인쇄하려면 이용권이 필요해요(1일 1,000원부터) · <a href="/support.html#pass" data-ga="ny_church_to_pass">이용권 안내</a> · <a href="/verse/new-year/guide/" data-ga="ny_church_to_guide">진행 가이드: 인원별 카드 수·30분 순서</a></p></div>
+<div class="vchurch" id="church"><b>⛪ 송구영신 예배에서 함께 뽑으세요</b><p>새해 말씀 124장을 A4에 모아 인쇄해 잘라서 말씀 상자에 담으면 준비 끝이에요. <b>인쇄는 무료</b>예요.</p><div class="vchurch-btns"><button class="vbtn" type="button" onclick="var b=document.getElementById('vprintall');if(b)(b.setAttribute('data-ga-label','church_box'),b.click(),b.removeAttribute('data-ga-label'));">🖨️ 말씀카드 124장 무료 인쇄</button><a class="vbtn sub" href="/verse/#church-print" data-ga="ny_church_to_batch">🎨 사진 카드로 예쁘게 · 교회 이름 넣기</a></div><p class="vnote2">교회 이름을 넣거나 워터마크 없이 인쇄하려면 이용권이 필요해요(1일 1,000원부터) · <a href="/support.html#pass" data-ga="ny_church_to_pass">이용권 안내</a> · <a href="/verse/new-year/guide/" data-ga="ny_church_to_guide">진행 가이드: 인원별 카드 수·30분 순서</a></p></div>
 <div style="text-align:left;margin-top:34px"><p style="font-size:16px;line-height:1.9;margin:0 0 14px">새해를 맞아 한 해 동안 마음에 품을 말씀을 뽑아 보는 풍습이 한국 교회와 가정에 널리 이어져 오고 있습니다. 올해 무엇을 이루겠다는 다짐보다 &#x27;이 한 해를 어떤 말씀 위에 세울까&#x27;를 먼저 묻는 시간이라고 할 수 있습니다.</p><p style="font-size:16px;line-height:1.9;margin:0 0 14px">십자가로세로의 새해 말씀 뽑기에서는 새로움, 인도하심, 소망, 감사, 축복의 주제로 고른 구절 중 한 장을 뽑을 수 있습니다. 뽑은 말씀은 책갈피 이미지로 저장하거나 인쇄해 지갑과 책상, 성경 사이에 두고 한 해 동안 꺼내 읽어 보세요.</p></div>
 <h2 style="text-align:left;margin-top:30px">이렇게 해 보세요</h2>
 <ol class="steps"><li>마음을 고요히 하고 올해 하나님께 구하고 싶은 것을 한 문장으로 떠올립니다.</li><li>&#x27;말씀 뽑기&#x27;를 눌러 한 장을 뽑습니다. 마음에 안 든다고 다시 뽑기보다 첫 장을 먼저 천천히 읽어 보세요.</li><li>카드를 저장하거나 인쇄해 한 해 동안 곁에 두고, 가정이나 소그룹에서는 서로 뽑은 말씀을 나눕니다.</li></ol>
@@ -408,7 +416,7 @@
     var url=location.origin+location.pathname; if(window.crsTrack)window.crsTrack('season_share',{season:window.__SEASON});
     var t=window.__LABEL+' - 십자가로세로';
     if(navigator.share){ navigator.share({title:t,text:cur?cur.text:t,url:url}).catch(function(){}); return; }
-    if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ $('vshare').textContent='✅ 링크 복사됨'; setTimeout(function(){$('vshare').textContent='🔗 링크 공유';},1800); }); } else { prompt('링크를 복사하세요',url); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ $('vshare').textContent='✅ 링크 복사됨'; setTimeout(function(){$('vshare').textContent='🔗 공유하기';},1800); }); } else { prompt('링크를 복사하세요',url); }
   });
   var allBtn=$('vprintall');
   if(allBtn){

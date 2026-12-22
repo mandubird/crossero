@@ -296,7 +296,7 @@ body:not(.has-pass).has-name .cn-lock{display:block}
     try{
       if(!keys){ var r=await fetch('/teachers/stickers/easter/f/keys.json',{cache:'no-cache'}); keys=await r.json(); }
       var u=await EasterPack.unlock(c, keys);
-      if(u.ok){ key=u.key; try{localStorage.setItem(K,c.trim());}catch(e){} dl.hidden=false; say('열렸어요. 아래에서 내려받으세요.','ok'); if(window.gtag) gtag('event','easter_pack_unlock'); }
+      if(u.ok){ key=u.key; try{localStorage.setItem(K,c.trim());}catch(e){} dl.hidden=false; say('열렸어요. 아래에서 내려받으세요.','ok'); if(window.crsTrack){crsTrack('easter_pack_unlock');crsTrack('entitlement_activated',{product:'easter_pack'});}; }
       else { dl.hidden=true; if(!quiet) say('맞지 않는 코드예요. 받은 이메일의 코드를 다시 확인해 주세요.','bad'); else say(''); try{ if(quiet) localStorage.removeItem(K);}catch(e){} }
     }catch(e){ say('파일을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.','bad'); }
     go.disabled=false;

@@ -240,7 +240,7 @@ JS = r"""
     try{
       if(!keys){ var r=await fetch(F+'keys.json',{cache:'no-cache'}); keys=await r.json(); }
       var u=await ColoringPack.unlock(c, keys);
-      if(u.ok){ key=u.key; try{localStorage.setItem(K,c.trim());}catch(e){} open(true); say('32장이 모두 열렸어요. 그림마다 ‘그림 + 가이드 인쇄’를 누르세요.','ok'); if(window.gtag) gtag('event','coloring_unlock'); }
+      if(u.ok){ key=u.key; try{localStorage.setItem(K,c.trim());}catch(e){} open(true); say('32장이 모두 열렸어요. 그림마다 ‘그림 + 가이드 인쇄’를 누르세요.','ok'); if(window.crsTrack){crsTrack('coloring_unlock');crsTrack('entitlement_activated',{product:'coloring'});}; }
       else { open(false); if(!quiet) say('맞지 않는 코드예요. 받은 이메일의 코드를 다시 확인해 주세요.','bad'); else { say(''); try{localStorage.removeItem(K);}catch(e){} } }
     }catch(e){ say('파일을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.','bad'); }
     go.disabled=false;

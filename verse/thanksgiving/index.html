@@ -124,6 +124,12 @@
   .vprint .pf{margin-top:6mm;font-size:8pt;color:#999}
 }
 
+.vmore{flex:1 1 100%;margin:2px 0 0;text-align:left}
+.vmore>summary{cursor:pointer;color:#556;font-size:14px;padding:8px 4px;list-style:none}
+.vmore>summary::-webkit-details-marker{display:none}
+.vmore>summary:before{content:'▸ '}.vmore[open]>summary:before{content:'▾ '}
+.vmore-b{display:flex;flex-wrap:wrap;gap:8px}
+
 .vchurch{margin:22px 0 0;padding:16px 16px 13px;border:2px solid #f3c37a;background:#fffaf0;border-radius:16px;text-align:left}
 .vchurch>b{display:block;font-size:17.5px;color:#7a4300;line-height:1.45}
 .vchurch>p{margin:6px 0 12px;font-size:15px;line-height:1.65;color:#4a3a20}
@@ -304,10 +310,12 @@
 <div class="vcard" id="vcard" role="link" tabindex="0" style="display:none"><div class="vtag" id="vtag"></div><p class="vtext" id="vtext"></p><div class="vref" id="vref"></div><div class="vmark">추수감사 말씀 뽑기 · 십자가로세로</div><div class="vhint">👆 카드를 눌러 사진·글꼴로 꾸미기 ›</div></div>
 <div class="vactions" id="vactions" style="display:none">
 <a class="vhero" id="vstudiolink" href="/verse/" data-ga="season_to_studio">🎨 사진·글꼴로 꾸며 저장<small>사진 200여 장 · 글꼴 42종 · 카톡·인스타·배경화면·인쇄</small></a>
-<button class="vbtn sub" id="vsave">📑 책갈피 이미지 저장</button>
 <button class="vbtn sub" id="vsavesq">🖼️ 카드 이미지 저장</button>
+<button class="vbtn sub" id="vshare">🔗 공유하기</button>
+<details class="vmore"><summary>다른 형식 · 책갈피</summary><div class="vmore-b">
+<button class="vbtn sub" id="vsave">📑 책갈피 이미지 저장</button>
 <button class="vbtn sub" id="vprint">🖨️ 책갈피 인쇄(4장)</button>
-<button class="vbtn sub" id="vshare">🔗 링크 공유</button>
+</div></details>
 </div>
 <div id="pgCtaSeason"></div>
 
@@ -408,7 +416,7 @@
     var url=location.origin+location.pathname; if(window.crsTrack)window.crsTrack('season_share',{season:window.__SEASON});
     var t=window.__LABEL+' - 십자가로세로';
     if(navigator.share){ navigator.share({title:t,text:cur?cur.text:t,url:url}).catch(function(){}); return; }
-    if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ $('vshare').textContent='✅ 링크 복사됨'; setTimeout(function(){$('vshare').textContent='🔗 링크 공유';},1800); }); } else { prompt('링크를 복사하세요',url); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ $('vshare').textContent='✅ 링크 복사됨'; setTimeout(function(){$('vshare').textContent='🔗 공유하기';},1800); }); } else { prompt('링크를 복사하세요',url); }
   });
   var allBtn=$('vprintall');
   if(allBtn){

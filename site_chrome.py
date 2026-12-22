@@ -518,7 +518,8 @@ def apply(path, s):
     # 교사 허브: 통독표·달력 인쇄 배너
     s = _strip(s, "NEWBAND") if path == "teachers/index.html" else s
     if path == "teachers/index.html":
-        s = re.sub(r'(<div class="sub">[^<]*</div>)', lambda m: m.group(1) + "\n" + newband_html("teach"), s, count=1)
+        # 2026-12-22: 검색·3문항 도우미를 맨 위에 두고, 새 자료 띠는 그 아래(대상별 퍼즐 모음 앞)로 옮김(명세서 v2 7.1)
+        s = s.replace('<h2>대상별 퍼즐 모음</h2>', '<!--NEWBAND--><h2>새로 나온 교사 자료</h2>' + newband_html("teach").replace('<!--NEWBAND-->', '', 1) + '\n<h2>대상별 퍼즐 모음</h2>', 1)
     # 홈: 성경 콘텐츠 둘러보기(내부 링크)
     s = _strip(s, "EXPLORE")
     if path == "index.html" and "</main>" in s:

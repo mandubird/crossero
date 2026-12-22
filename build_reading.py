@@ -214,7 +214,7 @@ JS_CHECK = r"""
       var dt=parse(S.start);dt=new Date(dt.getTime()+(day-1)*864e5);
       h='<div class="k">'+day+'일차 · '+(dt.getMonth()+1)+'월 '+dt.getDate()+'일 오늘 분량</div><div class="big">'+lab+'</div>'+
         (done?'<div class="k" style="margin-bottom:8px">🎉 오늘 분량을 다 읽었어요</div><button class="r-btn sub" id="btnTodayUndo" type="button">체크 해제</button>':
-          '<button class="r-btn ok" id="btnTodayDone" type="button" data-ga="reading_today_done">✅ 오늘 분량 다 읽었어요'+(n?' ('+n+'/'+total+'장 체크됨)':'')+'</button>')+
+          '<button class="r-btn ok" id="btnTodayDone" type="button">✅ 오늘 분량 다 읽었어요'+(n?' ('+n+'/'+total+'장 체크됨)':'')+'</button>')+
         '<div class="r-links" style="margin-top:6px">'+linksFor(r[0],r[1])+'</div>';
       var behind=(r[1]+1)-countRead(0,r[1]+1);
       if(behind>0&&!(done&&behind===0))h+='<div class="k" style="margin-top:10px">계획표보다 '+behind+'장 남았어요. 괜찮아요, 아래 “다음에 읽을 곳”부터 이어 읽으면 돼요.</div>';

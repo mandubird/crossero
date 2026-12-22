@@ -227,6 +227,9 @@ function checkDonationCode(inputCode) {
 
     // 로컬 스토리지 저장 (기존 supportData와 이름을 맞추려면 'supportData'로 변경 가능)
     localStorage.setItem('crossero_donor', JSON.stringify(donorInfo));
+    // 구매 흐름 마지막 단계(코드 적용). 관리자 테스트 코드는 집계에서 빼려고 이 기기를 내부용으로 표시한다.
+    try { if (inputCode === 'CRS-M1-JZ9B') localStorage.setItem('crs_internal', '1'); } catch (e) {}
+    try { if (window.crsTrack && inputCode !== 'CRS-M1-JZ9B') window.crsTrack('entitlement_activated', { product: 'pass', plan: inputCode.slice(4, 6) }); } catch (e) {}
     
     const printMsg = printCount === -1 ? "무제한" : `${printCount}회`;
     alert(`인증 성공! [${typeName}]\n인쇄 가능 횟수: ${printMsg}`);

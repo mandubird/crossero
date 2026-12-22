@@ -13,6 +13,12 @@ from season_picks import SEASONS
 from verse_lib import KO_BOOKS, load_text, verse_slug
 
 CSS = bv.CSS + """
+.vmore{flex:1 1 100%;margin:2px 0 0;text-align:left}
+.vmore>summary{cursor:pointer;color:#556;font-size:14px;padding:8px 4px;list-style:none}
+.vmore>summary::-webkit-details-marker{display:none}
+.vmore>summary:before{content:'▸ '}.vmore[open]>summary:before{content:'▾ '}
+.vmore-b{display:flex;flex-wrap:wrap;gap:8px}
+
 .vchurch{margin:22px 0 0;padding:16px 16px 13px;border:2px solid #f3c37a;background:#fffaf0;border-radius:16px;text-align:left}
 .vchurch>b{display:block;font-size:17.5px;color:#7a4300;line-height:1.45}
 .vchurch>p{margin:6px 0 12px;font-size:15px;line-height:1.65;color:#4a3a20}
@@ -104,7 +110,7 @@ JS = r"""
     var url=location.origin+location.pathname; if(window.crsTrack)window.crsTrack('season_share',{season:window.__SEASON});
     var t=window.__LABEL+' - 십자가로세로';
     if(navigator.share){ navigator.share({title:t,text:cur?cur.text:t,url:url}).catch(function(){}); return; }
-    if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ $('vshare').textContent='✅ 링크 복사됨'; setTimeout(function(){$('vshare').textContent='🔗 링크 공유';},1800); }); } else { prompt('링크를 복사하세요',url); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ $('vshare').textContent='✅ 링크 복사됨'; setTimeout(function(){$('vshare').textContent='🔗 공유하기';},1800); }); } else { prompt('링크를 복사하세요',url); }
   });
   var allBtn=$('vprintall');
   if(allBtn){
@@ -163,13 +169,15 @@ def render(key, cfg, text):
 <div class="vcard" id="vcard" role="link" tabindex="0" style="display:none"><div class="vtag" id="vtag"></div><p class="vtext" id="vtext"></p><div class="vref" id="vref"></div><div class="vmark">{esc(cfg['label'])} · 십자가로세로</div><div class="vhint">👆 카드를 눌러 사진·글꼴로 꾸미기 ›</div></div>
 <div class="vactions" id="vactions" style="display:none">
 <a class="vhero" id="vstudiolink" href="/verse/" data-ga="season_to_studio">🎨 사진·글꼴로 꾸며 저장<small>사진 200여 장 · 글꼴 42종 · 카톡·인스타·배경화면·인쇄</small></a>
-<button class="vbtn sub" id="vsave">📑 책갈피 이미지 저장</button>
 <button class="vbtn sub" id="vsavesq">🖼️ 카드 이미지 저장</button>
+<button class="vbtn sub" id="vshare">🔗 공유하기</button>
+<details class="vmore"><summary>다른 형식 · 책갈피</summary><div class="vmore-b">
+<button class="vbtn sub" id="vsave">📑 책갈피 이미지 저장</button>
 <button class="vbtn sub" id="vprint">🖨️ 책갈피 인쇄(4장)</button>
-<button class="vbtn sub" id="vshare">🔗 링크 공유</button>
+</div></details>
 </div>
 <div id="pgCtaSeason"></div>
-{('<div class="vchurch" id="church">''<b>⛪ 송구영신 예배에서 함께 뽑으세요</b>'f'<p>새해 말씀 {len(pool)}장을 A4에 모아 인쇄해 잘라서 말씀 상자에 담으면 준비 끝이에요. <b>인쇄는 무료</b>예요.</p>''<div class="vchurch-btns">'f'<button class="vbtn" type="button" data-ga="ny_church_print_free" onclick="var b=document.getElementById(\'vprintall\');if(b)b.click();">🖨️ 말씀카드 {len(pool)}장 무료 인쇄</button>''<a class="vbtn sub" href="/verse/#church-print" data-ga="ny_church_to_batch">🎨 사진 카드로 예쁘게 · 교회 이름 넣기</a>''</div>''<p class="vnote2">교회 이름을 넣거나 워터마크 없이 인쇄하려면 이용권이 필요해요(1일 1,000원부터) · <a href="/support.html#pass" data-ga="ny_church_to_pass">이용권 안내</a> · <a href="/verse/new-year/guide/" data-ga="ny_church_to_guide">진행 가이드: 인원별 카드 수·30분 순서</a></p>''</div>') if key == 'new-year' else ''}
+{('<div class="vchurch" id="church">''<b>⛪ 송구영신 예배에서 함께 뽑으세요</b>'f'<p>새해 말씀 {len(pool)}장을 A4에 모아 인쇄해 잘라서 말씀 상자에 담으면 준비 끝이에요. <b>인쇄는 무료</b>예요.</p>''<div class="vchurch-btns">'f'<button class="vbtn" type="button" onclick="var b=document.getElementById(\'vprintall\');if(b)(b.setAttribute(\'data-ga-label\',\'church_box\'),b.click(),b.removeAttribute(\'data-ga-label\'));">🖨️ 말씀카드 {len(pool)}장 무료 인쇄</button>''<a class="vbtn sub" href="/verse/#church-print" data-ga="ny_church_to_batch">🎨 사진 카드로 예쁘게 · 교회 이름 넣기</a>''</div>''<p class="vnote2">교회 이름을 넣거나 워터마크 없이 인쇄하려면 이용권이 필요해요(1일 1,000원부터) · <a href="/support.html#pass" data-ga="ny_church_to_pass">이용권 안내</a> · <a href="/verse/new-year/guide/" data-ga="ny_church_to_guide">진행 가이드: 인원별 카드 수·30분 순서</a></p>''</div>') if key == 'new-year' else ''}
 <div style="text-align:left;margin-top:34px">{''.join(f'<p style="font-size:16px;line-height:1.9;margin:0 0 14px">{esc(p)}</p>' for p in cfg['intro'])}</div>
 <h2 style="text-align:left;margin-top:30px">이렇게 해 보세요</h2>
 <ol class="steps">{''.join(f'<li>{esc(s)}</li>' for s in cfg['how'])}</ol>

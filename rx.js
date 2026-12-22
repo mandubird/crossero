@@ -37,7 +37,6 @@
   }
   function track(kind, item) {
     try { if (window.crsTrack) window.crsTrack('rx_' + kind, { label: item, page_path: location.pathname }); } catch (e) {}
-    try { if (typeof window.clarity === 'function') window.clarity('event', 'rx_' + kind); } catch (e) {}
   }
 
   var css = '.rx{margin:22px auto 6px;max-width:820px;padding:14px 16px;border:1px solid var(--line,#dbe6f3);border-radius:14px;background:var(--card,#fff)}' +
