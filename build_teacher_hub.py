@@ -77,7 +77,7 @@ def card_list(items):
 def audience_page(a):
     items = [p for p in PUZZLES if a["tag"] in p["tags"]]
     faq = [(f"{a['name']} 모임에서 성경 퍼즐은 어떻게 쓰나요?", a["tips"][0]),
-           ("퍼즐은 무료인가요?", "퍼즐 풀이는 회원가입 없이 무료입니다. 인쇄 기능은 후원 이용권을 인증한 뒤 사용할 수 있고, 교회 시범 이용 신청도 받고 있습니다.")]
+           ("퍼즐은 무료인가요?", "퍼즐 풀이는 회원가입 없이 무료입니다. 인쇄 기능은 이용권을 인증한 뒤 사용할 수 있고, 교회 시범 이용 신청도 받고 있습니다.")]
     ld = '<script type="application/ld+json">' + json.dumps({
         "@context": "https://schema.org", "@type": "FAQPage",
         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}, ensure_ascii=False) + "</script>"

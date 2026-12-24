@@ -87,7 +87,7 @@ FAQ = [
     ("절기팩에 부활절 스티커팩도 포함되나요?", "아니요. 교회 절기팩 5,900원에는 출석판·칭찬판 맞춤 제작 기능과 절기 자료가 포함되고, 부활절 어린양 스티커팩은 별도 상품 2,900원이에요. 스티커팩과 성경 색칠북(3,900원)까지 함께 쓰려면 교사용 올인원 패키지 8,900원을 선택해 주세요."),
     ("교사용 올인원 패키지에는 무엇이 들어 있나요?", "교회 절기팩(5,900원)의 모든 기능과 절기 자료에 부활절 어린양 스티커팩(2,900원)과 성경 핵심 사건 색칠북 32장(3,900원)이 더해져요. 따로 사면 12,700원이에요. 절기팩 코드(CRS-S1-), 스티커팩 코드(CRS-E1-), 색칠북 코드(CRS-C1-)를 함께 보내 드려요."),
     ("자동으로 다시 결제되나요?", "아니요. 기간이 끝나면 그대로 끝나고, 자동 결제는 없어요."),
-    ("결제는 어떻게 하나요?", "계좌로 입금하고 신청서를 쓰시면, 입금을 확인한 뒤 이메일로 이용 코드를 보내 드려요. 코드는 후원 페이지의 코드 입력 칸에 넣으면 바로 열려요."),
+    ("결제는 어떻게 하나요?", "계좌로 입금하고 신청서를 쓰시면, 입금을 확인한 뒤 이메일로 이용 코드를 보내 드려요. 코드는 이용권 안내 페이지의 코드 입력 칸에 넣으면 바로 열려요."),
 ]
 
 
@@ -141,7 +141,7 @@ def buy_html():
             '<details class="cp-other"><summary>다른 기간 이용권 보기</summary>'
             f'<table class="r-table"><thead><tr><th>기간</th><th>금액</th><th>인쇄</th></tr></thead><tbody>{rows}</tbody></table>'
             '<p class="r-note">모든 이용권에서 교회 이름 넣기·워터마크 없애기·정답 바로 보기가 열려요. 신청 방법은 같아요. '
-            '<a href="/support.html#pass" data-ga="church_pack_buy" data-ga-label="support">후원 페이지에서 보기 →</a></p></details>')
+            '<a href="/support.html#pass" data-ga="church_pack_buy" data-ga-label="support">이용권 안내에서 보기 →</a></p></details>')
 
 
 CSS = """
@@ -230,7 +230,7 @@ def build():
 <h2>자주 묻는 질문</h2>
 {br.faq_html(FAQ)}
 {seller_html()}
-<p class="r-note">처음 오셨다면 <a href="/flyer/">교회 행사 전단지</a>, <a href="/c/">교회 초대 QR</a>이나 <a href="/newyear/">송구영신·신년 예배 순서</a>부터 무료로 써 보세요. 이용권 코드는 <a href="/support.html#pass">후원 페이지</a>에서 입력해요.</p>
+<p class="r-note">처음 오셨다면 <a href="/flyer/">교회 행사 전단지</a>, <a href="/c/">교회 초대 QR</a>이나 <a href="/newyear/">송구영신·신년 예배 순서</a>부터 무료로 써 보세요. 이용권 코드는 <a href="/support.html#code-section">이용권 안내 페이지</a>에서 입력해요.</p>
 </main>"""
     html = br.page_head("성탄~설 교회 절기팩 5,900원 · 교사용 올인원 8,900원 | 십자가로세로", desc, PATH, ld, extra_css=CSS)
     html += "\n" + body + "\n" + br.tail(JS)

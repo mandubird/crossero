@@ -322,7 +322,7 @@ body:has(#premium-badge) .peek{display:none}
   function say(t,c){msg.textContent=t;msg.className='es-msg'+(c?' '+c:'');}
   async function tryCode(c, quiet){
     if(!window.crypto||!crypto.subtle){say('이 브라우저에서는 열 수 없어요. 크롬·사파리 최신 버전으로 열어 주세요.','bad');return;}
-    if(!EasterPack.norm(c)){ if(!quiet) say(!c.trim()?'코드를 넣어 주세요.':(/^\s*CRS-?S1/i.test(c)?'절기팩 코드는 후원 페이지에서 넣는 코드예요. 절기팩과 함께 받은 CRS-E1- 코드를 넣어 주세요.':'이 팩 전용 코드(CRS-E1-로 시작, 12글자)가 필요해요. 받은 코드를 그대로 붙여 넣어 주세요.'),'bad'); return; }
+    if(!EasterPack.norm(c)){ if(!quiet) say(!c.trim()?'코드를 넣어 주세요.':(/^\s*CRS-?S1/i.test(c)?'절기팩 코드는 이용권 안내 페이지에서 넣는 코드예요. 절기팩과 함께 받은 CRS-E1- 코드를 넣어 주세요.':'이 팩 전용 코드(CRS-E1-로 시작, 12글자)가 필요해요. 받은 코드를 그대로 붙여 넣어 주세요.'),'bad'); return; }
     go.disabled=true; say('확인하는 중…');
     try{
       if(!keys){ var r=await fetch('/teachers/stickers/easter/f/keys.json',{cache:'no-cache'}); keys=await r.json(); }
