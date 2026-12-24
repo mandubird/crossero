@@ -23,7 +23,7 @@ def load():
     ups = {u["id"]: u for u in json.loads((HERE / "more_uploads.json").read_text())}
     for s in json.loads((HERE / "more_sets.json").read_text()):
         u = ups.get(s["id"])
-        if not u:
+        if not u or u.get("status") == "private":  # 비공개로 돌린 영상은 댓글을 달 일이 없으니 뺀다
             continue
         rows.append(dict(id=s["id"], vid=u["video_id"], date=u["date"], time=u["time_kst"], title=s["yt"]["title"], pin=s["yt"]["pinned_comment"]))
     for s in json.loads((HERE / "extra_sets.json").read_text()):

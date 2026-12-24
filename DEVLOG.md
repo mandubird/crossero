@@ -2,6 +2,15 @@
 
 새 기록을 위에 추가한다. 형식: 날짜 · 무엇을 · 왜 · 바꾼 파일.
 
+## 2026-12-24 쇼츠의 2027년 설날 날짜 바로잡음 (2월 6일 → 2월 7일)
+- 왜: 쇼츠 4편과 릴스 문구가 2027년 설날을 2월 6일(토)로 알리고 있었음. 맞는 날짜는 2월 7일(일)(우주항공청 2027년 월력요항, 연휴 2/6~2/8 + 대체공휴일 2/9). 한국과 중국은 시차 때문에 음력 새해가 하루 다른 해가 있는데 2027년이 그런 해(중국 2/6, 한국 2/7). 사이트(reading/calendar, 말씀 뽑기 등)는 처음부터 2/7로 맞음. 만두 "네, 고쳐 줘".
+- 자료: `build_more_sets.py`·`more_sets.json`의 날짜를 모두 2월 7일(일)로 고침 → `PINNED_COMMENTS.md`·`REELS_CAPTIONS.md` 다시 만듦. 비공개 영상(more_uploads.json status "private")은 고정댓글·릴스 목록에서 빠지게 `build_pinned_list.py` 수정.
+- 유튜브(스튜디오에서 저장 확인): 12/15 m1215_ox(v2qeqKtUrNA)는 영상 속 OX 정답이 틀려 공개 → 비공개(삭제 안 함). 1/11 m0111_chat(0sjpwB7S0sw)은 영상에 날짜가 없어 설명만 고침, 예약 그대로.
+- 새 영상: 1/13 e0113_flyer, 1/15 m0115_img를 다시 렌더링해 날짜 장면 확인함(12.9초, 14.5초). 올린 결과는 아래 '교체' 줄에 적는다.
+- 교체: 아직 안 함(옛 영상 mN5GwyNv8KQ·vHouBROUScE가 예약된 상태). 새 영상을 같은 날짜·시간에 예약한 뒤 옛 영상은 예약을 풀어 비공개로 두고, more_uploads.json의 영상 ID를 바꾸고 build_pinned_list.py·build_reels_list.py와 붙여넣기 페이지를 다시 만든다.
+- 인스타 릴스 확인(2026-12-24): 12/15 릴스는 공개 중(틀린 정답), 1/11 08:00 릴스는 예약됨(캡션에 2월 6일). 1/12~1/15 8편은 아직 예약 안 됨(예약 목록 마지막은 1/11 저녁) → 예약할 때 새 영상과 고친 캡션을 쓴다.
+- 붙여넣기 페이지(같은 주소): 1/11·1/15 문구 고침, 12/15 편 뺌. 체크 기록은 그대로.
+
 ## 2026-12-24 고정댓글 붙여넣기 페이지 새로 고침
 - 왜: 만두 "완료됨 눌러도 적용이 안되", "새로올라간 리스트도 안나와", "딱 오늘 올릴것만 보이는게 좋지".
 - 무엇: 첫 화면은 오늘 올라가는 영상만, 탭은 오늘·밀린 것·예정·달았음. 낮 12시가 잘못 보이던 시간 표시 오류 수정. '달았음' 체크는 페이지 db의 pins/{영상ID}에 저장(쓰기는 페이지 주인·편집자만, db 규칙 write admin)이라 다른 기기에서도 유지.
@@ -115,7 +124,7 @@
 - 무엇: 오전 8시 34편(12/13~1/15) + 저녁 8시 15편(1/1~1/15) = 49편.
   - 오전: 새 인사말·문구 모음(crossero.com/greetings/, feat-greetings 브랜치)으로 안내. 받는 사람별 카톡 인사 3개(chat 21편), 양띠 이미지 5종 고르기(images 4편), 인사에 붙이는 말씀 빈칸(verse), 새해·성탄 상식 OX·퀴즈. 1/3·1/10 주일은 새해 말씀 뽑기(verse/new-year/).
   - 저녁(1월): 통독(reading/, reading/2027/), 교회 초대 QR(c/), 행사 전단지(flyer/), 오늘의 말씀(today/), 가로세로 3편. 통독 첫 2주에 맞춰 창세기 문제 위주.
-- 확인한 사실: 2027 = 정미년(양띠, 천간 정=불=붉은 양), 2027 설날 = 2월 6일(토, 한국천문연구원 음양력). 모든 성경 문장은 data/bible에서 대조(build_more_sets.py의 check()가 틀리면 멈춤). 수 1:9는 개역한글 "마음을 강하게 하고 담대히 하라". 창 1:16은 '두 큰 광명'이라 해·달 문제는 뺌. 화면 글꼴(Pretendard)에 한자가 없어 화면 글에서는 한자를 뺌.
+- 확인한 사실: 2027 = 정미년(양띠, 천간 정=불=붉은 양), 2027 설날 = ~~2월 6일(토)~~ → 2월 7일(일)이 맞음(2026-12-24 정정). 모든 성경 문장은 data/bible에서 대조(build_more_sets.py의 check()가 틀리면 멈춤). 수 1:9는 개역한글 "마음을 강하게 하고 담대히 하라". 창 1:16은 '두 큰 광명'이라 해·달 문제는 뺌. 화면 글꼴(Pretendard)에 한자가 없어 화면 글에서는 한자를 뺌.
 - 바꾼 파일: `youtube_shorts_generator/generate_daily.py`(chat·images 형식 추가, `SHORTS_SETS=more`면 more_sets.json → output/more), `youtube_shorts_generator/build_more_sets.py`(49편 데이터 생성, 저장소 루트에 greetings_data.py 필요), `more_sets.json`, `images/greetings/2027-*.jpg`(feat-greetings와 같은 파일).
 - 만들기: `python3 youtube_shorts_generator/build_more_sets.py` 후 `cd youtube_shorts_generator && SHORTS_SETS=more CROSSERO_FONT=... python3 generate_daily.py`.
 - 확인표(영상 미리보기 포함): https://claude.ai/artifact/8EUQ8HB5bmmGcBRMHimo6F
