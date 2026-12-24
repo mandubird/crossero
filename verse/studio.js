@@ -542,7 +542,7 @@
     bindCheck('vsShadow', 'shadow'); bindCheck('vsBox', 'box'); bindCheck('vsRef', 'showRef');
     var ml = $('vsMark'); ml.checked = true;
     if (isDonor()) { $('vsMarkNote').textContent = '이용권 적용 중: 워터마크 없이 저장됩니다 🙏'; ml.disabled = true; ml.checked = false; S.mark = false; }
-    else { $('vsMarkNote').innerHTML = '작은 워터마크가 들어갑니다. <a href="/support.html" data-ga="studio_to_support">이용권으로 워터마크 없이 저장</a>할 수 있어요.'; ml.disabled = true; S.mark = true; }
+    else { $('vsMarkNote').innerHTML = '작은 워터마크가 들어갑니다. <a href="/support.html#pass" data-ga="studio_to_support">이용권으로 워터마크 없이 저장</a>할 수 있어요.'; ml.disabled = true; S.mark = true; }
     var al = $('vsAlign'); al.value = S.align; al.addEventListener('change', function () { S.align = al.value; refresh(); });
 
     // 말씀 직접 고르기
@@ -605,7 +605,7 @@
           api.setVerse({ ref: r, text: t, topic: '' }); track('studio_custom_text', { len: t.length });
         });
       } else {
-        cu.innerHTML = '<div class="vs-lock">🔒 이용권이 있으면 <b>직접 쓴 문장이나 원하는 본문을 붙여넣어</b> 카드로 만들 수 있어요.<br><a href="/support.html" data-ga="studio_custom_to_support">이용권 안내 보기 →</a></div>';
+        cu.innerHTML = '<div class="vs-lock">🔒 이용권이 있으면 <b>직접 쓴 문장이나 원하는 본문을 붙여넣어</b> 카드로 만들 수 있어요.<br><a href="/support.html#pass" data-ga="studio_custom_to_support">이용권 안내 보기 →</a></div>';
       }
     }
 
@@ -619,7 +619,7 @@
         : '이름을 입력하면 카드 위에서 <b>미리보기</b>로 볼 수 있어요. 저장·인쇄·공유한 이미지에 이름을 넣는 것은 이용권 기능입니다.') + '</p>' +
         '<label for="vsChurchIn">교회·모임 이름</label><input type="text" id="vsChurchIn" maxlength="24" placeholder="예: 은혜교회 청년부">' +
         '<div class="vs-act" style="margin-top:10px"><button type="button" class="alt" id="vsChurchClr">이름 지우기</button></div>' +
-        (donor ? '' : '<div class="vs-lock" style="margin-top:10px">🔒 이용권이 있으면 <b>우리 교회·모임 이름</b>이 저장·인쇄에 들어갑니다. 새해 말씀카드를 교회명과 함께 한꺼번에 인쇄해 나눠 보세요.<br><a href="/support.html" data-ga="studio_church_to_support">이용권 안내 보기 →</a></div>');
+        (donor ? '' : '<div class="vs-lock" style="margin-top:10px">🔒 이용권이 있으면 <b>우리 교회·모임 이름</b>이 저장·인쇄에 들어갑니다. 새해 말씀카드를 교회명과 함께 한꺼번에 인쇄해 나눠 보세요.<br><a href="/support.html#pass" data-ga="studio_church_to_support">이용권 안내 보기 →</a></div>');
       var ci = $('vsChurchIn'); ci.value = S.church || '';
       ci.addEventListener('input', function () { S.church = ci.value.trim().slice(0, 24); touched = true; churchNote(); refresh(); });
       $('vsChurchClr').addEventListener('click', function () { ci.value = ''; S.church = ''; churchNote(); refresh(); });
