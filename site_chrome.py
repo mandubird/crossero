@@ -441,7 +441,7 @@ def explore_html():
     for title, more, slugs in groups:
         links = " ".join(f'<a href="/dictionary/{s}.html">{BY_SLUG[s]["name"]}</a>' for s in slugs if s in BY_SLUG)
         rows.append(f'<div class="ex-g"><h3>{title} <a class="ex-more" href="{more}">전체 보기 →</a></h3><div class="ex-l">{links}</div></div>')
-    rows.append('<div class="ex-g"><h3>🎭 성탄 성극 <a class="ex-more" href="/christmas/">대본 전체 보기 →</a></h3><div class="ex-l"><a href="/christmas/">성탄절 성극 대본 10편</a> <a href="/christmas/guide.html">성극 준비 가이드</a> <a href="/christmas/reading-luke2.html">누가복음 2장 낭독극</a> <a href="/verse/christmas/">성탄 말씀 뽑기</a></div></div>')
+    rows.append('<div class="ex-g"><h3>🎭 성탄 성극 <a class="ex-more" href="/christmas/">대본 전체 보기 →</a></h3><div class="ex-l"><a href="/christmas/">성탄절 성극 대본 19편</a> <a href="/christmas/guide.html">성극 준비 가이드</a> <a href="/christmas/reading-luke2.html">누가복음 2장 낭독극</a> <a href="/verse/christmas/">성탄 말씀 뽑기</a></div></div>')
     rl = " ".join(f'<a href="/dictionary/map/{r["slug"]}.html">{r["short"]}</a>' for r in ROUTES)
     rows.append(f'<div class="ex-g"><h3>🗺️ 성경 지도·경로 <a class="ex-more" href="/dictionary/map/">지도 보기 →</a></h3><div class="ex-l">{rl}</div></div>')
     el = " ".join(f'<a href="/dictionary/timeline/{x["slug"]}.html">{x["name"]}</a>' for x in ERAS)

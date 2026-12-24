@@ -343,7 +343,8 @@ def generate_post_html_with_image(puzzle, keyword, slug, publish_date, image_slu
     if book_info:
         events_html = " · ".join(escape(e) for e in book_info["events"])
         if book in BOOK_INFO:
-            bi_title1, bi_title2 = f"📖 {escape(book)}란?", f"📚 {escape(book)}의 주요 사건·주제"
+            ran = "이란?" if (ord(book[-1]) - 0xAC00) % 28 else "란?"  # 받침 있으면 '이란'(열왕기상이란?)
+            bi_title1, bi_title2 = f"📖 {escape(book)}{ran}", f"📚 {escape(book)}의 주요 사건·주제"
         else:
             bi_title1, bi_title2 = "📖 이 글은 어떤 내용인가요?", "📚 핵심 포인트"
         book_info_html = f"""<div class="edu-section book-info-section">

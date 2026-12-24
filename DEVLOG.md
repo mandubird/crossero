@@ -1,4 +1,5 @@
 ## 2026-12-24
+- 애드센스 재신청 점검(만두 요청, 신청은 안 함). 결과·근거는 비공개 mandu-plans/plans/crossero/2026-12-24-adsense-audit.md. 함께 고친 작은 오류: 퍼즐 글 28쪽 소제목 '열왕기상란?' → '열왕기상이란?'(받침 있는 책 이름, 생성기 auto_publish_with_images.py도 같게. 마스터 글 23쪽은 다른 작업이 고치는 중이라 남겨 둠), 홈의 '성탄절 성극 대본 10편' → 19편(site_chrome.py도).
 - 이용권 사는 길목 고치기(만두 '즉시 진행', GPT v3 검토 합의 1번). ① 퍼즐 안내창(play.html·play2.html): 버튼 '후원하고 바로 보기' → '이용권 보기 (1일 1,000원부터)', 이용권 자리(/support.html#pass)로 바로 이동. 후원은 기능을 열지 않으므로 틀린 안내였음. 새 클릭 기록 1개 `popup_to_pass`(label = print·sns·answer, play.html). ② 말씀카드 만들기의 이용권 링크 5곳(build_verse.py·verse/studio.js)을 #pass로. ③ support.html 검색 제목·설명을 화면 제목과 같게('이용권·후원 안내'), 주소는 그대로. ④ 코드 적용 뒤 홈 대신 보던 화면으로 돌아감(auth.js crsSafeBack·crsPassBack, localStorage `crs_pass_back` 7일, 같은 사이트 주소만, 홈·안내 문서 제외). 기존 구매자 저장값 `crossero_donor`의 형식·판정은 그대로(시험: 저장값 글자까지 같음). 다른 창에서 코드를 적용하면 열려 있던 퍼즐의 안내창이 닫히고 표시가 바로 바뀜. ⑤ '후원하면 인쇄가 열린다'는 옛 설명을 이용권으로(about·faq·sunday-school-materials·성탄 퍼즐·교사 퍼즐 4쪽·주보 퍼즐·절기팩, 생성기 원본 포함). ⑥ play2.html에서 무제한 이용권(인쇄 -1)이 '모두 소진'으로 막히던 것 바로잡음.
 - 남은 일: 코드 발송 시간 안내(만두 결정 대기).
 
