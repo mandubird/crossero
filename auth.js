@@ -97,6 +97,44 @@ function crsPassRedeem(code) {
     }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
 }
 
+// 코드 적용 뒤 보던 화면으로 돌아가기(2026-12-24).
+// 이용권 안내(support.html)에 들어올 때 바로 앞 화면 주소를 이 기기에만 적어 두고(7일), 코드를 적용하면 그 화면으로 보낸다.
+// 코드는 메일로 나중에 오므로 창을 닫았다 다시 와도 이어지게 localStorage에 둔다. 같은 사이트 주소만 받는다.
+var CRS_BACK_KEY = 'crs_pass_back';
+
+function crsSafeBack(u) {
+    try {
+        if (!u) return '';
+        var x = new URL(u);
+        if (x.origin !== location.origin || !/^https?:$/.test(x.protocol)) return '';
+        // 홈·안내 문서는 '하던 화면'이 아니므로 적지 않는다(먼저 적어 둔 화면을 지우지 않게).
+        if (/^\/((index|support|faq|terms|privacy|about|supporters|sponsor|editorial-policy)(\.html)?)?$/.test(x.pathname)) return '';
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { x.searchParams.delete(k); });
+        return x.origin + x.pathname + x.search;
+    } catch (e) { return ''; }
+}
+
+function crsPassBack() {
+    try {
+        var b = JSON.parse(localStorage.getItem(CRS_BACK_KEY) || 'null');
+        if (!b || !(Date.now() - b.t < 7 * 86400000)) return '';
+        return crsSafeBack(b.u);
+    } catch (e) { return ''; }
+}
+
+(function () {
+    try {
+        if (!/^\/support(\.html)?$/.test(location.pathname)) return;
+        var u = crsSafeBack(document.referrer);
+        if (u) localStorage.setItem(CRS_BACK_KEY, JSON.stringify({ u: u, t: Date.now() }));
+    } catch (e) {}
+})();
+
+// 다른 창에서 코드를 적용하면 이 창의 이용권 표시도 바로 바꾼다.
+window.addEventListener('storage', function (e) {
+    if (e.key === 'crossero_donor') updatePremiumUI();
+});
+
 /**
  * 이용권 코드 확인 및 저장 (support.html의 '코드 적용' 버튼)
  */
@@ -128,8 +166,10 @@ function checkDonationCode(inputCode) {
         try { if (res.internal) localStorage.setItem('crs_internal', '1'); } catch (e) {}
         try { if (window.crsTrack && !res.internal) window.crsTrack('entitlement_activated', { product: 'pass', plan: res.kind }); } catch (e) {}
         var printMsg = res.prints === -1 ? "무제한" : res.prints + "회";
-        alert("인증 성공! [" + res.name + "]\n인쇄 가능 횟수: " + printMsg);
-        window.location.href = "index.html";
+        var back = crsPassBack();
+        alert("인증 성공! [" + res.name + "]\n인쇄 가능 횟수: " + printMsg + (back ? "\n\n보시던 화면으로 돌아갑니다." : ""));
+        try { localStorage.removeItem(CRS_BACK_KEY); } catch (e) {}
+        window.location.href = back || "index.html";
     }).catch(function () {
         if (btn) btn.disabled = false;
         alert("지금 코드를 확인할 수 없어요. 인터넷 연결을 확인하고 잠시 뒤 다시 시도해 주세요.");
