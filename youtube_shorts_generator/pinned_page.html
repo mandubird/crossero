@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>십자가로세로 쇼츠 고정댓글</title>
+<meta name="claude:search" content="십자가로세로 유튜브 쇼츠의 고정댓글을 날마다 복사해 붙이는 페이지. 오늘 달 댓글만 먼저 보이고, 밀린 것·예정·달았음으로 나눠 볼 수 있다. 달았음 체크는 저장된다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f8,#12141a);--card:light-dark(#fff,#1b1e26);--ink:light-dark(#141821,#eceef3);--mute:light-dark(#596173,#a3aabb);--line:light-dark(#d9dee8,#2f3442);--box:light-dark(#f2f4f8,#12141a);--acc:light-dark(#2456d6,#7da2ff);--on:light-dark(#fff,#0f1525);--ok:light-dark(#1d7a46,#5fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 8px}
+h1{font-size:26px;line-height:1.2;margin:0;font-weight:900;letter-spacing:-.02em}
+#sum{margin:4px 0 0;color:var(--mute)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;padding-top:10px;padding-bottom:10px}
+nav button{flex:1 1 auto;min-height:44px;padding:0 6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding:14px 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px}
+.when{font-weight:700}
+.tag{font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.tag.now{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.tag.ok{color:var(--ok);border-color:currentColor}
+h2{font-size:17px;line-height:1.4;margin:8px 0 10px}
+pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;background:var(--box);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 12px;font:15px/1.65 "Noto Sans KR",system-ui,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.main{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.btn.check{margin-left:auto}
+.bulk{margin:0 0 14px}
+.empty{text-align:center;color:var(--mute);padding:36px 0}
+footer{color:var(--mute);font-size:14px;padding:0 0 36px}
+footer p{margin:0 0 6px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style></head><body>
+<header><div class="w"><h1>십자가로세로 고정댓글</h1><p id="sum"></p></div></header>
+<nav><div class="w"><button data-v="today">오늘</button><button data-v="late">밀린 것</button><button data-v="next">예정</button><button data-v="done">달았음</button></div></nav>
+<main><div class="w" id="list"></div></main>
+<footer><div class="w"><p id="sync" role="status">체크 저장소에 연결하는 중이에요.</p><p>댓글은 영상이 공개된 뒤에 달 수 있어요. 붙여 넣은 다음 댓글의 ⋮ 메뉴에서 '고정'을 눌러 주세요.</p></div></footer>
+<script>
+{
+const V=__DATA__;
+const K='crossero-pinned-v2',OLD='crossero-pinned-done';
+let mine={};
+try{mine=JSON.parse(localStorage.getItem(K)||'null')||{};if(!Object.keys(mine).length)for(const k in JSON.parse(localStorage.getItem(OLD)||'{}'))mine[k]=true}catch(e){}
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify(mine))}catch(e){}};
+let remote={},db=null,first=true,view='today';
+const touched={},queue={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const at=v=>Date.parse(v.date+'T'+v.time+':00+09:00');
+const pub=v=>Date.now()>=at(v);
+const today=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const day=d=>(+d.slice(5,7))+'월 '+(+d.slice(8))+'일 ('+'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()]+')';
+const hour=t=>{const h=+t.slice(0,2);return h<12?'아침 '+h+'시':h===12?'낮 12시':'저녁 '+(h-12)+'시'};
+const isDone=v=>v.vid in touched?touched[v.vid]:v.vid in remote?remote[v.vid]:!!mine[v.vid];
+const groups=()=>{const t=today(),g={today:[],late:[],next:[],done:[]};
+  for(const v of V)g[isDone(v)?'done':v.date===t?'today':v.date<t?'late':'next'].push(v);
+  g.late.reverse();g.done.reverse();return g};
+function push(vid){
+  if(!db)return;
+  const val=isDone({vid});
+  queue[vid]=(queue[vid]||Promise.resolve()).then(()=>db.doc('pins/'+vid).set({vid,done:val,at:Date.now()}))
+    .then(()=>say('체크가 저장됐어요. 다른 기기에서 열어도 그대로 보여요.'),()=>say('체크가 저장되지 않았어요. 페이지 주인 계정으로 클로드에 로그인했는지 확인해 주세요.'));
+  return queue[vid];
+}
+const say=t=>{$('sync').textContent=t};
+function mark(vid,val){touched[vid]=val;mine[vid]=val;keep();draw();return push(vid)}
+function draw(){
+  const g=groups(),t=today(),names={today:'오늘',late:'밀린 것',next:'예정',done:'달았음'};
+  document.querySelectorAll('nav button').forEach(b=>{const k=b.dataset.v;b.setAttribute('aria-pressed',k===view);b.textContent=names[k]+(k==='today'||k==='late'?' '+g[k].length:'')});
+  const ready=g.today.filter(pub).length;
+  $('sum').textContent=day(t)+' · '+(ready?'지금 달 댓글 '+ready+'개':g.today.length?'지금 달 댓글은 없고, 오늘 '+hour(g.today[0].time)+'에 하나 더 나와요':'오늘 달 댓글은 끝났어요');
+  const rows=g[view];
+  if(!rows.length){
+    const nx=g.next[0];
+    $('list').innerHTML='<p class="empty">'+(view==='today'?'오늘 댓글을 모두 달았어요.'+(nx?'<br>다음은 '+day(nx.date)+' '+hour(nx.time)+'예요.':''):view==='late'?'밀린 댓글이 없어요.':view==='next'?'예약된 영상이 더 없어요.':'아직 체크한 댓글이 없어요.')+'</p>';return}
+  $('list').innerHTML=(view==='late'?'<button class="btn bulk" data-bulk>밀린 '+rows.length+'개 모두 달았음으로</button>':'')+rows.map(v=>{
+    const d=isDone(v),p=pub(v),u='https://www.youtube.com/shorts/'+esc(v.vid);
+    return '<article class="card"><div class="top"><span class="when">'+(v.date===t?'오늘':day(v.date))+' '+hour(v.time)+'</span>'
+      +(d?'<span class="tag ok">달았음</span>':p?'<span class="tag now">지금 달 차례</span>':'<span class="tag">아직 공개 전</span>')+'</div>'
+      +'<h2>'+esc(v.title.replace(/\s*#\S+/g,''))+'</h2><pre>'+esc(v.pin)+'</pre><div class="row"><button class="btn main" data-copy="'+esc(v.vid)+'">댓글 복사</button>'
+      +'<a class="btn" href="'+u+'">쇼츠 열기</a><button class="btn check" data-mark="'+esc(v.vid)+'">'+(d?'체크 취소':'✓ 달았음')+'</button></div></article>'}).join('');
+}
+function copy(b){
+  const v=V.find(x=>x.vid===b.dataset.copy);
+  const ok=()=>{b.textContent='복사됨';setTimeout(()=>{b.textContent='댓글 복사'},1600)};
+  const alt=()=>{const a=document.createElement('textarea');a.value=v.pin;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();if(r)ok();else b.textContent='글을 길게 눌러 복사'};
+  try{navigator.clipboard.writeText(v.pin).then(ok,alt)}catch(e){alt()}
+}
+let arm=0;
+$('list').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.copy)return copy(b);
+  if(b.dataset.mark)return void mark(b.dataset.mark,!isDone({vid:b.dataset.mark}));
+  if('bulk' in b.dataset){
+    if(Date.now()-arm>5000){arm=Date.now();b.textContent='한 번 더 누르면 모두 체크돼요';return}
+    arm=0;const ids=groups().late.map(v=>v.vid);
+    ids.forEach(i=>{touched[i]=true;mine[i]=true});keep();draw();
+    for(const i of ids)await push(i);
+  }
+});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;draw();scrollTo(0,0)});
+draw();
+const local=()=>say('체크가 이 화면에만 남아요. 클로드에 로그인한 상태로 열면 저장돼요.');
+(typeof claude!=='undefined'&&claude&&claude.use?claude.use('db'):Promise.resolve(null)).then(d=>{
+  if(!d)return local();
+  const timer=setTimeout(()=>say('체크 저장소 연결이 늦어지고 있어요.'),10000);
+  d.collection('pins').limit(500).onSnapshot(s=>{
+    clearTimeout(timer);
+    const m={};s.docs.forEach(x=>{const r=x.data();if(r&&r.vid)m[r.vid]=!!r.done});remote=m;
+    if(first&&!(s.metadata&&s.metadata.fromCache)){first=false;db=d;say('체크 저장소에 연결됐어요.');
+      for(const v of V)if(v.vid in touched||(mine[v.vid]&&!(v.vid in m)))push(v.vid)}
+    draw();
+  },()=>{clearTimeout(timer);db=null;local()});
+}).catch(local);
+setInterval(()=>{if(Date.now()-arm>5000)draw()},60000);
+}
+</script></body></html>

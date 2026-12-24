@@ -43,7 +43,7 @@
 - 인스타 릴스(@cros_sero): 유튜브 쇼츠와 같은 영상·같은 시간, 캡션은 `REELS_CAPTIONS.md`(build_reels_list.py). Meta 비즈니스 스위트에서 예약(30일 앞까지). 예약 기록은 DEVLOG 2026-12-13.
 - 퍼즐 퀴즈 쇼츠: `generate_batch.py`(주 3편, shorts_state.json은 만두 맥에만 있음).
 - 채널: 만두 Chrome의 구글 계정 안 브랜드 채널 '십자가로세로'. 오호아재·테라스페이스와 채널이 다르니 업로드 전 채널 이름 확인.
-- 예약 공개 영상은 공개 전 댓글이 막혀 있어서 고정댓글은 공개 후에 단다. 영상별 고정댓글은 `youtube_shorts_generator/PINNED_COMMENTS.md`(build_pinned_list.py로 생성). 새로 예약하면 다시 생성. 쇼츠 댓글·설명의 주소는 클릭되지 않으니 고정댓글에는 주소 대신 '십자가로세로 ○○' 검색어를 쓴다(`shorts_lib.pin_without_link`).
+- 예약 공개 영상은 공개 전 댓글이 막혀 있어서 고정댓글은 공개 후에 단다. 영상별 고정댓글은 `youtube_shorts_generator/PINNED_COMMENTS.md`(build_pinned_list.py로 생성). 새로 예약하면 다시 생성. 붙여넣기 페이지 틀은 `youtube_shorts_generator/pinned_page.html`(build_pinned_list.py가 읽음). 페이지를 다시 올릴 때 db 선언(pins/{영상ID}, write admin)을 유지할 것. 쇼츠 댓글·설명의 주소는 클릭되지 않으니 고정댓글에는 주소 대신 '십자가로세로 ○○' 검색어를 쓴다(`shorts_lib.pin_without_link`).
 - 업로드 설정 기준(오호아재와 같은 형식): 태그 15~20개, 아동용 아님, 연령 제한·유료 프로모션·AI 사용 모두 아니요(실제처럼 보이는 합성 인물·음성을 쓰면 예), 언어 한국어, 카테고리 비영리/사회운동, 댓글 켜짐.
 - 지금 예약된 절기 쇼츠 3편(12/14·12/17·12/28 20:00)과 48시간·7일 분석 기준은 DEVLOG 2026-12-12 (추가) 항목.
 ## 성탄~설 교회 절기팩 (/church-pack/) — 2026-12-12 공개
