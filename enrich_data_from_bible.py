@@ -150,6 +150,8 @@ def main():
     # 퀴즈별로 추가할 단어 (중복 제외, 최대 15개씩)
     to_add = {}
     for q in quizzes:
+        if q["id"].startswith("master_"):
+            continue  # 마스터는 본문과 대조해 고른 단어만 쓴다(기계 추출 단어를 섞지 않음)
         book = get_book_from_title(q["title"])
         if not book or book not in words_by_book:
             continue

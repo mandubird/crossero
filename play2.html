@@ -1061,6 +1061,7 @@ function loadAndTranslateData() {
 
 // ⭐ 새로운 함수: 접두어로 단어 통합
 function getCombinedWordsByPrefix(prefix) {
+  if (prefix === 'master') return []; // 마스터(master_*)는 책이 서로 달라 합치지 않는다 → 자기 단어만 사용
   const combined = [];
   const usedKeys = new Set(); // 중복 방지
   
@@ -1149,10 +1150,18 @@ function setupQuiz(level) {
   downList.innerHTML = "";
   hintBox.innerHTML = "👉 칸을 선택하면 힌트가 표시됩니다";
 
-  // 번역된 데이터 풀에서 랜덤하게 섞음
-  const shuffled = [...currentWordsPool].sort(() => 0.5 - Math.random());
-  
-  buildSolution(shuffled, targetCount); // ⭐ cfg.qCount → targetCount 로 수정!
+  // 번역된 데이터 풀에서 랜덤하게 섞어 배치. 단어가 적게 놓이면 다시 짜서(최대 8번) 가장 많이 놓인 판을 쓴다
+  let bestBoard = null;
+  for (let t = 0; t < 8; t++) {
+    QUIZ = { across: [], down: [] };
+    solution = [...Array(SIZE)].map(()=>Array(SIZE).fill(null));
+    numberMap = [...Array(SIZE)].map(()=>Array(SIZE).fill(null));
+    buildSolution([...currentWordsPool].sort(() => 0.5 - Math.random()), targetCount);
+    const n = QUIZ.across.length + QUIZ.down.length;
+    if (!bestBoard || n > bestBoard.n) bestBoard = { n, QUIZ, solution, numberMap };
+    if (n >= Math.min(targetCount, currentWordsPool.length)) break;
+  }
+  QUIZ = bestBoard.QUIZ; solution = bestBoard.solution; numberMap = bestBoard.numberMap;
   renderClues(); 
   draw();        
 
@@ -1307,6 +1316,13 @@ function buildSolution(pool, targetCount) {
           
           // 배치 가능 체크
           let canPlace = true;
+          // 낱말 바로 앞·뒤 칸이 차 있으면 다른 낱말과 한 줄로 이어져 보이므로 놓지 않는다
+          for (const e of [-1, newWord.answer.length]) {
+            const ex = newDir === 'across' ? newX + e : newX;
+            const ey = newDir === 'across' ? newY : newY + e;
+            if (ex >= 0 && ex < SIZE && ey >= 0 && ey < SIZE && solution[ey][ex] !== null) canPlace = false;
+          }
+          if (!canPlace) continue;
           for (let k = 0; k < newWord.answer.length; k++) {
             const checkX = newDir === 'across' ? newX + k : newX;
             const checkY = newDir === 'across' ? newY : newY + k;
@@ -1314,6 +1330,9 @@ function buildSolution(pool, targetCount) {
             
             if (existing !== null && existing !== newWord.answer[k]) {
               canPlace = false; break;
+            }
+            if (existing !== null && k > 0 && solution[newDir === 'across' ? checkY : checkY - 1][newDir === 'across' ? checkX - 1 : checkX] !== null) {
+              canPlace = false; break; // 같은 방향의 다른 낱말 위에 겹쳐 놓이는 경우
             }
             if (existing === null) {
               for (let {dx, dy} of [{dx:1,dy:0},{dx:-1,dy:0},{dx:0,dy:1},{dx:0,dy:-1}]) {
@@ -1365,8 +1384,12 @@ function buildSolution(pool, targetCount) {
   let attempts = 0;
   const maxAttempts = 15000;
   let retryPool = []; // 이번 라운드에 실패한 단어 보관
+  let stall = 0; // 연속으로 못 놓은 횟수: 남은 단어를 세 바퀴 돌아도 못 놓으면 끝낸다(화면 멈춤 방지)
 
-  while ((pool.length > 0 || retryPool.length > 0) && placedWords.length < targetCount && attempts < maxAttempts) {
+  while ((pool.length > 0 || retryPool.length > 0) && placedWords.length < targetCount && attempts < maxAttempts
+         && stall <= (pool.length + retryPool.length) * 3) {
+    const placedBefore = placedWords.length;
+    stall++;
     
     // 풀이 비면 retryPool에서 다시 채움
     if (pool.length === 0 && retryPool.length > 0) {
@@ -1423,6 +1446,7 @@ function buildSolution(pool, targetCount) {
     }
 
     if (!placed) retryPool.push(q);
+    if (placedWords.length > placedBefore) stall = 0;
     attempts++;
   }
   

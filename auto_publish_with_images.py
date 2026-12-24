@@ -279,6 +279,7 @@ def generate_post_html_with_image(puzzle, keyword, slug, publish_date, image_slu
         use_num_for_display = False
     intro = random.choice(INTRO_TEMPLATES).format(book=book, keyword=keyword, hint_count=hint_count)
     title = (display_title or puzzle.get('title') or f"{book} {keyword}").strip()
+    eul = "을" if (ord(book[-1]) - 0xAC00) % 28 else "를"  # 열왕기상을 / 창세기를
     semantic_url = get_semantic_quiz_url(book, pid)
     qa_items = extract_quiz_qa_from_data_js(pid, max_items=8)
 
@@ -333,11 +334,11 @@ def generate_post_html_with_image(puzzle, keyword, slug, publish_date, image_slu
             return d.get('n') if d.get('n') is not None else d.get('num')
         def _clue(d):
             return d.get('c') or d.get('clue') or ''
-        across_html = "".join(f'<div class="hint-item">{_num(d)}. {escape(_clue(d))}</div>' for d in across_list[:20])
-        down_html = "".join(f'<div class="hint-item">{_num(d)}. {escape(_clue(d))}</div>' for d in down_list[:20])
+        across_html = "".join(f'<div class="hint-item">{_num(d)}. {escape(_clue(d))}</div>' for d in across_list)
+        down_html = "".join(f'<div class="hint-item">{_num(d)}. {escape(_clue(d))}</div>' for d in down_list)
     else:
-        across_html = "".join(f'<div class="hint-item">{i}. {escape(h)}</div>' for i, h in enumerate(across_list[:20], 1))
-        down_html = "".join(f'<div class="hint-item">{i}. {escape(h)}</div>' for i, h in enumerate(down_list[:20], 1))
+        across_html = "".join(f'<div class="hint-item">{i}. {escape(h)}</div>' for i, h in enumerate(across_list, 1))
+        down_html = "".join(f'<div class="hint-item">{i}. {escape(h)}</div>' for i, h in enumerate(down_list, 1))
     book_info = BOOK_INFO.get(book) or TOPIC_INFO.get(title)
     dict_links_block = dict_links_html(title, book, " ".join(book_info["events"]) if book_info else "")
     if book_info:
@@ -370,7 +371,7 @@ def generate_post_html_with_image(puzzle, keyword, slug, publish_date, image_slu
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{escape(title)} | 십자가로세로</title>
-<meta name="description" content="{escape(book)}를 주제로 한 {escape(keyword)}입니다. {hint_count}개의 힌트로 구성된 무료 가로세로 낱말 퍼즐. 주일학교 교재 추천, 주일학교 주보, 주일학교 교안, 주일학교 공과교재로 활용할 수 있습니다.">
+<meta name="description" content="{escape(book)}{eul} 주제로 한 {escape(keyword)}입니다. {hint_count}개의 힌트로 구성된 무료 가로세로 낱말 퍼즐. 주일학교 교재 추천, 주일학교 주보, 주일학교 교안, 주일학교 공과교재로 활용할 수 있습니다.">
 <meta name="keywords" content="{escape(keyword)}, {escape(book)}, 십자가로세로, 성경퀴즈, 말씀퀴즈, 가로세로퍼즐, 주일학교 교재 추천, 주일학교 주보, 주일학교 교안, 주일학교 공과교재">
 <meta property="og:title" content="{escape(title)} | 십자가로세로">
 <meta property="og:description" content="{escape(book)} {escape(keyword)} — {hint_count}개 힌트 무료 성경 가로세로 퍼즐. 주일학교 교재·교안·주보에 바로 활용할 수 있습니다.">
