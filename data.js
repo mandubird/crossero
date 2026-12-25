@@ -116,7 +116,7 @@ const QUIZ_DATABASE = {
     meta: "보통 · 성결",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 20, time: "25분" } },
     allWords: [
-      { clue: "내가 거룩하니 너희도 이것하라", answer: "거룩" },
+      { clue: "하나님이 이러하시니 백성도 이러하라 하신 것, 레위기의 중심 말씀 (레 11:45)", answer: "거룩" },
       { clue: "정결하지 못한 음식의 상징", answer: "돼지" },
       { clue: "일곱째 날 쉬는 날", answer: "안식일" },
       { clue: "기름 부음 받은 자", answer: "제사장" }
@@ -342,9 +342,9 @@ const QUIZ_DATABASE = {
     { clue: "절기와 때", answer: "사시" },
     { clue: "해의 단위", answer: "연한" },
     { clue: "하늘의 별", answer: "별들" },
-    { clue: "생육하고 번성하라", answer: "생육" },
-    { clue: "땅에 충만하라", answer: "번성" },
-    { clue: "땅을 정복하라", answer: "정복" },
+    { clue: "○○하고 번성하여 땅에 충만하라 (창 1:28)", answer: "생육" },
+    { clue: "생육하고 ○○하여 땅에 충만하라 (창 1:28)", answer: "번성" },
+    { clue: "땅을 ○○하라, 바다의 고기와 공중의 새와 (창 1:28)", answer: "정복" },
     { clue: "생물을 다스리라", answer: "다스림" },
     { clue: "사람에게 준 먹을 것", answer: "식물" },
     { clue: "일곱째 날에 하심", answer: "안식" },
@@ -610,12 +610,12 @@ const QUIZ_DATABASE = {
     { clue: "제사장 임명식", answer: "위임식" },
     { clue: "성막에 드린 향", answer: "향단" },
     { clue: "번제단의 불", answer: "영원불" },
-    { clue: "네 부모를 공경하라", answer: "공경" },
-    { clue: "살인하지 말라", answer: "살인" },
-    { clue: "간음하지 말라", answer: "간음" },
-    { clue: "도둑질하지 말라", answer: "도둑" },
+    { clue: "네 부모를 ○○하라 (출 20:12)", answer: "공경" },
+    { clue: "제6계명이 금한 죄, 사람의 목숨을 빼앗는 일 (출 20:13)", answer: "살인" },
+    { clue: "제7계명이 금한 죄, 부부의 언약을 깨뜨리는 일 (출 20:14)", answer: "간음" },
+    { clue: "제8계명이 금하는 일을 하는 사람, 남의 물건을 몰래 훔치는 이", answer: "도둑" },
     { clue: "거짓 증언 금지", answer: "거짓" },
-    { clue: "탐내지 말라", answer: "탐내" }
+    { clue: "네 이웃의 집을 ○○지 말지니라 (출 20:17)", answer: "탐내" }
   ]
 },
 
@@ -1028,7 +1028,7 @@ const QUIZ_DATABASE = {
       { clue: "방해꾼 산발랏과 이 사람", answer: "도비야" },
       { clue: "예루살렘의 비보를 전해들은 왕", answer: "아닥사스다" },
       { clue: "느헤미야가 성벽 공사 때 든 것", answer: "도끼" },
-      { clue: "한 손에는 연장 한 손에는 이것", answer: "병기" },
+      { clue: "한 손으로 일을 하며 한 손에는 ○○를 잡았는데 (느 4:17)", answer: "병기" },
       { clue: "산발랏이 성벽 공사를 비웃은 말", answer: "여우" },
       { clue: "에스라와 함께 율법을 낭독한 날", answer: "초막절" },
       { clue: "백성이 말씀을 듣고 흐른 것", answer: "눈물" },
@@ -1136,8 +1136,8 @@ const QUIZ_DATABASE = {
       { clue: "욥의 자녀 수", answer: "칠남삼녀" },
       { clue: "욥이 태어나기 전부터 계신 분", answer: "전능자" },
       { clue: "욥이 회개한 후 받은 복", answer: "배나" },
-      { clue: "욥이 말한 나의 피부가 이것이 벗어나리라", answer: "몸" },
-      { clue: "욥이 고난 중에도 이것하지 않았다", answer: "죄" },
+      { clue: "살과 뼈로 된 사람의 육신을 가리키는 한 글자 낱말", answer: "몸" },
+      { clue: "욥이 모든 재앙을 당하고도 입술로 짓지 않은 것", answer: "죄" },
       { clue: "하나님이 욥에게 말씀하신 폭풍", answer: "회오리" },
       { clue: "욥의 친구 엘리바스", answer: "엘리바스" },
       { clue: "욥의 친구 빌닷", answer: "빌닷" },
@@ -1161,7 +1161,7 @@ const QUIZ_DATABASE = {
       { clue: "욥이 말한 나의 구속자", answer: "구속자" },
       { clue: "욥에게 나타난 회오리", answer: "폭풍" },
       { clue: "욥이 회개한 후 받은 복", answer: "배나" },
-      { clue: "욥의 말 나의 피부가 벗어나리라", answer: "피부" },
+      { clue: "사탄이 욥을 쳐서 발바닥부터 정수리까지 악창이 난 곳", answer: "피부" },
       { clue: "욥의 친구 소발", answer: "소발" },
       { clue: "욥이 입은 종기의 재앙", answer: "종기" },
       { clue: "욥의 양과 소와 낙타", answer: "재산" },
@@ -1178,7 +1178,7 @@ const QUIZ_DATABASE = {
     meta: "쉬움 · 시편23편",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "여호와는 나의 이것이시니", answer: "목자" },
+      { clue: "여호와는 나의 ○○시니 내가 부족함이 없으리로다 (시 23:1)", answer: "목자" },
       { clue: "나를 인도하시는 물가", answer: "쉴만한물가" },
       { clue: "내가 다닐지라도 해를 두려워않는 곳", answer: "사망의골짜기" },
       { clue: "내 머리에 부으신 것", answer: "기름" },
@@ -1202,8 +1202,8 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "악인의 꾀를 따르지 않는 사람", answer: "복있는사람" },
       { clue: "주야로 묵상하는 것", answer: "율법" },
-      { clue: "시냇가에 심은 이것", answer: "나무" },
-      { clue: "악인은 바람에 나는 이것과 같음", answer: "겨" },
+      { clue: "저는 시냇가에 심은 ○○가 시절을 좇아 과실을 맺으며 (시 1:3)", answer: "나무" },
+      { clue: "악인은 그렇지 않음이여 오직 바람에 나는 ○와 같도다 (시 1:4)", answer: "겨" },
       { clue: "시편 1편 복 있는 사람의 묵상", answer: "율법" },
       { clue: "시냇가에 심긴 나무", answer: "나무" },
       { clue: "복 있는 사람의 반대", answer: "악인" },
@@ -1245,7 +1245,7 @@ const QUIZ_DATABASE = {
     meta: "보통 · 지혜",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "여호와를 이것함이 지혜의 근본", answer: "경외" },
+      { clue: "여호와를 ○○하는 것이 지혜의 근본이요 (잠 9:10)", answer: "경외" },
       { clue: "잠언의 주요 저자", answer: "솔로몬" },
       { clue: "패망의 선봉이 되는 마음", answer: "교만" },
       { clue: "유순한 대답이 그치게 하는 것", answer: "분노" },
@@ -1265,23 +1265,23 @@ const QUIZ_DATABASE = {
     meta: "보통",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "여호와를 경외함이 지혜의 근본", answer: "경외" },
+      { clue: "여호와를 ○○하는 것이 지혜의 근본이요 (잠 9:10)", answer: "경외" },
       { clue: "지혜가 있는 자는 복이 있음", answer: "복" },
-      { clue: "교만은 패망의 앞잡이", answer: "교만" },
+      { clue: "○○은 패망의 선봉이요 (잠 16:18)", answer: "교만" },
       { clue: "겸손한 자에게 임하는 영광", answer: "영광" },
       { clue: "인자함이 목숨을 가까이 함", answer: "인자" },
       { clue: "부지런한 손은 부를 만듦", answer: "부지런" },
       { clue: "게으른 자의 길", answer: "가시밭" },
       { clue: "지혜로운 아들이 아비의 기쁨", answer: "아들" },
-      { clue: "입의 말이 많은 자는 허물을 면치 못함", answer: "입" },
+      { clue: "말할 때 쓰는 곳, 이것을 지키는 자는 생명을 보전함 (잠 13:3)", answer: "입" },
       { clue: "의인의 기도는 하나님의 기쁨", answer: "의인" },
-      { clue: "지혜는 처음에 구하라", answer: "지혜" },
+      { clue: "○○가 제일이니 ○○를 얻으라 (잠 4:7)", answer: "지혜" },
       { clue: "솔로몬이 구한 것", answer: "지혜" },
       { clue: "미련한 자의 특성", answer: "미련" },
       { clue: "분노를 참는 자", answer: "참음" },
       { clue: "선한 아내는 남편의 면류관", answer: "아내" },
       { clue: "훈계를 싫어하는 자는 미련한 자", answer: "훈계" },
-      { clue: "악인의 입은 잔인함", answer: "잔인" },
+      { clue: "악인의 긍휼은 ○○이니라 (잠 12:10)", answer: "잔인" },
       { clue: "의인의 입은 생명의 샘", answer: "생명" }
     ]
   },
@@ -1294,9 +1294,9 @@ const QUIZ_DATABASE = {
       { clue: "전도자가 말하는 인생의 본질", answer: "헛되고헛되다" },
       { clue: "하나님이 우리 마음에 주신 생각", answer: "영원" },
       { clue: "청년의 때에 기억해야 할 분", answer: "창조주" },
-      { clue: "일의 결국을 다 들었으니 이것하라", answer: "경외" },
+      { clue: "일의 결국을 다 들었으니 하나님을 ○○하고 (전 12:13)", answer: "경외" },
       { clue: "전도자의 결론", answer: "경외" },
-      { clue: "헛되고 헛되다", answer: "헛됨" },
+      { clue: "전도자가 해 아래 모든 수고를 보고 내린 결론 (전 1:2)", answer: "헛됨" },
       { clue: "해 아래의 일", answer: "헛됨" },
       { clue: "전도자가 시험한 지혜", answer: "지혜" },
       { clue: "전도자가 시험한 쾌락", answer: "쾌락" },
@@ -1315,11 +1315,11 @@ const QUIZ_DATABASE = {
       { clue: "전도자의 정체인 왕", answer: "솔로몬" },
       { clue: "지혜를 구한 것도 헛됨", answer: "헛됨" },
       { clue: "쾌락을 구한 것도 헛됨", answer: "헛됨" },
-      { clue: "일의 결국 경외하라", answer: "경외" },
-      { clue: "청년의 때에 창조주를 기억하라", answer: "창조주" },
+      { clue: "하나님을 ○○하고 그 명령을 지킬지어다 (전 12:13)", answer: "경외" },
+      { clue: "세상을 지으신 하나님, 청년의 때에 기억하라고 한 분 (전 12:1)", answer: "창조주" },
       { clue: "만물의 마침", answer: "심판" },
       { clue: "때가 있나니 심판의 때", answer: "때" },
-      { clue: "헛되고 헛되다", answer: "헛됨" },
+      { clue: "전도자가 해 아래 모든 수고를 보고 내린 결론 (전 1:2)", answer: "헛됨" },
       { clue: "해 아래에서 수고하는 것", answer: "수고" },
       { clue: "인생의 해 아래", answer: "해아래" },
       { clue: "전도자의 시험", answer: "시험" },
@@ -1333,10 +1333,10 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "솔로몬과 사랑을 나눈 여인", answer: "술람미" },
-      { clue: "사랑은 이것보다 강함", answer: "죽음" },
+      { clue: "사랑은 ○○같이 강하고 (아 8:6)", answer: "죽음" },
       { clue: "나의 사랑 나의 어여쁜 자야 일어나", answer: "함께가자" },
-      { clue: "꽃이 피고 이것이 들리는 계절", answer: "새소리" },
-      { clue: "사랑은 강함이라", answer: "사랑" },
+      { clue: "지면에 꽃이 피는 봄, 나뭇가지에서 들려오는 노래 (아 2:12)", answer: "새소리" },
+      { clue: "○○은 죽음같이 강하고 (아 8:6)", answer: "사랑" },
       { clue: "솔로몬의 노래", answer: "노래" }
     ]
   },
@@ -1347,15 +1347,15 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "솔로몬의 아가", answer: "아가" },
-      { clue: "나의 사랑 나의 어여쁜 자야", answer: "사랑" },
+      { clue: "나의 ○○, 나의 어여쁜 자야 일어나서 함께 가자 (아 2:10)", answer: "사랑" },
       { clue: "꽃이 피고 새소리가 들리는 때", answer: "봄" },
-      { clue: "사랑은 죽음 같이 강함", answer: "사랑" },
-      { clue: "물이 이 사랑을 누를 수 없음", answer: "사랑" },
+      { clue: "○○은 죽음같이 강하고 투기는 음부같이 잔혹하며 (아 8:6)", answer: "사랑" },
+      { clue: "이 ○○은 많은 물이 꺼치지 못하겠고 (아 8:7)", answer: "사랑" },
       { clue: "나의 사랑 솔로몬", answer: "솔로몬" },
       { clue: "술람미 여인", answer: "술람미" },
       { clue: "꽃이 피는 계절", answer: "봄" },
       { clue: "아가의 주제", answer: "사랑" },
-      { clue: "일어나 함께 가자", answer: "함께가자" }
+      { clue: "나의 어여쁜 자야 일어나서 ○○ ○○ (아 2:10)", answer: "함께가자" }
     ]
   },
   "isa_050": {
@@ -1377,10 +1377,10 @@ const QUIZ_DATABASE = {
     meta: "보통 · 메시아",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "그가 찔림은 우리의 이것 때문이라", answer: "허물" },
+      { clue: "그가 찔림은 우리의 ○○을 인함이요 (사 53:5)", answer: "허물" },
       { clue: "그가 채찍에 맞음으로 우리가 받은 것", answer: "나음" },
-      { clue: "우리는 다 양 같아서 각기 이 길로 감", answer: "제길" },
-      { clue: "도살장으로 끌려가는 이것처럼 잠잠함", answer: "어린양" }
+      { clue: "우리는 다 양 같아서 그릇 행하며 각기 ○ ○로 갔거늘 (사 53:6)", answer: "제길" },
+      { clue: "마치 도수장으로 끌려가는 ○○ ○과 (사 53:7)", answer: "어린양" }
     ]
   },
   "isa_052": {
@@ -1404,7 +1404,7 @@ const QUIZ_DATABASE = {
       { clue: "예레미야의 별명", answer: "눈물의선지자" },
       { clue: "하나님이 예레미야를 세우신 시점", answer: "모태" },
       { clue: "예레미야가 본 끓는 이것", answer: "가마" },
-      { clue: "내 마음이 불붙는 것 같아 견딜 수 없음", answer: "중심" }
+      { clue: "○○이 불붙는 것 같아서 골수에 사무치니 (렘 20:9)", answer: "중심" }
     ]
   },
   "jer_054": {
@@ -1414,9 +1414,9 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "돌판이 아닌 마음에 새긴 언약", answer: "새언약" },
-      { clue: "너희를 향한 나의 생각은 이것이 아님", answer: "재앙" },
+      { clue: "너희를 향한 나의 생각은 내가 아나니 ○○이 아니라 (렘 29:11)", answer: "재앙" },
       { clue: "부르짖으라 내가 네게 이것하겠고", answer: "응답" },
-      { clue: "토기장이와 이것의 비유", answer: "진흙" }
+      { clue: "○○이 토기장이의 손에 있음같이 너희가 내 손에 있느니라 (렘 18:6)", answer: "진흙" }
     ]
   },
   "lam_055": {
@@ -1426,7 +1426,7 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "예루살렘의 멸망을 슬퍼하며 지은 노래", answer: "애가" },
-      { clue: "아침마다 이것이 늘 새로우니", answer: "주의성실" },
+      { clue: "이것이 아침마다 새로우니 ○○ ○○이 크도소이다 (애 3:23)", answer: "주의성실" },
       { clue: "주의 인자와 긍휼이 무궁함", answer: "소망" },
       { clue: "우리의 마음과 손을 들고 향할 분", answer: "하나님" }
     ]
@@ -1452,7 +1452,7 @@ const QUIZ_DATABASE = {
       { clue: "왕의 음식으로 자신을 더럽히지 않기로 함", answer: "뜻을정함" },
       { clue: "다니엘과 세 친구가 먹은 음식", answer: "채식" },
       { clue: "느부갓네살 왕이 꿈에서 본 것", answer: "신상" },
-      { clue: "신상의 머리는 이것으로 되어 있음", answer: "순금" }
+      { clue: "느부갓네살이 꿈에 본 신상의 머리를 이룬 빛나는 금속 (단 2:32)", answer: "순금" }
     ]
   },
   "dan_058": {
@@ -1474,9 +1474,9 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "호세아의 아내 이름", answer: "고멜" },
-      { clue: "우리가 여호와를 이것하자", answer: "힘써알자" },
-      { clue: "하나님이 원하시는 것은 제사가 아닌 이것", answer: "인애" },
-      { clue: "이스라엘아 네 하나님께로 이것하라", answer: "돌아오라" }
+      { clue: "호세아의 권면, 여호와를 애써 배워 가자는 네 글자 (호 6:3)", answer: "힘써알자" },
+      { clue: "나는 ○○를 원하고 제사를 원치 아니하며 (호 6:6)", answer: "인애" },
+      { clue: "이스라엘아 네 하나님 여호와께로 ○○○○ (호 14:1)", answer: "돌아오라" }
     ]
   },
   "joe_060": {
@@ -1486,11 +1486,11 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "재앙으로 등장하는 곤충", answer: "메뚜기" },
-      { clue: "옷을 찢지 말고 이것을 찢으라", answer: "마음" },
-      { clue: "말세에 내 영을 만민에게 부어주리니", answer: "성령" },
+      { clue: "너희는 옷을 찢지 말고 ○○을 찢고 (욜 2:13)", answer: "마음" },
+      { clue: "요엘의 예언대로 오순절에 임하신 하나님의 영 (욜 2:28)", answer: "성령" },
       { clue: "주의 이름을 부르는 자는 이것을 얻으리라", answer: "구원" },
       { clue: "요엘이 예언한 재앙의 메뚜기", answer: "메뚜기" },
-      { clue: "여호와의 날이 임함", answer: "주의날" }
+      { clue: "요엘이 가까웠다고 외친 하나님의 심판 날 (욜 1:15)", answer: "주의날" }
     ]
   },
   "joe_sup": {
@@ -1499,8 +1499,8 @@ const QUIZ_DATABASE = {
     meta: "보통",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "여호와의 날이 크고 두려우니라", answer: "주의날" },
-      { clue: "성전에서 나오는 이는 생수가 되리라", answer: "생수" }
+      { clue: "요엘이 당할 자가 누구이랴 물은 두려운 심판의 날 (욜 2:11)", answer: "주의날" },
+      { clue: "여호와의 전에서 솟는 샘처럼 끊임없이 흐르는 살아 있는 물 (욜 3:18)", answer: "생수" }
     ]
   },
   "amo_061": {
@@ -1510,9 +1510,9 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "아모스의 본래 직업", answer: "목자" },
-      { clue: "정의를 물같이 공의를 마르지 않는 이것같이", answer: "강물" },
-      { clue: "말씀을 듣지 못하는 영적 이것", answer: "기갈" },
-      { clue: "이스라엘은 하나님의 이것과 같음", answer: "다림줄" }
+      { clue: "아모스가 정의가 하수같이 흐르라 할 때 빗댄 큰 물줄기 (암 5:24)", answer: "강물" },
+      { clue: "여호와의 말씀을 듣지 못한 ○○이라 (암 8:11)", answer: "기갈" },
+      { clue: "아모스가 본 환상, 담이 곧은지 재려고 드리우는 줄 (암 7:8)", answer: "다림줄" }
     ]
   },
   "oba_062": {
@@ -1523,7 +1523,7 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "오바댜가 예언한 심판 대상", answer: "에돔" },
       { clue: "에돔의 조상 (야곱의 형)", answer: "에소" },
-      { clue: "네가 높은 데 거할지라도 내가 너를 이것하리라", answer: "끌어내리리라" },
+      { clue: "내가 거기서 너를 ○○○○○○ (옵 1:4)", answer: "끌어내리리라" },
       { clue: "가장 짧은 구약 성경 권수", answer: "한장" }
     ]
   },
@@ -1546,8 +1546,8 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "예수님이 탄생하실 장소로 예언된 곳", answer: "베들레헴" },
-      { clue: "여호와께서 구하시는 것은 오직 정의와 이것", answer: "인자" },
-      { clue: "겸손하게 네 하나님과 함께 이것하는 것", answer: "행하는것" },
+      { clue: "오직 공의를 행하며 ○○를 사랑하며 (미 6:8)", answer: "인자" },
+      { clue: "겸손히 네 하나님과 함께 ○○○ ○이 아니냐 (미 6:8)", answer: "행하는것" },
       { clue: "칼을 쳐서 이것을 만들고", answer: "보습" }
     ]
   },
@@ -1559,7 +1559,7 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "나훔이 예언한 심판 대상 성읍", answer: "니느웨" },
       { clue: "여호와는 선하시며 환난 날에 이것이시라", answer: "산성" },
-      { clue: "산 위에서 평화의 소식을 전하는 자의 이것", answer: "발" },
+      { clue: "화평을 전하는 자의 ○이 산 위에 있도다 (나 1:15)", answer: "발" },
       { clue: "나훔 이름의 뜻", answer: "위로" }
     ]
   },
@@ -1569,10 +1569,10 @@ const QUIZ_DATABASE = {
     meta: "보통 · 믿음",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "오직 의인은 이것으로 살리라", answer: "믿음" },
-      { clue: "무화과나무 잎이 마르고 이것이 없어도", answer: "열매" },
-      { clue: "나는 여호와로 말미암아 이것하며", answer: "즐거워하며" },
-      { clue: "여호와의 영광을 인정하는 것이 세상에 이것함", answer: "가득함" }
+      { clue: "오직 의인은 ○○으로 말미암아 살리라 (롬 1:17)", answer: "믿음" },
+      { clue: "포도나무에 ○○가 없으며 (합 3:17)", answer: "열매" },
+      { clue: "나는 여호와를 인하여 ○○○○○ (합 3:18)", answer: "즐거워하며" },
+      { clue: "온 세상에 빈 곳 없이 꽉 찬 모습, 여호와의 영광이 그러하리라 함 (합 2:14)", answer: "가득함" }
     ]
   },
   "zep_067": {
@@ -1581,10 +1581,10 @@ const QUIZ_DATABASE = {
     meta: "보통 · 기쁨",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "그가 너로 말미암아 이것을 이기지 못하시며", answer: "기쁨" },
-      { clue: "너를 잠잠히 이것하시며", answer: "사랑" },
-      { clue: "여호와의 이것이 임박하였으니", answer: "분노의날" },
-      { clue: "세상의 모든 겸손한 자들아 여호와를 이것하라", answer: "찾으라" }
+      { clue: "그가 너로 인하여 ○○을 이기지 못하여 하시며 (습 3:17)", answer: "기쁨" },
+      { clue: "너를 잠잠히 ○○하시며 (습 3:17)", answer: "사랑" },
+      { clue: "너희가 혹시 여호와의 ○○○ ○에 숨김을 얻으리라 (습 2:3)", answer: "분노의날" },
+      { clue: "만날 만한 때에 여호와를 구하라는 뜻의 세 글자 (사 55:6)", answer: "찾으라" }
     ]
   },
   "hag_068": {
@@ -1593,9 +1593,9 @@ const QUIZ_DATABASE = {
     meta: "보통 · 재건",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "너희는 산에 올라가서 나무를 가져다가 이것하라", answer: "성전건축" },
-      { clue: "이 성전의 나중 영광이 이전 영광보다 이것하리라", answer: "크리라" },
-      { clue: "너희는 자기의 이것을 살필지니라", answer: "행위" },
+      { clue: "학개가 포로에서 돌아온 백성에게 다시 시작하라고 한 일 (학 1:8)", answer: "성전건축" },
+      { clue: "이 전의 나중 영광이 이전 영광보다 ○○○ (학 2:9)", answer: "크리라" },
+      { clue: "학개가 백성에게 살펴보라고 한 것, 사람이 하는 짓과 일 (학 1:5)", answer: "행위" },
       { clue: "학개가 격려한 유다 총독", answer: "스룹바벨" }
     ]
   },
@@ -1605,10 +1605,10 @@ const QUIZ_DATABASE = {
     meta: "어려움 · 환상",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "힘으로 되지 아니하며 능력으로 되지 아니하고 오직 이것으로", answer: "나의영" },
+      { clue: "스룹바벨에게 힘도 능도 아니라 하신 말씀, 오직 하나님의 이것 (슥 4:6)", answer: "나의영" },
       { clue: "평화의 왕이 타고 오시는 동물", answer: "나귀새끼" },
       { clue: "스가랴가 본 순금 이것", answer: "등잔대" },
-      { clue: "네 입에서 이것을 제거하리라", answer: "죄악" }
+      { clue: "천사가 제하여 버린, 대제사장 여호수아의 더러운 옷이 뜻하는 것 (슥 3:4)", answer: "죄악" }
     ]
   },
   "mal_070": {
@@ -1617,9 +1617,9 @@ const QUIZ_DATABASE = {
     meta: "보통 · 마지막",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "온전한 이것을 창고에 들여", answer: "십일조" },
-      { clue: "하늘 문을 열고 복을 쌓을 곳이 없도록 이것하나 보라", answer: "시험" },
-      { clue: "공의로운 해가 떠올라서 치료하는 이것을 발하리니", answer: "광선" },
+      { clue: "너희의 온전한 ○○○를 창고에 들여 (말 3:10)", answer: "십일조" },
+      { clue: "그것으로 나를 ○○하여 내가 하늘 문을 열고 (말 3:10)", answer: "시험" },
+      { clue: "공의로운 해가 떠올라서 치료하는 ○○을 비추리니 (말 4:2)", answer: "광선" },
       { clue: "주의 날이 이르기 전에 보낼 선지자", answer: "엘리야" }
     ]
   },
@@ -1643,8 +1643,8 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "심령이 가난한 자가 받을 복", answer: "천국" },
-      { clue: "너희는 세상의 이것과 빛이라", answer: "소금" },
-      { clue: "구하라 찾으라 문을 이것하라", answer: "두드리라" },
+      { clue: "너희는 세상의 ○○이니 (마 5:13)", answer: "소금" },
+      { clue: "문을 ○○○○ 그러면 너희에게 열릴 것이니 (마 7:7)", answer: "두드리라" },
       { clue: "반석 위에 지은 이것", answer: "지혜로운집" }
     ]
   },
@@ -1666,9 +1666,9 @@ const QUIZ_DATABASE = {
     meta: "보통 · 선교",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "가서 모든 민족을 이것으로 삼으라", answer: "제자" },
+      { clue: "너희는 가서 모든 족속으로 ○○를 삼아 (마 28:19)", answer: "제자" },
       { clue: "아버지와 아들과 성령의 이름으로 주는 것", answer: "세례" },
-      { clue: "내가 세상 끝날까지 너희와 이것하리라", answer: "함께" },
+      { clue: "내가 세상 끝날까지 너희와 항상 ○○ 있으리라 (마 28:20)", answer: "함께" },
       { clue: "마태의 본래 직업", answer: "세리" }
     ]
   },
@@ -1678,7 +1678,7 @@ const QUIZ_DATABASE = {
     meta: "보통 · 섬김",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "인자가 온 것은 이것을 받으려 함이 아님", answer: "섬김" },
+      { clue: "인자가 온 것은 ○○을 받으려 함이 아니라 (마 20:28)", answer: "섬김" },
       { clue: "죄인들을 부르러 오신 영적 이것", answer: "의사" },
       { clue: "회개하고 이것을 믿으라", answer: "복음" },
       { clue: "가장 짧고 먼저 기록된 복음서", answer: "마가복음" }
@@ -1716,8 +1716,8 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "예수님을 보려고 나무에 올라간 세리장", answer: "삭개오" },
       { clue: "삭개오가 올라간 나무", answer: "돌무화과나무" },
-      { clue: "오늘 이 집에 이것이 이르렀으니", answer: "구원" },
-      { clue: "인자가 온 것은 이것을 찾아 구원하려 함", answer: "잃어버린자" }
+      { clue: "오늘 ○○이 이 집에 이르렀으니 (눅 19:9)", answer: "구원" },
+      { clue: "인자의 온 것은 ○○○○ ○를 찾아 구원하려 함이니라 (눅 19:10)", answer: "잃어버린자" }
     ]
   },
   "luk_079": {
@@ -1727,7 +1727,7 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "부활하신 예수님이 동행하신 마을 이름", answer: "엠마오" },
-      { clue: "그들의 마음이 이것하지 아니하더냐", answer: "뜨겁지" },
+      { clue: "우리 속에서 마음이 ○○○ 아니하더냐 (눅 24:32)", answer: "뜨겁지" },
       { clue: "예수님이 떼어 주실 때 눈이 밝아진 것", answer: "떡" },
       { clue: "누가복음의 수신자", answer: "데오빌로" }
     ]
@@ -1738,7 +1738,7 @@ const QUIZ_DATABASE = {
     meta: "어려움 · 로고스",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "태초에 계셨던 이것", answer: "말씀" },
+      { clue: "태초에 ○○이 계시니라 (요 1:1)", answer: "말씀" },
       { clue: "말씀이 육신이 되어 우리 가운데 이것하시매", answer: "거하시매" },
       { clue: "세상 죄를 지고 가는 하나님의 이것", answer: "어린양" },
       { clue: "물을 포도주로 바꾸신 기적의 장소", answer: "가나" }
@@ -1751,9 +1751,9 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "밤에 예수님을 찾아온 관원", answer: "니고데모" },
-      { clue: "사람이 물과 성령으로 이것하지 아니하면", answer: "거듭나지" },
+      { clue: "사람이 ○○○○ 아니하면 하나님 나라를 볼 수 없느니라 (요 3:3)", answer: "거듭나지" },
       { clue: "하나님이 세상을 이처럼 이것하사", answer: "사랑하사" },
-      { clue: "영원히 목마르지 않는 이것을 주리니", answer: "생수" }
+      { clue: "예수님이 사마리아 여인에게 말씀하신, 다시 목마르지 않게 하는 물 (요 4:10)", answer: "생수" }
     ]
   },
   "joh_082": {
@@ -1762,8 +1762,8 @@ const QUIZ_DATABASE = {
     meta: "보통 · 비유",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "나는 이것이요 진리요 생명이라", answer: "길" },
-      { clue: "나는 참 포도나무요 너희는 이것이라", answer: "가지" },
+      { clue: "내가 곧 ○이요 진리요 생명이니 (요 14:6)", answer: "길" },
+      { clue: "나는 포도나무요 너희는 ○○니 (요 15:5)", answer: "가지" },
       { clue: "나를 믿는 자는 죽어도 이것하겠고", answer: "살겠고" },
       { clue: "죽은 지 나흘 만에 살아난 인물", answer: "나사로" }
     ]
@@ -1788,8 +1788,8 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "성령이 임하신 날", answer: "오순절" },
       { clue: "성령의 불이 혀같이 갈라져 내려온 곳", answer: "마가의다락방" },
-      { clue: "오직 성령이 임하시면 너희가 이것을 받고", answer: "권능" },
-      { clue: "예루살렘과 온 유대와 이것과 땅끝까지", answer: "사마리아" }
+      { clue: "오직 성령이 너희에게 임하시면 너희가 ○○을 받고 (행 1:8)", answer: "권능" },
+      { clue: "예루살렘과 온 유대와 ○○○○와 땅 끝까지 (행 1:8)", answer: "사마리아" }
     ]
   },
   "act_085": {
@@ -1800,8 +1800,8 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "교회 역사상 첫 번째 순교자", answer: "스데반" },
       { clue: "스데반이 죽을 때 얼굴이 이와 같음", answer: "천사" },
-      { clue: "나사렛 예수의 이름으로 이것하라(미문 앉은뱅이)", answer: "걸으라" },
-      { clue: "금과 이것은 내게 없거니와", answer: "은" }
+      { clue: "곧 나사렛 예수 그리스도의 이름으로 ○○○ (행 3:6)", answer: "걸으라" },
+      { clue: "○과 금은 내게 없거니와 (행 3:6)", answer: "은" }
     ]
   },
   "act_086": {
@@ -1822,7 +1822,7 @@ const QUIZ_DATABASE = {
     meta: "어려움 · 복음",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "모든 사람이 이것을 범하였으매", answer: "죄" },
+      { clue: "모든 사람이 ○를 범하였으매 (롬 3:23)", answer: "죄" },
       { clue: "죄의 삯은 이것이요", answer: "사망" },
       { clue: "믿음은 이것에서 나며", answer: "들음" },
       { clue: "마음으로 믿어 의에 이르고 입으로 이것하여", answer: "시인" }
@@ -1834,10 +1834,10 @@ const QUIZ_DATABASE = {
     meta: "보통 · 사랑",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "사랑은 언제나 이것하고", answer: "오래참고" },
-      { clue: "믿음, 이것, 사랑 그중의 제일은 사랑", answer: "소망" },
-      { clue: "너희 몸은 성령이 거하시는 이것", answer: "성전" },
-      { clue: "십자가의 도가 믿지 않는 자에겐 이것", answer: "미련한것" }
+      { clue: "사랑은 ○○ ○○ 사랑은 온유하며 (고전 13:4)", answer: "오래참고" },
+      { clue: "믿음, ○○, 사랑 이 세 가지는 항상 있을 것인데 (고전 13:13)", answer: "소망" },
+      { clue: "너희가 하나님의 ○○인 것과 (고전 3:16)", answer: "성전" },
+      { clue: "십자가의 도가 멸망하는 자들에게는 ○○○ ○이요 (고전 1:18)", answer: "미련한것" }
     ]
   },
   "gal_089": {
@@ -1848,8 +1848,8 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "성령의 9가지 이것", answer: "열매" },
       { clue: "그리스도와 함께 이것에 못 박혔나니", answer: "십자가" },
-      { clue: "그리스도께서 우리를 이것케 하려고", answer: "자유" },
-      { clue: "사람이 무엇으로 심든지 그대로 이것하리라", answer: "거두리라" }
+      { clue: "그리스도께서 우리로 ○○케 하려고 (갈 5:1)", answer: "자유" },
+      { clue: "사람이 무엇으로 심든지 그대로 ○○○○ (갈 6:7)", answer: "거두리라" }
     ]
   },
   "eph_090": {
@@ -1860,8 +1860,8 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "마귀를 대적하기 위해 입어야 할 것", answer: "전신갑주" },
       { clue: "구원의 투구와 성령의 이것", answer: "검" },
-      { clue: "너희가 그 이것에 의하여 믿음으로 구원받음", answer: "은혜" },
-      { clue: "교회의 이것 되시는 예수님", answer: "머리" }
+      { clue: "너희가 그 ○○를 인하여 믿음으로 말미암아 구원을 얻었나니 (엡 2:8)", answer: "은혜" },
+      { clue: "그리스도께서 교회의 ○○ 됨과 같음이니 (엡 5:23)", answer: "머리" }
     ]
   },
 
@@ -1872,7 +1872,7 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "주 안에서 항상 이것하라", answer: "기뻐하라" },
-      { clue: "내게 능력 주시는 자 안에서 내가 모든 것을 이것함", answer: "할수있느니라" },
+      { clue: "내게 능력 주시는 자 안에서 내가 모든 것을 ○ ○ ○○○○ (빌 4:13)", answer: "할수있느니라" },
       { clue: "빌립보 감옥에서 바울과 함께 찬양한 사람", answer: "실라" },
       { clue: "우리의 시민권은 여기에 있음", answer: "하늘" }
     ]
@@ -1883,10 +1883,10 @@ const QUIZ_DATABASE = {
     meta: "보통 · 소망",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "땅의 것을 생각하지 말고 이것을 찾으라", answer: "위의것" },
-      { clue: "무슨 일을 하든지 이것께 하듯 하고", answer: "주께" },
-      { clue: "그는 보이지 아니하는 하나님의 이것이시요", answer: "형상" },
-      { clue: "감사하는 말을 이것처럼 하라", answer: "소금" }
+      { clue: "그리스도와 함께 살리심을 받은 사람이 찾을 것, 땅의 것의 반대 (골 3:1)", answer: "위의것" },
+      { clue: "무슨 일을 하든지 마음을 다하여 ○○ 하듯 하고 (골 3:23)", answer: "주께" },
+      { clue: "그는 보이지 아니하시는 하나님의 ○○이요 (골 1:15)", answer: "형상" },
+      { clue: "너희 말을 항상 은혜 가운데서 ○○으로 고루게 함같이 하라 (골 4:6)", answer: "소금" }
     ]
   },
   "the_093": {
@@ -1897,8 +1897,8 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "범사에 이것하라", answer: "감사하라" },
       { clue: "쉬지 말고 이것하라", answer: "기도하라" },
-      { clue: "항상 이것하라(데살로니가전서 5장)", answer: "기뻐하라" },
-      { clue: "주의 날이 밤에 이것같이 이를 줄 알라", answer: "도둑" }
+      { clue: "항상 ○○○○ (살전 5:16)", answer: "기뻐하라" },
+      { clue: "주의 날이 밤에 예고 없이 온다는 뜻으로 빗댄 사람 (살전 5:2)", answer: "도둑" }
     ]
   },
   "tim_094": {
@@ -1909,7 +1909,7 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "바울이 믿음 안에서 낳은 아들", answer: "디모데" },
       { clue: "이것을 사랑함이 일만 악의 뿌리", answer: "돈" },
-      { clue: "네 연소함을 이것하지 못하게 하고", answer: "업신여기지" },
+      { clue: "누구든지 네 연소함을 ○○○○○ 못하게 하고 (딤전 4:12)", answer: "업신여기지" },
       { clue: "믿음의 선한 이것을 싸우라", answer: "싸움" }
     ]
   },
@@ -1932,9 +1932,9 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "디도가 사역하던 섬", answer: "그레데" },
-      { clue: "우리를 깨끗하게 하사 선한 일에 이것하게 함", answer: "열심" },
+      { clue: "선한 일에 ○○하는 친백성이 되게 하려 하심이니라 (딛 2:14)", answer: "열심" },
       { clue: "중생의 씻음과 이것의 새롭게 하심", answer: "성령" },
-      { clue: "바른 교훈에 이것하는 말을 하라", answer: "합당한" }
+      { clue: "디도가 바른 교훈에 맞게 말해야 한다는 뜻, 꼭 알맞은 (딛 2:1)", answer: "합당한" }
     ]
   },
   "phm_097": {
@@ -1945,8 +1945,8 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "바울이 옥에서 낳은 아들(도망친 노예)", answer: "오네시모" },
       { clue: "오네시모의 원래 주인", answer: "빌레몬" },
-      { clue: "이제는 종이 아니라 사랑받는 이것으로", answer: "형제" },
-      { clue: "그가 빚진 것이 있다면 내게로 이것하라", answer: "계산하라" }
+      { clue: "종에서 뛰어나 곧 사랑받는 ○○로 둘 자라 (몬 1:16)", answer: "형제" },
+      { clue: "바울이 오네시모의 빚을 자기에게 셈하라고 한 부탁 (몬 1:18)", answer: "계산하라" }
     ]
   },
   "heb_098": {
@@ -1956,8 +1956,8 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "믿음은 바라는 것들의 이것이요", answer: "실상" },
-      { clue: "믿음이 없이는 하나님을 이것하지 못하나니", answer: "기쁘게" },
-      { clue: "하나님의 말씀은 살아 있고 이것이 있어", answer: "활력" },
+      { clue: "믿음이 없이는 하나님을 이렇게 해 드리지 못함, 슬프게의 반대말 (히 11:6)", answer: "기쁘게" },
+      { clue: "살아 움직이는 힘, 하나님의 말씀에 이것이 있음 (히 4:12)", answer: "활력" },
       { clue: "우리의 영원한 대제사장", answer: "예수그리스도" }
     ]
   },
@@ -1967,10 +1967,10 @@ const QUIZ_DATABASE = {
     meta: "보통 · 행함",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "행함이 없는 믿음은 이것이라", answer: "죽은것" },
-      { clue: "너희 중에 지혜가 부족하거든 이것하라", answer: "구하라" },
-      { clue: "이것은 길들일 사람이 없나니 쉬지 않는 악", answer: "혀" },
-      { clue: "의인의 이것은 역사하는 힘이 큼", answer: "간구" }
+      { clue: "행함이 없는 믿음은 그 자체가 ○○ ○이라 (약 2:17)", answer: "죽은것" },
+      { clue: "꾸짖지 아니하시는 하나님께 ○○○ 그리하면 주시리라 (약 1:5)", answer: "구하라" },
+      { clue: "○는 능히 길들일 사람이 없나니 (약 3:8)", answer: "혀" },
+      { clue: "의인의 ○○는 역사하는 힘이 많으니라 (약 5:16)", answer: "간구" }
     ]
   },
   "pet_100": {
@@ -1980,8 +1980,8 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "너희는 택하신 족속이요 왕 같은 이것", answer: "제사장" },
-      { clue: "무엇보다 뜨겁게 서로 이것할지니", answer: "사랑" },
-      { clue: "너희 염려를 다 주께 이것하라", answer: "맡기라" },
+      { clue: "무엇보다도 열심으로 서로 ○○할지니 (벧전 4:8)", answer: "사랑" },
+      { clue: "염려를 붙들지 말고 주께 이렇게 하라, 넘겨 드리라 (벧전 5:7)", answer: "맡기라" },
       { clue: "근신하라 깨어라 너희 대적 이것이", answer: "마귀" }
     ]
   },
@@ -1992,9 +1992,9 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "주께는 하루가 이것 같고", answer: "천년" },
-      { clue: "예언은 언제든지 사람의 이것으로 낸 것 아님", answer: "뜻" },
-      { clue: "거짓 선지자들을 이것하라", answer: "경계" },
-      { clue: "주의 약속은 어떤 이들이 더디다고 생각하는 것 같이 이것이 아님", answer: "더딘것" }
+      { clue: "예언은 언제든지 사람의 ○으로 낸 것이 아니요 (벧후 1:21)", answer: "뜻" },
+      { clue: "거짓 가르침에 속지 않도록 미리 조심하여 살피는 일 (벧후 2:1)", answer: "경계" },
+      { clue: "어떤 이의 더디다고 생각하는 것같이 ○○ ○이 아니라 (벧후 3:9)", answer: "더딘것" }
     ]
   },
   "jo1_102": {
@@ -2004,9 +2004,9 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "하나님은 이것이시라", answer: "사랑" },
-      { clue: "우리가 우리 죄를 이것하면 미쁘시고 의로우사", answer: "자백" },
-      { clue: "말과 혀로만 사랑하지 말고 행함과 이것으로", answer: "진실함" },
-      { clue: "사랑 안에 이것이 없고 온전한 사랑이 쫓아냄", answer: "두려움" }
+      { clue: "만일 우리가 우리 죄를 ○○하면 저는 미쁘시고 의로우사 (요일 1:9)", answer: "자백" },
+      { clue: "오직 행함과 ○○○으로 하자 (요일 3:18)", answer: "진실함" },
+      { clue: "사랑 안에 ○○○이 없고 온전한 사랑이 (요일 4:18)", answer: "두려움" }
     ]
   },
   "jud_103": {
@@ -2015,8 +2015,8 @@ const QUIZ_DATABASE = {
     meta: "어려움 · 경계",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "지극히 거룩한 믿음 위에 자신을 이것하며", answer: "세우며" },
-      { clue: "성령으로 이것하며 하나님의 사랑 안에서 자신을 지키라", answer: "기도하며" },
+      { clue: "유다서의 권면, 거룩한 믿음 위에 자기를 집처럼 지어 올리며 (유 1:20)", answer: "세우며" },
+      { clue: "자기를 건축하며 성령으로 ○○○○ (유 1:20)", answer: "기도하며" },
       { clue: "가인과 발람, 그리고 이 사람의 길", answer: "고라" },
       { clue: "예수님의 형제이자 이 서신을 쓴 사람", answer: "유다" }
     ]
@@ -2030,7 +2030,7 @@ const QUIZ_DATABASE = {
       { clue: "계시록을 기록한 장소(섬)", answer: "밧모" },
       { clue: "뜨겁지도 차지도 않아 책망받은 교회", answer: "라오디게아" },
       { clue: "첫 사랑을 버려 책망받은 교회", answer: "에베소" },
-      { clue: "죽도록 이것하라 생명의 관을 주리라", answer: "충성하라" }
+      { clue: "네가 죽도록 ○○○○ (계 2:10)", answer: "충성하라" }
     ]
   },
   "rev_105": {
@@ -2039,9 +2039,9 @@ const QUIZ_DATABASE = {
     meta: "보통 · 종말",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "나는 알파와 이것이라", answer: "오메가" },
-      { clue: "보좌에 앉으신 이가 이르시되 보라 내가 만물을 이것하노라", answer: "새롭게" },
-      { clue: "다시는 사망이 없고 애통하는 것이나 이것이 없음", answer: "곡하는것" },
+      { clue: "나는 알파와 ○○○요 처음과 나중이요 (계 22:13)", answer: "오메가" },
+      { clue: "보라 내가 만물을 ○○○ 하노라 (계 21:5)", answer: "새롭게" },
+      { clue: "애통하는 것이나 ○○○ ○이나 아픈 것이 다시 있지 아니하리니 (계 21:4)", answer: "곡하는것" },
       { clue: "주 예수여 오시옵소서의 뜻", answer: "마라나타" }
     ]
   },
@@ -2184,7 +2184,7 @@ const QUIZ_DATABASE = {
     meta: "보통 · 용기",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "죽으면 이것하리이다", answer: "죽으리이다" },
+      { clue: "규례를 어기고 왕에게 나아가리니 죽으면 ○○○○○ (에 4:16)", answer: "죽으리이다" },
       { clue: "유다인을 몰살하려 했던 악인", answer: "하만" },
       { clue: "에스더를 키워준 사촌 오빠", answer: "모르드개" },
       { clue: "유다인이 구원받은 것을 기념하는 절기", answer: "부림절" }
@@ -2196,7 +2196,7 @@ const QUIZ_DATABASE = {
     meta: "보통 · 광야",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "광야에서 외치는 이의 이것", answer: "소리" },
+      { clue: "광야에서 외치는 자의 ○○로라 (요 1:23)", answer: "소리" },
       { clue: "세례 요한이 먹은 음식 중 하나", answer: "석청" },
       { clue: "세례 요한이 입은 옷의 재질", answer: "낙타털옷" },
       { clue: "그는 흥하여야 하겠고 나는 이것하여야 하리라", answer: "쇠하여야" }
@@ -2233,9 +2233,9 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "새 예루살렘 성곽의 첫 번째 기초석", answer: "벽옥" },
-      { clue: "단련하신 후에는 내가 이것 같이 나오리라", answer: "순금" },
+      { clue: "욥이 단련받은 뒤의 자기를 빗댄 것, 섞인 것 없는 금 (욥 23:10)", answer: "순금" },
       { clue: "대제사장의 흉패에 박힌 열두 보석 중 하나", answer: "홍보석" },
-      { clue: "예수님의 머리카락이 이것 같다고 묘사됨(계시록)", answer: "흰양털" }
+      { clue: "그 머리와 털의 희기가 ○ ○○ 같고 (계 1:14)", answer: "흰양털" }
     ]
   },
   "bib_122": {
@@ -2270,7 +2270,7 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "좋은 땅에 떨어진 씨앗은 몇 배의 결실?", answer: "백배" },
       { clue: "반석 위에 지은 집과 이것 위에 지은 집", answer: "모래" },
-      { clue: "천국은 밭에 감추인 이것과 같으니", answer: "보화" },
+      { clue: "천국은 마치 밭에 감추인 ○○와 같으니 (마 13:44)", answer: "보화" },
       { clue: "열 처녀 비유에서 준비해야 했던 것", answer: "기름" }
     ]
   },
@@ -2280,10 +2280,10 @@ const QUIZ_DATABASE = {
     meta: "보통 · 계명",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "네 이것을 공경하라", answer: "부모" },
-      { clue: "안식일을 기억하여 이것하게 지키라", answer: "거룩" },
+      { clue: "네 ○○를 공경하라 (출 20:12)", answer: "부모" },
+      { clue: "안식일을 기억하여 ○○히 지키라 (출 20:8)", answer: "거룩" },
       { clue: "이것 하지 말라(남의 물건을 가져감)", answer: "도둑질" },
-      { clue: "너는 나 외에는 다른 이것들을 두지 말라", answer: "신" }
+      { clue: "너는 나 외에는 다른 ○들을 네게 있게 말지니라 (출 20:3)", answer: "신" }
     ]
   },
   "bib_126": {
@@ -2292,9 +2292,9 @@ const QUIZ_DATABASE = {
     meta: "보통 · 말씀",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
-      { clue: "할 수 있거든이 무슨 말이냐 믿는 자에게는 이것이 없느니라", answer: "능치못함" },
+      { clue: "믿는 자에게는 없다고 하신 것, 할 수 없음 (막 9:23)", answer: "능치못함" },
       { clue: "믿음은 바라는 것들의 이것", answer: "실상" },
-      { clue: "겨자씨 한 알 만한 믿음이 있으면 이 이것을 옮기리라", answer: "산" },
+      { clue: "이 ○을 명하여 여기서 저기로 옮기라 하여도 옮길 것이요 (마 17:20)", answer: "산" },
       { clue: "오직 의인은 이것으로 말미암아 살리라", answer: "믿음" }
     ]
   },
@@ -2305,9 +2305,9 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 12, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 25, time: "25분" } },
     allWords: [
       { clue: "나의 이것을 너희에게 주노라", answer: "평안" },
-      { clue: "아무것도 이것하지 말고 오직 기도와 간구로", answer: "염려" },
-      { clue: "여호와는 나의 이것이시니 내게 부족함이 없으리로다", answer: "목자" },
-      { clue: "평안히 눕고 이것하기도 하리니", answer: "자기도" }
+      { clue: "아무것도 ○○하지 말고 오직 모든 일에 기도와 간구로 (빌 4:6)", answer: "염려" },
+      { clue: "여호와는 나의 ○○시니 내가 부족함이 없으리로다 (시 23:1)", answer: "목자" },
+      { clue: "내가 평안히 눕고 ○○○ 하리니 (시 4:8)", answer: "자기도" }
     ]
   },
   "bib_128": {
@@ -2390,7 +2390,7 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "강도를 만난 자의 진정한 이웃", answer: "사마리아인" },
       { clue: "집을 나가 방탕하게 살다 돌아온 아들", answer: "탕자" },
-      { clue: "천국은 마치 가루 서 말 속에 넣은 이것과 같으니", answer: "누룩" },
+      { clue: "가루 서말 속에 갖다 넣어 전부 부풀게 한 ○○과 같으니라 (마 13:33)", answer: "누룩" },
       { clue: "주인이 올 때까지 맡긴 돈을 남긴 비유", answer: "달란트" }
     ]
   },
@@ -2412,10 +2412,10 @@ const QUIZ_DATABASE = {
     meta: "보통 · 복",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "4분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "8분" }, 3: { label: "어렵게", density: 0.60, qCount: 12, time: "15분" } },
     allWords: [
-      { clue: "심령이 이것한 자는 복이 있나니", answer: "가난한" },
+      { clue: "심령이 ○○○ 자는 복이 있나니 (마 5:3)", answer: "가난한" },
       { clue: "이것하는 자는 복이 있나니 저희가 위로를 받을 것임", answer: "애통" },
-      { clue: "마음이 이것한 자는 하나님을 볼 것임", answer: "청결" },
-      { clue: "이것하게 하는 자는 하나님의 아들이라 일컬음을 받음", answer: "화평" }
+      { clue: "마음이 ○○한 자는 복이 있나니 저희가 하나님을 볼 것임이요 (마 5:8)", answer: "청결" },
+      { clue: "○○케 하는 자는 복이 있나니 (마 5:9)", answer: "화평" }
     ]
   },
   "mis_137": {
@@ -2436,10 +2436,10 @@ const QUIZ_DATABASE = {
     meta: "보통 · 사랑",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "4분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "8분" }, 3: { label: "어렵게", density: 0.60, qCount: 15, time: "15분" } },
     allWords: [
-      { clue: "사랑은 오래 이것하고", answer: "참고" },
-      { clue: "사랑은 이것하지 아니하며(자랑과 반대)", answer: "교만" },
-      { clue: "믿음, 소망, 사랑 중 제일은 이것", answer: "사랑" },
-      { clue: "내가 천사의 말을 할지라도 이것이 없으면 울리는 꽹과리", answer: "사랑" }
+      { clue: "사랑은 오래 ○○ 사랑은 온유하며 (고전 13:4)", answer: "참고" },
+      { clue: "사랑은 자랑하지 아니하며 ○○하지 아니하며 (고전 13:4)", answer: "교만" },
+      { clue: "그 중에 제일은 ○○이라 (고전 13:13)", answer: "사랑" },
+      { clue: "천사의 말을 할지라도 ○○이 없으면 소리나는 구리와 (고전 13:1)", answer: "사랑" }
     ]
   },
   "bib_139": {
@@ -2460,7 +2460,7 @@ const QUIZ_DATABASE = {
     meta: "어려움 · 경제",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 3, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "12분" }, 3: { label: "어렵게", density: 0.60, qCount: 15, time: "25분" } },
     allWords: [
-      { clue: "가난한 과부가 드린 두 이것", answer: "렙돈" },
+      { clue: "한 가난한 과부는 와서 두 ○○ 곧 한 고드란트를 넣는지라 (막 12:42)", answer: "렙돈" },
       { clue: "노동자 하루 품삯에 해당하는 은화", answer: "데나리온" },
       { clue: "가장 큰 무게 단위(금 한 이것)", answer: "달란트" },
       { clue: "성전 세로 바쳤던 은화", answer: "세겔" }
@@ -2511,7 +2511,7 @@ const QUIZ_DATABASE = {
       { clue: "다윗이 사울을 위해 연주한 악기", answer: "수금" },
       { clue: "미리암이 홍해 건넌 후 손에 든 악기", answer: "소고" },
       { clue: "양의 뿔로 만든 나팔", answer: "양각나팔" },
-      { clue: "호흡이 있는 자마다 찬양하라 이것으로", answer: "비파" }
+      { clue: "나팔 소리로 찬양하며 ○○와 수금으로 찬양할지어다 (시 150:3)", answer: "비파" }
     ]
   },
   "spi_145": {
@@ -2520,9 +2520,9 @@ const QUIZ_DATABASE = {
     meta: "보통 · 열매",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 10, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 18, time: "20분" } },
     allWords: [
-      { clue: "사랑, 희락, 이것", answer: "화평" },
-      { clue: "오래 참음, 자비, 이것", answer: "양선" },
-      { clue: "충성, 온유, 이것", answer: "절제" },
+      { clue: "성령의 열매는 사랑과 희락과 ○○과 (갈 5:22)", answer: "화평" },
+      { clue: "오래 참음과 자비와 ○○과 충성과 (갈 5:22)", answer: "양선" },
+      { clue: "성령의 열매에서 충성과 온유 다음에 나오는 마지막 열매 (갈 5:23)", answer: "절제" },
       { clue: "열매를 맺게 하시는 분", answer: "성령" }
     ]
   },
@@ -2535,7 +2535,7 @@ const QUIZ_DATABASE = {
       { clue: "여호와를 이것하는 것이 지식의 근본", answer: "경외" },
       { clue: "이것은 패망의 선봉이요", answer: "교만" },
       { clue: "유순한 대답은 이것을 쉬게 하여도", answer: "분노" },
-      { clue: "게으른 자여 이것에게 가서 배우라", answer: "개미" }
+      { clue: "게으른 자여 ○○에게로 가서 그 하는 것을 보고 지혜를 얻으라 (잠 6:6)", answer: "개미" }
     ]
   },
   "pla_147": {
@@ -2556,10 +2556,10 @@ const QUIZ_DATABASE = {
     meta: "쉬움 · 사랑",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 3, time: "3분" }, 2: { label: "보통", density: 0.35, qCount: 7, time: "7분" }, 3: { label: "어렵게", density: 0.60, qCount: 12, time: "12분" } },
     allWords: [
-      { clue: "내가 너희를 사랑한 것 같이 너희도 서로 이것하라", answer: "사랑하라" },
-      { clue: "너희가 서로 사랑하면 모든 사람이 너희가 내 이것인 줄 알리라", answer: "제자" },
+      { clue: "내가 너희를 사랑한 것같이 너희도 서로 ○○○○ (요 15:12)", answer: "사랑하라" },
+      { clue: "이로써 모든 사람이 너희가 내 ○○인 줄 알리라 (요 13:35)", answer: "제자" },
       { clue: "새 이것을 너희에게 주노니", answer: "계명" },
-      { clue: "친구를 위하여 자기 이것을 버리면 이보다 큰 사랑이 없음", answer: "목숨" }
+      { clue: "사람이 친구를 위하여 자기 ○○을 버리면 (요 15:13)", answer: "목숨" }
     ]
   },
   "mis_149": {
@@ -2580,7 +2580,7 @@ const QUIZ_DATABASE = {
     meta: "보통 · 영생",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "4분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "8분" }, 3: { label: "어렵게", density: 0.60, qCount: 15, time: "15분" } },
     allWords: [
-      { clue: "눈물을 그 눈에서 이것해 주시리니", answer: "닦아" },
+      { clue: "하나님이 성도의 눈물을 씻어 주신다는 말, 물기를 훔쳐 내어 (계 21:4)", answer: "닦아" },
       { clue: "우리가 거할 영원한 집", answer: "새예루살렘" },
       { clue: "생명수 강가에 있는 이것", answer: "생명나무" },
       { clue: "밤이 없겠고 등불과 이것이 쓸데없으니", answer: "햇빛" }
@@ -2655,7 +2655,7 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "공중에 나는 이것(다섯째 날)", answer: "새" },
       { clue: "땅의 짐승과 기는 것(여섯째 날)", answer: "가축" },
-      { clue: "바다의 물고기와 이것들", answer: "생물" },
+      { clue: "땅에 움직이는 모든 ○○을 다스리라 (창 1:28)", answer: "생물" },
       { clue: "낮을 주관하게 하신 큰 광명체", answer: "해" }
     ]
   },
@@ -2665,10 +2665,10 @@ const QUIZ_DATABASE = {
     meta: "어려움 · 말씀",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "12분" }, 3: { label: "어렵게", density: 0.60, qCount: 15, time: "25분" } },
     allWords: [
-      { clue: "오직 정의를 이것 같이 흐르게 할지어다", answer: "물" },
-      { clue: "공의를 마르지 않는 이것 같이 흐르게 하라", answer: "강" },
-      { clue: "너희는 여호와를 만날 만한 때에 이것하라", answer: "찾으라" },
-      { clue: "내가 누구를 보내며 누가 우리를 위하여 이것할꼬", answer: "갈꼬" }
+      { clue: "오직 공법을 ○같이, 정의를 하수같이 흘릴지로다 (암 5:24)", answer: "물" },
+      { clue: "아모스가 하수같이 흘리라 할 때 빗댄 것, 바다로 흐르는 큰 물 (암 5:24)", answer: "강" },
+      { clue: "너희는 여호와를 만날 만한 때에 ○○○ (사 55:6)", answer: "찾으라" },
+      { clue: "내가 누구를 보내며 누가 우리를 위하여 ○○ (사 6:8)", answer: "갈꼬" }
     ]
   },
   "dan_158": {
@@ -2691,7 +2691,7 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "예수님이 가르쳐 주신 기도", answer: "주기도문" },
       { clue: "쉬지 말고 이것하라", answer: "기도하라" },
-      { clue: "구하라 그리하면 너희에게 이것을 주실 것이요", answer: "주실것이요" },
+      { clue: "구하라 그러면 너희에게 ○○ ○○○ (마 7:7)", answer: "주실것이요" },
       { clue: "너는 내게 부르짖으라 내가 네게 이것하겠고", answer: "응답" }
     ]
   },
@@ -2714,7 +2714,7 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "4분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "8분" }, 3: { label: "어렵게", density: 0.60, qCount: 12, time: "12분" } },
     allWords: [
       { clue: "나는 마음이 이것하고 겸손하니", answer: "온유" },
-      { clue: "선한 이것은 양들을 위하여 목숨을 버리거니와", answer: "목자" },
+      { clue: "선한 ○○는 양들을 위하여 목숨을 버리거니와 (요 10:11)", answer: "목자" },
       { clue: "예수님은 우리의 영원한 이것(길, 진리, 이것)", answer: "생명" },
       { clue: "수고하고 무거운 짐진 자들아 다 내게로 이것", answer: "오라" }
     ]
@@ -2773,9 +2773,9 @@ const QUIZ_DATABASE = {
     meta: "보통 · 지혜",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "4분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "8분" }, 3: { label: "어렵게", density: 0.60, qCount: 15, time: "15분" } },
     allWords: [
-      { clue: "철이 철을 날카롭게 하듯 사람이 그의 이것의 얼굴을 빛나게 함", answer: "친구" },
-      { clue: "말이 많으면 이것을 면하기 어려우나", answer: "허물" },
-      { clue: "도가니는 은을, 화로는 금을, 이것은 사람을 단련함", answer: "칭찬" },
+      { clue: "사람이 그 ○○의 얼굴을 빛나게 하느니라 (잠 27:17)", answer: "친구" },
+      { clue: "말이 많으면 ○○을 면키 어려우나 (잠 10:19)", answer: "허물" },
+      { clue: "도가니로 은을, 풀무로 금을, ○○으로 사람을 시련하느니라 (잠 27:21)", answer: "칭찬" },
       { clue: "사람이 마음으로 길을 계획할지라도 걸음을 인도하시는 분", answer: "여호와" }
     ]
   },
@@ -2821,10 +2821,10 @@ const QUIZ_DATABASE = {
     meta: "보통 · 소망",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "4분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "8분" }, 3: { label: "어렵게", density: 0.60, qCount: 12, time: "15분" } },
     allWords: [
-      { clue: "민족이 민족을 나라가 나라를 대적하여 이것이 일어남", answer: "전쟁" },
-      { clue: "곳곳에 기근과 이것이 있으리니", answer: "지진" },
-      { clue: "거짓 이것들이 일어나 많은 사람을 미혹함", answer: "그리스도" },
-      { clue: "끝까지 이것하는 자는 구원을 얻으리라", answer: "견디는" }
+      { clue: "민족과 민족, 나라와 나라가 서로 대적하여 싸우는 일 (마 24:7)", answer: "전쟁" },
+      { clue: "처처에 기근과 ○○이 있으리니 (마 24:7)", answer: "지진" },
+      { clue: "거짓 ○○○○들과 거짓 선지자들이 일어나 (마 24:24)", answer: "그리스도" },
+      { clue: "끝까지 ○○○ 자는 구원을 얻으리라 (마 24:13)", answer: "견디는" }
     ]
   },
 
@@ -2882,10 +2882,10 @@ const QUIZ_DATABASE = {
     meta: "보통 · 자연",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "4분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "8분" }, 3: { label: "어렵게", density: 0.60, qCount: 12, time: "15분" } },
     allWords: [
-      { clue: "나는 이것나무요 너희는 가지니", answer: "포도나무" },
+      { clue: "나는 ○○○○요 너희는 가지니 (요 15:5)", answer: "포도나무" },
       { clue: "비둘기가 물고 온 평화의 상징 잎사귀", answer: "감람나무" },
       { clue: "열매 없는 이것나무를 예수님이 저주하심", answer: "무화과나무" },
-      { clue: "백합화는 솔로몬의 이것보다 더 아름답다", answer: "영광" }
+      { clue: "솔로몬의 모든 ○○으로도 입은 것이 이 꽃 하나만 같지 못하였느니라 (마 6:29)", answer: "영광" }
     ]
   },
   "num_176": {
@@ -2931,9 +2931,9 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 5, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 10, time: "10분" }, 3: { label: "어렵게", density: 0.60, qCount: 15, time: "15분" } },
     allWords: [
       { clue: "범사에 이것하라", answer: "감사하라" },
-      { clue: "항상 이것하라", answer: "기뻐하라" },
+      { clue: "항상 ○○○○ (살전 5:16)", answer: "기뻐하라" },
       { clue: "땅 끝까지 이르러 내 이것이 되리라", answer: "증인" },
-      { clue: "너희는 세상의 빛과 이것이라", answer: "소금" }
+      { clue: "너희는 세상의 ○○이니 (마 5:13)", answer: "소금" }
     ]
   },
   "epi_180": {
@@ -2943,9 +2943,9 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 3, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "12분" }, 3: { label: "어렵게", density: 0.60, qCount: 12, time: "20분" } },
     allWords: [
       { clue: "믿음은 바라는 것들의 이것이요", answer: "실상" },
-      { clue: "보이지 않는 것들의 이것이니", answer: "증거" },
-      { clue: "믿음이 없이는 하나님을 이것하게 못하나니", answer: "기쁘시게" },
-      { clue: "믿음의 주요 또 온전하게 하시는 이인 이것을 바라보자", answer: "예수" }
+      { clue: "보지 못하는 것들의 ○○니 (히 11:1)", answer: "증거" },
+      { clue: "믿음이 없이는 ○○○○ 못하나니 (히 11:6)", answer: "기쁘시게" },
+      { clue: "믿음의 주요 또 온전케 하시는 이인 ○○를 바라보자 (히 12:2)", answer: "예수" }
     ]
   },
   "obj_181": {
@@ -2967,7 +2967,7 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "4분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "8분" }, 3: { label: "어렵게", density: 0.60, qCount: 15, time: "15분" } },
     allWords: [
       { clue: "밭에 감추인 이것", answer: "보화" },
-      { clue: "극히 값진 이것 하나", answer: "진주" },
+      { clue: "극히 값진 ○○ 하나를 만나매 (마 13:46)", answer: "진주" },
       { clue: "모든 씨보다 작으나 커서 나무가 되는 씨", answer: "겨자씨" },
       { clue: "등불을 들고 신랑을 기다리는 열 명의 이것", answer: "처녀" }
     ]
@@ -2991,9 +2991,9 @@ const QUIZ_DATABASE = {
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "4분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "8분" }, 3: { label: "어렵게", density: 0.60, qCount: 12, time: "15분" } },
     allWords: [
       { clue: "하나님은 이것이심이라", answer: "사랑" },
-      { clue: "말과 혀로만 사랑하지 말고 행함과 이것으로 하자", answer: "진실함" },
-      { clue: "사랑 안에 이것이 없고 온전한 사랑이 이것을 내쫓나니", answer: "두려움" },
-      { clue: "우리가 이것함은 그가 먼저 우리를 사랑하셨음이라", answer: "사랑함" }
+      { clue: "오직 행함과 ○○○으로 하자 (요일 3:18)", answer: "진실함" },
+      { clue: "온전한 사랑이 ○○○을 내어쫓나니 (요일 4:18)", answer: "두려움" },
+      { clue: "우리가 ○○○은 그가 먼저 우리를 사랑하셨음이라 (요일 4:19)", answer: "사랑함" }
     ]
   },
   "mis_185": {
@@ -3028,7 +3028,7 @@ const QUIZ_DATABASE = {
     allWords: [
       { clue: "하나님이 우리와 함께 계시다", answer: "임마누엘" },
       { clue: "기름 부음 받은 자", answer: "그리스도" },
-      { clue: "유대인의 왕, 나사렛 이것", answer: "예수" },
+      { clue: "나사렛 ○○ 유대인의 왕이라 기록되었더라 (요 19:19)", answer: "예수" },
       { clue: "세상 죄를 지고 가는 하나님의 어린 이것", answer: "양" }
     ]
   },
@@ -3050,10 +3050,10 @@ const QUIZ_DATABASE = {
     meta: "보통 · 계명",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "4분" }, 2: { label: "보통", density: 0.35, qCount: 7, time: "7분" }, 3: { label: "어렵게", density: 0.60, qCount: 10, time: "10분" } },
     allWords: [
-      { clue: "나 외에는 다른 이것들을 네게 두지 말라", answer: "신들" },
+      { clue: "너는 나 외에는 다른 ○○을 네게 있게 말지니라 (출 20:3)", answer: "신들" },
       { clue: "너를 위하여 새긴 이것을 만들지 말고", answer: "우상" },
-      { clue: "하나님의 이름을 이것되이 일컫지 말라", answer: "망령" },
-      { clue: "이것일을 기억하여 거룩하게 지키라", answer: "안식" }
+      { clue: "여호와의 이름을 ○○되이 일컫지 말라 (출 20:7)", answer: "망령" },
+      { clue: "○○일을 기억하여 거룩히 지키라 (출 20:8)", answer: "안식" }
     ]
   },
   "com_190": {
@@ -3062,10 +3062,10 @@ const QUIZ_DATABASE = {
     meta: "보통 · 계명",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "4분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "8분" }, 3: { label: "어렵게", density: 0.60, qCount: 12, time: "12분" } },
     allWords: [
-      { clue: "네 이것을 공경하라", answer: "부모" },
-      { clue: "살인하지 말라, 간음하지 말라, 이것하지 말라", answer: "도둑질" },
-      { clue: "네 이웃에 대하여 거짓 이것하지 말라", answer: "증거" },
-      { clue: "네 이웃의 집을 이것내지 말라", answer: "탐" }
+      { clue: "네 ○○를 공경하라 (출 20:12)", answer: "부모" },
+      { clue: "제8계명이 금한 일, 남의 것을 몰래 가져가는 짓", answer: "도둑질" },
+      { clue: "네 이웃에 대하여 거짓 ○○하지 말지니라 (출 20:16)", answer: "증거" },
+      { clue: "네 이웃의 집을 ○내지 말지니라 (출 20:17)", answer: "탐" }
     ]
   },
   "gif_191": {
@@ -3074,10 +3074,10 @@ const QUIZ_DATABASE = {
     meta: "어려움 · 은사",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 10, time: "12분" }, 3: { label: "어렵게", density: 0.60, qCount: 15, time: "20분" } },
     allWords: [
-      { clue: "지혜의 말씀, 지식의 말씀, 이것", answer: "믿음" },
-      { clue: "병 고치는 은사와 이것을 행함", answer: "능력" },
+      { clue: "다른 이에게는 같은 성령으로 ○○을 (고전 12:9)", answer: "믿음" },
+      { clue: "어떤 이에게는 ○○ 행함을 (고전 12:10)", answer: "능력" },
       { clue: "하나님의 뜻을 전달하는 것", answer: "예언" },
-      { clue: "영들 분별함과 각종 이것 말함", answer: "방언" }
+      { clue: "다른 이에게는 각종 ○○ 말함을 (고전 12:10)", answer: "방언" }
     ]
   },
   "old_192": {
@@ -3110,9 +3110,9 @@ const QUIZ_DATABASE = {
     meta: "보통 · 승리",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "4분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "8분" }, 3: { label: "어렵게", density: 0.60, qCount: 12, time: "15분" } },
     allWords: [
-      { clue: "진리의 이것 띠", answer: "허리" },
-      { clue: "의의 이것 신경(호심경)", answer: "가슴" },
-      { clue: "구원의 이것과 성령의 검", answer: "투구" },
+      { clue: "서서 진리로 너희 ○○ 띠를 띠고 (엡 6:14)", answer: "허리" },
+      { clue: "의의 흉배를 붙이는 곳, 심장이 있는 몸의 앞쪽 (엡 6:14)", answer: "가슴" },
+      { clue: "구원의 ○○와 성령의 검 곧 하나님의 말씀을 가지라 (엡 6:17)", answer: "투구" },
       { clue: "모든 것 위에 믿음의 이것을 가지고", answer: "방패" }
     ]
   },
@@ -3122,9 +3122,9 @@ const QUIZ_DATABASE = {
     meta: "보통 · 노래",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 4, time: "4분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "8분" }, 3: { label: "어렵게", density: 0.60, qCount: 12, time: "15분" } },
     allWords: [
-      { clue: "할렐루야 그의 성소에서 하나님을 이것하며", answer: "찬양" },
+      { clue: "할렐루야 그 성소에서 하나님을 ○○하며 (시 150:1)", answer: "찬양" },
       { clue: "내 영혼아 여호와를 이것하라", answer: "송축" },
-      { clue: "여호와는 나의 이것이시니 내게 부족함이 없으리로다", answer: "목자" },
+      { clue: "여호와는 나의 ○○시니 내가 부족함이 없으리로다 (시 23:1)", answer: "목자" },
       { clue: "주의 말씀은 내 발에 이것이요", answer: "등" }
     ]
   },
@@ -3158,8 +3158,8 @@ const QUIZ_DATABASE = {
     meta: "쉬움 · 구원",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 3, time: "3분" }, 2: { label: "보통", density: 0.35, qCount: 7, time: "7분" }, 3: { label: "어렵게", density: 0.60, qCount: 10, time: "10분" } },
     allWords: [
-      { clue: "주 예수를 믿으라 그리하면 너와 네 집이 이것을 받으리라", answer: "구원" },
-      { clue: "내가 곧 길이요 이것이요 생명이니", answer: "진리" },
+      { clue: "그리하면 너와 네 집이 ○○을 얻으리라 (행 16:31)", answer: "구원" },
+      { clue: "내가 곧 길이요 ○○요 생명이니 (요 14:6)", answer: "진리" },
       { clue: "영접하는 자 곧 그 이름을 믿는 자들에게는 하나님의 이것이 되는 권세를 주셨으니", answer: "자녀" },
       { clue: "하나님은 모든 사람이 구원을 받으며 이것을 아는 데 이르기를 원하시느니라", answer: "진리" }
     ]
@@ -3170,10 +3170,10 @@ const QUIZ_DATABASE = {
     meta: "어려움 · 소망",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 3, time: "5분" }, 2: { label: "보통", density: 0.35, qCount: 8, time: "12분" }, 3: { label: "어렵게", density: 0.60, qCount: 15, time: "25분" } },
     allWords: [
-      { clue: "일곱 금 이것 사이에 계신 인자 같은 이", answer: "촛대" },
-      { clue: "어린 양의 보좌로부터 나오는 이것의 강", answer: "생명수" },
-      { clue: "나는 알파와 이것이요", answer: "오메가" },
-      { clue: "보라 내가 만물을 이것하게 하노라", answer: "새롭게" }
+      { clue: "○○ 사이에 인자 같은 이가 (계 1:13)", answer: "촛대" },
+      { clue: "수정같이 맑은 ○○○의 강을 내게 보이니 (계 22:1)", answer: "생명수" },
+      { clue: "나는 알파와 ○○○요 처음과 나중이요 (계 22:13)", answer: "오메가" },
+      { clue: "보라 내가 만물을 ○○○ 하노라 (계 21:5)", answer: "새롭게" }
     ]
   },
   "fin_200": {
@@ -3182,8 +3182,8 @@ const QUIZ_DATABASE = {
     meta: "보통 · 아멘",
     config: { 1: { label: "가볍게", density: 0.15, qCount: 2, time: "2분" }, 2: { label: "보통", density: 0.35, qCount: 5, time: "5분" }, 3: { label: "어렵게", density: 0.60, qCount: 8, time: "8분" } },
     allWords: [
-      { clue: "이것들을 증언하신 이가 이르시되 내가 진실로 속히 오리라", answer: "아멘" },
-      { clue: "주 예수여 이것 오시옵소서", answer: "어서" },
+      { clue: "내가 진실로 속히 오리라 하시거늘 ○○ 주 예수여 오시옵소서 (계 22:20)", answer: "아멘" },
+      { clue: "다시 오실 주님을 기다리는 마음, 지체하지 말고 빨리라는 뜻의 낱말 (계 22:20)", answer: "어서" },
       { clue: "주 예수의 이것이 모든 자들에게 있을지어다", answer: "은혜" },
       { clue: "성경의 맨 마지막 단어", answer: "아멘" }
     ]
@@ -8435,14 +8435,14 @@ const QUIZ_DATABASE = {
       { clue: "목자들이 양을 지키던 때", answer: "밤" },
       { clue: "목자들이 양을 지키던 곳", answer: "들판" },
       { clue: "구주가 나신 소식을 목자들에게 알린 존재", answer: "천사" },
-      { clue: "주의 ○○이 목자들을 두루 비추었다", answer: "영광" },
+      { clue: "주의 ○○이 저희를 두루 비취매 (눅 2:9)", answer: "영광" },
       { clue: "천사가 한 말 '○○ 말라'", answer: "무서워" },
       { clue: "온 백성에게 미칠 이것의 좋은 소식", answer: "큰기쁨" },
       { clue: "오늘 다윗의 동네에 나신 분", answer: "구주" },
       { clue: "예수님은 이것을 이루시려 오신 하나님의 아들", answer: "그리스도" },
       { clue: "아기를 싸 둔 천", answer: "강보" },
       { clue: "아기 예수님이 누우셨던 곳", answer: "구유" },
-      { clue: "강보에 싸인 아기는 너희에게 이것이라", answer: "표적" },
+      { clue: "이것이 너희에게 ○○이니라 (눅 2:12)", answer: "표적" },
       { clue: "한 천사와 함께한 허다한 하늘의 군대", answer: "천군" },
       { clue: "천군이 하나님을 ○○하며", answer: "찬송" },
       { clue: "땅에서는 기뻐하심을 입은 사람들 중에 이것", answer: "평화" },
@@ -8450,7 +8450,7 @@ const QUIZ_DATABASE = {
       { clue: "예수님의 육신의 어머니", answer: "마리아" },
       { clue: "예수님의 육신의 아버지", answer: "요셉" },
       { clue: "목자들이 구유에서 찾은 분", answer: "아기" },
-      { clue: "마리아는 이 모든 말을 ○○에 두고 생각했다", answer: "마음" },
+      { clue: "마리아는 이 모든 말을 ○○에 지키어 생각하니라 (눅 2:19)", answer: "마음" },
       { clue: "예수님이 태어나신 곳은 이 왕의 동네", answer: "다윗" },
       { clue: "목자들이 영광을 돌리고 찬송한 분", answer: "하나님" },
       { clue: "천사가 전한 좋은 ○○", answer: "소식" },
@@ -8482,7 +8482,7 @@ const QUIZ_DATABASE = {
       { clue: "박사들이 고국으로 돌아갈 때 간 길", answer: "다른길" },
       { clue: "박사들이 아기를 본 곳", answer: "집" },
       { clue: "예수님의 육신의 어머니", answer: "마리아" },
-      { clue: "박사들이 아기께 ○○려 경배했다", answer: "엎드려" },
+      { clue: "박사들이 아기께 경배할 때 한 자세, 몸을 땅에 굽혀 (마 2:11)", answer: "엎드려" },
       { clue: "박사들이 별을 보고 ○○하고 기뻐했다", answer: "크게" },
       { clue: "구주가 나신 소식을 목자들에게 알린 존재", answer: "천사" },
       { clue: "요셉이 아기와 마리아를 데리고 피한 나라", answer: "애굽" },
@@ -8524,7 +8524,7 @@ const QUIZ_DATABASE = {
       { clue: "요셉이 아기와 마리아를 데리고 피한 나라", answer: "애굽" },
       { clue: "구주가 나신 소식을 목자들에게 알린 존재", answer: "천사" },
       { clue: "천사가 요셉에게 나타난 방법", answer: "꿈" },
-      { clue: "마리아가 이 모든 일을 마음에 ○○ 생각했다", answer: "두고" }
+      { clue: "마리아가 목자들의 말을 마음에 어떻게 하고 생각했나, 간직하고 (눅 2:19)", answer: "두고" }
     ]
   },
 
