@@ -87,7 +87,7 @@ FAQ = [
     ("절기팩에 부활절 스티커팩도 포함되나요?", "아니요. 교회 절기팩 5,900원에는 출석판·칭찬판 맞춤 제작 기능과 절기 자료가 포함되고, 부활절 어린양 스티커팩은 별도 상품 2,900원이에요. 스티커팩과 성경 색칠북(3,900원)까지 함께 쓰려면 교사용 올인원 패키지 8,900원을 선택해 주세요."),
     ("교사용 올인원 패키지에는 무엇이 들어 있나요?", "교회 절기팩(5,900원)의 모든 기능과 절기 자료에 부활절 어린양 스티커팩(2,900원)과 성경 핵심 사건 색칠북 32장(3,900원)이 더해져요. 따로 사면 12,700원이에요. 절기팩 코드(CRS-S1-), 스티커팩 코드(CRS-E1-), 색칠북 코드(CRS-C1-)를 함께 보내 드려요."),
     ("자동으로 다시 결제되나요?", "아니요. 기간이 끝나면 그대로 끝나고, 자동 결제는 없어요."),
-    ("결제는 어떻게 하나요?", "계좌로 입금하고 신청서를 쓰시면, 입금을 확인한 뒤 이메일로 이용 코드를 보내 드려요. 코드는 이용권 안내 페이지의 코드 입력 칸에 넣으면 바로 열려요."),
+    ("결제는 어떻게 하나요?", "계좌로 입금하고 신청서를 쓰시면, 입금을 확인해 24시간 안에 이메일로 이용 코드를 보내 드려요. 코드는 이용권 안내 페이지의 코드 입력 칸에 넣으면 바로 열려요."),
 ]
 
 
@@ -132,7 +132,7 @@ def buy_html():
         how = (f'<ol class="cp-steps"><li><b>입금</b><span>{(esc(BANK) + " (" + esc(BANK_NAME) + ")") if BANK else "이용권 전용 사업자 계좌 준비 중 (공개 전에 들어갑니다)"}</span></li>'
                f'<li><b>신청서 쓰기</b><span>신청서에서 <b>교회 절기팩 5,900원</b> 또는 <b>교사용 올인원 패키지 8,900원</b>을 골라 주세요.</span>'
                f'<a class="r-btn main cp-buy" href="{FORM_URL}" target="_blank" rel="noopener" data-ga="church_pack_buy" data-ga-label="form">🎫 신청서 쓰기 →</a></li>'
-               '<li><b>코드 받기</b><span>절기팩은 CRS-S1- 이용 코드를, 올인원은 CRS-S1-·CRS-E1-·CRS-C1- 세 코드를 이메일로 보내 드려요. <a href="/support.html#code-section">이용 코드 넣는 곳</a> · <a href="/teachers/stickers/easter/">스티커팩 받는 곳</a> · <a href="/teachers/coloring/">색칠북 받는 곳</a></span></li></ol>')
+               '<li><b>코드 받기</b><span>입금하고 신청서를 쓰시면 <b>24시간 안</b>에 이메일로 보내 드려요. 절기팩은 CRS-S1- 이용 코드, 올인원은 CRS-S1-·CRS-E1-·CRS-C1- 세 코드예요. <a href="/support.html#code-section">이용 코드 넣는 곳</a> · <a href="/teachers/stickers/easter/">스티커팩 받는 곳</a> · <a href="/teachers/coloring/">색칠북 받는 곳</a></span></li></ol>')
     rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td></tr>" for a, b, c in PASSES)
     return (f'<div class="cp-buybox" id="buy"><div class="cp-price"><small>{esc(PACK_NAME)}</small><b>{price}</b>'
             f'<span>지금부터 {esc(PACK_UNTIL_TEXT)}까지 · 출석판·칭찬판 맞춤 제작 · 인쇄 무제한 · 자동 결제 없음</span>'

@@ -48,7 +48,7 @@ def page():
     title = "부활절 어린양 스티커 12종 · 종려주일·고난주간·부활절 칭찬 스티커 (A4 인쇄) | 십자가로세로"
     desc = f"2027 부활절(3월 28일) 주일학교용 어린양 칭찬 스티커 12종. 40mm·22mm A4 스티커 용지 PDF와 투명 PNG. {price}, 코드로 바로 내려받기."
     faq = [
-        ("어떻게 받나요?", f"계좌로 {price}을 입금하고 신청서를 쓰시면, 입금을 확인한 뒤 이메일로 코드를 보내 드려요. 이 페이지의 ‘코드 넣기’ 칸에 코드를 넣으면 PDF와 PNG를 바로 내려받을 수 있어요."),
+        ("어떻게 받나요?", f"계좌로 {price}을 입금하고 신청서를 쓰시면, 입금을 확인해 24시간 안에 이메일로 코드를 보내 드려요. 이 페이지의 ‘코드 넣기’ 칸에 코드를 넣으면 PDF와 PNG를 바로 내려받을 수 있어요."),
         ("어떤 코드가 필요하나요?", "CRS-E1-로 시작하는 부활절 스티커팩 전용 코드예요. 받은 이메일의 코드를 그대로 붙여 넣으면 돼요(대시·띄어쓰기는 있어도 없어도 돼요). 1일·7일·1개월 같은 이용권 코드로는 열리지 않아요."),
         ("교회 절기팩을 샀어요.", "교회 절기팩 5,900원에는 부활절 스티커팩이 포함되지 않아요. 스티커까지 함께 쓰려면 교사용 올인원 패키지 8,900원을 선택해 주세요. 올인원에는 성경 색칠북 32장도 들어 있고, 절기팩(CRS-S1-)·스티커팩(CRS-E1-)·색칠북(CRS-C1-) 코드를 각각 받아요."),
         ("한 번 받으면 다시 받을 수 있나요?", "네. 같은 코드로 몇 번이든 다시 받을 수 있어요. 이 기기에서는 코드를 기억해 두어서 다음에 오면 바로 열려요."),
@@ -76,7 +76,7 @@ def page():
            f'<ol class="es-steps"><li><b>입금</b><span>{bank} · {price}</span></li>'
            f'<li><b>신청서 쓰기</b><span>이용권 종류에서 <b>{PACK_NAME}</b>을 골라 주세요.</span>'
            f'<a class="r-btn main" href="{CP.FORM_URL}" target="_blank" rel="noopener" data-ga="easter_pack_buy" data-ga-label="form">🎫 신청서 쓰기 →</a></li>'
-           '<li><b>코드 받기</b><span>입금을 확인하면 이메일로 코드(CRS-E1-…)를 보내 드려요. 아래 칸에 넣으면 바로 내려받아요.</span></li></ol></div>')
+           '<li><b>코드 받기</b><span>입금하고 신청서를 쓰시면 <b>24시간 안</b>에 이메일로 코드(CRS-E1-…)를 보내 드려요. 아래 칸에 넣으면 바로 내려받아요.</span></li></ol></div>')
     dl = "".join(f'<button type="button" data-f="{b}" data-n="{esc(n)}" data-ga="easter_pack_download" data-ga-label="{b}">{esc(lbl)}</button>' for b, n, lbl in P.FILES)
     code = ('<div class="es-code" id="code"><h2 style="margin-top:0">코드 넣기</h2>'
             '<label for="esCode">이메일로 받은 코드</label>'
