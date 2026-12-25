@@ -7,7 +7,11 @@
 - 자료: `build_more_sets.py`·`more_sets.json`의 날짜를 모두 2월 7일(일)로 고침 → `PINNED_COMMENTS.md`·`REELS_CAPTIONS.md` 다시 만듦. 비공개 영상(more_uploads.json status "private")은 고정댓글·릴스 목록에서 빠지게 `build_pinned_list.py` 수정.
 - 유튜브(스튜디오에서 저장 확인): 12/15 m1215_ox(v2qeqKtUrNA)는 영상 속 OX 정답이 틀려 공개 → 비공개(삭제 안 함). 1/11 m0111_chat(0sjpwB7S0sw)은 영상에 날짜가 없어 설명만 고침, 예약 그대로.
 - 새 영상: 1/13 e0113_flyer, 1/15 m0115_img를 다시 렌더링해 날짜 장면 확인함(12.9초, 14.5초). 올린 결과는 아래 '교체' 줄에 적는다.
-- 교체: 아직 안 함(옛 영상 mN5GwyNv8KQ·vHouBROUScE가 예약된 상태). 새 영상을 같은 날짜·시간에 예약한 뒤 옛 영상은 예약을 풀어 비공개로 두고, more_uploads.json의 영상 ID를 바꾸고 build_pinned_list.py·build_reels_list.py와 붙여넣기 페이지를 다시 만든다.
+- 교체 완료(2026-12-25, 만두 "모두 진행해"): 새 영상을 올려 같은 시간에 예약(스튜디오 목록에서 '예약됨' 확인), 옛 영상 2편은 예약을 풀어 비공개로 둠(삭제 안 함).
+  - 01/13 20:00 e0113_flyer → https://youtube.com/shorts/z0BjohiaDCc (옛 mN5GwyNv8KQ 비공개, 설명의 날짜도 2월 7일(일)로)
+  - 01/15 08:00 m0115_img → https://youtube.com/shorts/s6NR-8sMA-Y (옛 vHouBROUScE 비공개, 설명은 그대로)
+  - 제목·태그 16개·언어·카테고리·리믹스는 업로드 창의 '세부정보 재사용'으로 옛 영상에서 그대로 가져옴. 아동용 아님, 유료 프로모션·AI 사용 아니요.
+  - 참고: studio.youtube.com/video/영상ID/edit 를 바로 열면 오호아재 계정(보기만)으로 열릴 수 있음. 채널 목록 주소를 먼저 열고 거기서 영상을 누를 것.
 - 인스타 릴스 확인(2026-12-24): 12/15 릴스는 공개 중(틀린 정답), 1/11 08:00 릴스는 예약됨(캡션에 2월 6일). 1/12~1/15 8편은 아직 예약 안 됨(예약 목록 마지막은 1/11 저녁) → 예약할 때 새 영상과 고친 캡션을 쓴다.
 - 붙여넣기 페이지(같은 주소): 1/11·1/15 문구 고침, 12/15 편 뺌. 체크 기록은 그대로.
 
@@ -112,10 +116,10 @@
   - 01/12 08:00 m0112_chat → https://youtube.com/shorts/dzCELjcSTEs
   - 01/12 20:00 e0112_ox → https://youtube.com/shorts/P7t-tWP3Xro
   - 01/13 08:00 m0113_chat → https://youtube.com/shorts/sHyv6ZSEeYY
-  - 01/13 20:00 e0113_flyer → https://youtube.com/shorts/mN5GwyNv8KQ
+  - 01/13 20:00 e0113_flyer → https://youtube.com/shorts/mN5GwyNv8KQ (2026-12-25 비공개, 새 영상 z0BjohiaDCc로 교체)
   - 01/14 08:00 m0114_chat → https://youtube.com/shorts/nQVkKBWWwRM
   - 01/14 20:00 e0114_quiz → https://youtube.com/shorts/J58ve5Vi-RI
-  - 01/15 08:00 m0115_img → https://youtube.com/shorts/vHouBROUScE
+  - 01/15 08:00 m0115_img → https://youtube.com/shorts/vHouBROUScE (2026-12-25 비공개, 새 영상 s6NR-8sMA-Y로 교체)
   - 01/15 20:00 e0115_cw → https://youtube.com/shorts/nknOlDrXdvI
 - 다음: 고정댓글은 각 영상 공개 후 만두가 "댓글 달아줘" 할 때 more_uploads.json의 `pinned_comment`에 기록. 1월 중순 이후 칸은 공개 48시간·7일 뒤 분석 보고 정함.
 

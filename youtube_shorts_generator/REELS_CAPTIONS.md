@@ -697,7 +697,7 @@ A·B·C 중 어디에 넣으실 건가요? 📱 교회 이름·예배 시간만 
 ```
 
 ## 2027-01-13 20:00 · e0113_flyer (예약 가능: 2026-12-14부터)
-- 같은 영상 쇼츠: https://youtube.com/shorts/mN5GwyNv8KQ
+- 같은 영상 쇼츠: https://youtube.com/shorts/z0BjohiaDCc
 
 ```
 1월 교회 안내지, 특새·겨울성경학교·설 가정예배
@@ -730,7 +730,7 @@ A·B·C 중 어디에 넣으실 건가요? 📱 교회 이름·예배 시간만 
 ```
 
 ## 2027-01-15 08:00 · m0115_img (예약 가능: 2026-12-16부터)
-- 같은 영상 쇼츠: https://youtube.com/shorts/vHouBROUScE
+- 같은 영상 쇼츠: https://youtube.com/shorts/s6NR-8sMA-Y
 
 ```
 설날 전까지 쓰는 새해 인사 이미지, 양띠 5종 무료
