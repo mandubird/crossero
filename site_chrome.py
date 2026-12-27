@@ -595,6 +595,19 @@ ICONS = ('<!--ICONS--><link rel="icon" href="/favicon.ico" sizes="any"><link rel
          '<link rel="icon" type="image/png" sizes="256x256" href="/images/favicon.png"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><!--/ICONS-->')
 
 
+# 광고 코드를 두지 않는 목록·안내·도구 화면(2026-12-27 만두 결정). 구글 게시자 정책: 탐색용 화면,
+# 게시자 콘텐츠가 없거나 적은 화면에는 광고를 둘 수 없음(support.google.com/publisherpolicies/answer/11112688).
+# 다시 넣으려면 여기서 경로를 빼고 그 페이지 <head>에 다른 페이지와 같은 adsbygoogle.js 한 줄을 넣는다. 홈(index.html)은 심사 확인용이라 빼지 않는다.
+NO_ADS = {
+    "list.html", "play.html",
+    "dictionary/books/index.html", "dictionary/events/index.html", "dictionary/people/index.html",
+    "dictionary/places/index.html", "dictionary/terms/index.html",
+    "teachers/leader-puzzles.html", "teachers/newcomer-puzzles.html", "teachers/sunday-school-puzzles.html", "teachers/youth-puzzles.html",
+    "terms.html", "privacy.html", "support.html", "partner.html", "faq.html", "editorial-policy.html", "feedback/index.html",
+    "church-pack/index.html", "teachers/coloring/index.html", "teachers/stickers/easter/index.html", "c/index.html",
+}
+
+
 def apply(path, s):
     key = active_key(path)
     # 파비콘(모든 페이지 동일하게: ico + png + 애플 터치 아이콘)
@@ -705,8 +718,8 @@ def apply(path, s):
     if not path.startswith(("play.html", "play2.html")):
         f0 = s.find("<footer")
         s = s[:f0] + more_html(key, path) + "\n" + s[f0:]
-    # 검색 제외(가치가 낮아 숨긴) 페이지에는 애드센스 코드를 두지 않는다: 승인 뒤에도 얇은 페이지에 광고가 나가지 않게
-    if re.search(r'name="robots"[^>]*noindex', s):
+    # 검색 제외(가치가 낮아 숨긴) 페이지와 목록·안내 화면(NO_ADS)에는 애드센스 코드를 두지 않는다
+    if re.search(r'name="robots"[^>]*noindex', s) or path in NO_ADS:
         s = re.sub(r'\s*<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*"[^>]*></script>', "", s, flags=re.S)
     return s
 
