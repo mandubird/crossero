@@ -14,6 +14,7 @@ from urllib.parse import quote
 from bible_book_info import BOOK_INFO
 from topic_info import TOPIC_INFO
 from dict_links import dict_links_html
+from source_note import note_html
 import post_quality
 
 # generate_seo_posts와 동일한 파싱·템플릿
@@ -339,6 +340,8 @@ def generate_post_html_with_image(puzzle, keyword, slug, publish_date, image_slu
     else:
         across_html = "".join(f'<div class="hint-item">{i}. {escape(h)}</div>' for i, h in enumerate(across_list, 1))
         down_html = "".join(f'<div class="hint-item">{i}. {escape(h)}</div>' for i, h in enumerate(down_list, 1))
+    # 번역본 출처 한 줄(힌트 구성에 맞춤)
+    source_line = note_html([(_h.get('c') or _h.get('clue') or '') if isinstance(_h, dict) else _h for _h in list(across_list) + list(down_list)])
     book_info = BOOK_INFO.get(book) or TOPIC_INFO.get(title)
     dict_links_block = dict_links_html(title, book, " ".join(book_info["events"]) if book_info else "")
     if book_info:
@@ -460,7 +463,7 @@ footer a {{ color: #0073e6; text-decoration: none; }}
 <h2 class="hints-title">📝 세로 힌트</h2>
 <div class="hints-list">{down_html}</div>
 </div>
-{dict_links_block}<section class="puzzle-learning">
+{source_line}{dict_links_block}<section class="puzzle-learning">
 <h3>🧩 이 퍼즐에서 배우는 내용</h3>
 <p>이 퍼즐은 {escape(title)}의 핵심 단어와 개념을 자연스럽게 복습할 수 있도록 구성되었습니다. 주일학교 수업이나 개인 성경공부에서 학습 내용을 점검하는 용도로 바로 활용할 수 있습니다.</p>
 </section>
@@ -643,7 +646,7 @@ main {{ max-width: 820px; margin: 0 auto; padding: 40px 20px; }}
 </div>
 <main>
 <h1 class="page-title">주일학교 자료 게시판</h1>
-<p class="intro">매일 발행되는 성경 퍼즐 자료입니다. <strong>주일학교 교재 추천</strong>, <strong>주일학교 주보</strong>, <strong>주일학교 교안</strong>, <strong>주일학교 공과교재</strong> 용도로 활용할 수 있습니다. <a href="../sunday-school-materials.html">주일학교 자료 모음</a>도 함께 보세요.</p>
+<p class="intro">성경 책과 주제별로 모은 퍼즐 자료입니다. <strong>주일학교 교재 추천</strong>, <strong>주일학교 주보</strong>, <strong>주일학교 교안</strong>, <strong>주일학교 공과교재</strong> 용도로 활용할 수 있습니다. <a href="../sunday-school-materials.html">주일학교 자료 모음</a>도 함께 보세요.</p>
 <div class="board-section">
 <div class="board-search-wrap">
   <input type="text" id="boardSearch" class="board-search" placeholder="퍼즐 제목으로 검색 (예: 창세기, 이사야, 성령)" autocomplete="off">
@@ -825,6 +828,12 @@ def publish_catchup():
 
 def main():
     import sys
+    # 새 퍼즐 글 발행 멈춤 스위치: 저장소 맨 위에 PUBLISH_PAUSED 파일이 있으면 날짜를 직접 준 테스트 실행만 돈다.
+    # 다시 켜기 = 그 파일을 지우고 main에 올리기. 밀린 날짜는 하루 1편씩(CATCHUP_PER_RUN) 이어서 발행된다.
+    if os.path.exists(os.path.join(SCRIPT_DIR, 'PUBLISH_PAUSED')) and not any(
+            a.startswith('--date=') or a.strip().lower() == 'init' for a in sys.argv[1:]):
+        print('⏸ PUBLISH_PAUSED 파일이 있어 새 퍼즐 글을 발행하지 않습니다.')
+        return
     if len(sys.argv) > 1:
         arg1 = sys.argv[1].strip().lower()
         if arg1 == 'init':
