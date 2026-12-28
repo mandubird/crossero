@@ -10,6 +10,7 @@ import re
 
 import build_dictionary as bd
 import build_verse as bv
+import seo_experiments as sx  # 검색 실험 X1·X3(experiments.md)
 from build_dictionary import esc, head, FOOTER, NAV, SITE, ROOT
 
 CSS = bv.CSS + """
@@ -95,6 +96,10 @@ def plain_len(a):
     return n
 
 
+def sections_html(a):
+    return "".join(f'<h2 id="s{i}">{esc(s[0])}</h2>' + "".join(block(b) for b in s[1]) for i, s in enumerate(a["sections"], 1))
+
+
 def page(a, arts):
     path = f"/guide/{a['slug']}/"
     url = SITE + path
@@ -109,11 +114,11 @@ def page(a, arts):
         {"@type": "ListItem", "position": 2, "name": "성경공부 가이드", "item": SITE + "/guide/"},
         {"@type": "ListItem", "position": 3, "name": a["title"].split(" - ")[0], "item": url}]}
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (art_ld, faq_ld, crumb_ld))
-    title = a["title"] + " | 십자가로세로"
+    title = sx.x1_guide_title(a["slug"]) or a["title"] + " | 십자가로세로"
     h = head(title, a["desc"], path, ld).replace(NAV, NAV.replace(" nav-active", ""))
     h = h.replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
     toc = "".join(f'<li><a href="#s{i}">{esc(re.sub(r"^[0-9]+\\. ", "", s[0]))}</a></li>' for i, s in enumerate(a["sections"], 1))
-    secs = "".join(f'<h2 id="s{i}">{esc(s[0])}</h2>' + "".join(block(b) for b in s[1]) for i, s in enumerate(a["sections"], 1))
+    secs = sections_html(a) + sx.x3_html(a["slug"])
     rel = "".join(f'<a href="/dictionary/{s}.html">{esc(dict_title(s))}</a>' for s in a["related"])
     same = [x for x in arts if x["slug"] != a["slug"] and x["cat"] == a["cat"]][:3]
     more = [x for x in arts if x["slug"] != a["slug"] and x not in same][:3 - len(same) + 2]

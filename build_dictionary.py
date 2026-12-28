@@ -371,6 +371,8 @@ def render_entry(e):
         title = f"{e['name']} 뜻 - {e['sub']} | 성경사전 | 십자가로세로"
     else:
         title = f"{e['name']} - {e['sub']} | 성경사전 | 십자가로세로"
+    import seo_experiments as _sx  # 검색 실험 X1·X2(experiments.md)
+    title = _sx.x1_book_title(e) or title
     desc = e["summary"][:140]
     faq_ld = {
         "@context": "https://schema.org", "@type": "FAQPage",
@@ -423,6 +425,8 @@ def render_entry(e):
     if e["slug"] in PAUL_ENTRY_SLUGS:
         out.append(pilgrim_banner(e["slug"], "place" if e["type"] == "지명" else "default"))
     out.append(render_geo(e))
+    if _sx.x2_html(e["slug"], e["name"]):
+        out.append(_sx.x2_html(e["slug"], e["name"]))
     out.append("<h2>함께 읽을 본문</h2><ul class=\"refs\">" + "".join(
         f'<li><b>{_ref_link(r)}</b> — {esc(n)}</li>' for r, n in e["refs"]) + "</ul>")
     out.append('<p class="note">성경 구절은 장·절 표기로 안내합니다. 본문은 사용하시는 번역본으로 직접 읽어 보세요.</p>')
