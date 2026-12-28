@@ -22,7 +22,7 @@ ON_X2 = True
 
 ON_X3 = True
 
-ON_PAUL = False
+ON_PAUL = True
 
 # ── X1 제목: <title>과 og:title만 바꾼다. h1·본문·설명·구조화 데이터는 그대로 ──
 X1_GUIDES = {
