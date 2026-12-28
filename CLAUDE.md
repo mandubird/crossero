@@ -1,3 +1,7 @@
+## 🔴 2026-12-28 검색 실험 진행 중 (2027-02-23까지)
+- experiments_groups.csv의 92쪽(변경 46·유지 46)은 제목·본문·링크를 다른 일로 고치지 않는다. 오류라서 고쳐야 하면 고치고 seo_change_log.csv에 적은 뒤 그 짝을 비교에서 뺀다. 규칙·판정일은 experiments.md.
+- build_dictionary.py·build_guides.py는 seo_experiments.py를 읽어 실험 제목·링크를 넣는다. 그 파일을 지우거나 ON_* 값을 바꾸면 화면이 바뀐다.
+
 ## 🔴 2026-12-23 이용권 코드는 서버에서 확인 (auth.js에 코드 목록 없음 — 아래 옛 발급 방법보다 우선)
 - 코드 확인: Supabase crossero 프로젝트 `crossero_passes`(코드 sha256만 저장, anon 직접 접근 불가) + `crossero_pass_redeem(p_code)` 함수. 스키마 supabase/crossero_passes.sql(여러 번 돌려도 됨). 틀린 시도: 같은 곳 15분 10번·전체 300번 넘으면 잠시 막음.
 - **새 코드 발급(팔 때마다)**: SQL 편집기 또는 Claude(MCP)로 `select crossero_pass_issue('M1');` — 종류 D1(1일·10회)·W7(7일·30회)·M1(30일·100회)·H6·Y1(발급일부터)·S1(절기팩, `crossero_pass_issue('S1','2027-02-08')`). 돌려받은 코드는 그때 한 번만 보이므로 바로 메일로 보내고, 받은 사람은 비공개 mandu-plans/tools/passes/issued.txt 에만 적는다. **auth.js·저장소에 코드 원문을 적지 않는다.**
