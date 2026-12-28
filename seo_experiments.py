@@ -20,7 +20,7 @@ ON_X1 = True
 
 ON_X2 = True
 
-ON_X3 = False
+ON_X3 = True
 
 ON_PAUL = False
 
