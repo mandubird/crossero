@@ -18,7 +18,7 @@ BRAND = " | 십자가로세로"
 # 켜진 실험만 생성기가 쓴다. 실험마다 커밋 하나가 이 줄과 HTML을 함께 바꾸므로, 그 커밋을 revert하면 둘 다 돌아온다.
 ON_X1 = True
 
-ON_X2 = False
+ON_X2 = True
 
 ON_X3 = False
 
