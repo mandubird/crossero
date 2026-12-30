@@ -406,7 +406,7 @@ def page():
     tpls = {"p10": praise_board(10), "p20": praise_board(20), "p30": praise_board(30), "a27": attend_board(2027)}
     tplh = "".join(f'<template id="tpl-{k}">{v}</template>' for k, v in tpls.items())
     rel = [("🐣", "부활절 어린양 스티커 12종", "종려주일·고난주간·부활절용 · A4 인쇄 파일 2,900원", "/teachers/stickers/easter/"),
-           ("📅", "성탄~설 교회 절기팩", "출석판·칭찬판 맞춤 제작과 절기 자료 · 5,900원 / 스티커·색칠북 포함 올인원 8,900원", "/church-pack/"),
+           ("📅", "새해~설 교회 절기팩", "출석판·칭찬판 맞춤 제작과 절기 자료 · 5,900원 / 스티커·색칠북 포함 올인원 8,900원", "/church-pack/"),
            ("🧩", "주일학교 성경 퍼즐", "다 풀면 ‘성경 퍼즐 완성!’ 스티커", "/teachers/sunday-school-puzzles.html"),
            ("⛺", "겨울성경학교 진행 꾸러미", "진행표·공과·퀴즈·수료증", "/teachers/bible-school/"),
            ("🧠", "성경 암송 챌린지", "외우면 ‘말씀을 배웠어요’ 스티커", "/memorize/"),

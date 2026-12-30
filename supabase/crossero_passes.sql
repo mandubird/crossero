@@ -85,7 +85,7 @@ begin
   end if;
 
   nm := case r.kind when 'D1' then '1일 이용권' when 'W7' then '7일 이용권' when 'M1' then '1개월 이용권' when 'M3' then '3개월 이용권'
-                    when 'H6' then '6개월 이용권' when 'Y1' then '1년 이용권' when 'S1' then '성탄~설 교회 절기팩'
+                    when 'H6' then '6개월 이용권' when 'Y1' then '1년 이용권' when 'S1' then '새해~설 교회 절기팩'
                     else '관리자 테스트' end;
   pr := case r.kind when 'D1' then 10 when 'W7' then 30 when 'M1' then 100 else -1 end;
 

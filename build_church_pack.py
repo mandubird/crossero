@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """교회 절기팩 판매 페이지 (/church-pack/). 실행: python3 build_church_pack.py → 마지막에 python3 site_chrome.py
-기존 이용권 체계(auth.js, 계좌이체 + 구글 신청서 + 이메일 코드)를 그대로 쓴다. 새로 더한 것은 '성탄~설 절기팩' 한 가지:
+기존 이용권 체계(auth.js, 계좌이체 + 구글 신청서 + 이메일 코드)를 그대로 쓴다. 새로 더한 것은 '새해~설 절기팩' 한 가지:
 auth.js LONG_PASS 의 "CRS-S1-" (끝나는 날이 PACK_UNTIL 로 정해진 무제한 인쇄 이용권). 발급은 서버 crossero_pass_issue('S1') 로 한다.
 절기팩 5,900원과 교사용 올인원 8,900원을 함께 안내한다. 올인원은 절기팩 기능 + 부활절 스티커팩 + 성경 색칠북 32장(2026-12-19부터)을 포함한다.
 한 해 절기 달력으로 '언제 무엇을 쓰는지'를 보여 주고, 자료는 무료라는 점과 이용권이 더해 주는 것을 솔직하게 나눈다.
@@ -20,7 +20,7 @@ import build_reading as br
 PATH = "/church-pack/"
 PRICE = 5900
 ALLINONE_PRICE = 8900
-PACK_NAME = "성탄~설 교회 절기팩"
+PACK_NAME = "새해~설 교회 절기팩"
 ALLINONE_NAME = "교사용 올인원 패키지"
 PACK_UNTIL = "2027-02-08"     # auth.js LONG_PASS["CRS-S1-"].until 과 같게
 PACK_UNTIL_TEXT = "2027년 2월 8일"
@@ -198,7 +198,7 @@ JS = r"""
 
 
 def build():
-    desc = ("성탄~설 교회 절기팩 5,900원. 교회 이름·로고, 부서·반·아이 이름을 넣은 2027 출석판·칭찬판, 반 명단 최대 60장 일괄 제작과 절기 자료를 "
+    desc = ("새해~설 교회 절기팩 5,900원. 교회 이름·로고, 부서·반·아이 이름을 넣은 2027 출석판·칭찬판, 반 명단 최대 60장 일괄 제작과 절기 자료를 "
             "우리 교회 이름으로 맞춤 제작하세요. 교사용 올인원 패키지 8,900원은 부활절 어린양 스티커팩과 성경 핵심 사건 색칠북 32장까지 포함합니다.")
     ld = br.jsonld(
         {"@context": "https://schema.org", "@type": "Product", "name": "십자가로세로 " + PACK_NAME,
@@ -211,7 +211,7 @@ def build():
         br.faq_ld(FAQ))
     unlocks = "".join(f"<div><i>{i}</i><b>{esc(t)}</b><span>{esc(s)}</span></div>" for i, t, s in UNLOCKS)
     body = f"""<main class="r-wrap">
-<div class="cp-hero"><span class="k">성탄~설 교회 절기팩 · 5,900원</span>
+<div class="cp-hero"><span class="k">새해~설 교회 절기팩 · 5,900원</span>
 <h1>새해부터 설까지, 우리 교회 이름으로 인쇄하세요</h1>
 <p>송구영신 순서와 새해 말씀카드, 새해 통독표, 겨울성경학교 활동지와 수료증, 설 가정예배 순서지까지. 겨울 절기 인쇄물을 한 번에 준비하세요.</p></div>
 <p class="r-sub">기본 자료는 무료로 볼 수 있어요. 절기팩은 <b>교회 맞춤 출석판·칭찬판 제작과 반 명단 일괄 생성</b>까지 열어 주는 교사용 이용권이에요. 부활절 스티커팩과 성경 색칠북 32장까지 필요하면 8,900원 올인원을 선택하세요.</p>
@@ -232,7 +232,7 @@ def build():
 {seller_html()}
 <p class="r-note">처음 오셨다면 <a href="/flyer/">교회 행사 전단지</a>, <a href="/c/">교회 초대 QR</a>이나 <a href="/newyear/">송구영신·신년 예배 순서</a>부터 무료로 써 보세요. 이용권 코드는 <a href="/support.html#code-section">이용권 안내 페이지</a>에서 입력해요.</p>
 </main>"""
-    html = br.page_head("성탄~설 교회 절기팩 5,900원 · 교사용 올인원 8,900원 | 십자가로세로", desc, PATH, ld, extra_css=CSS)
+    html = br.page_head("새해~설 교회 절기팩 5,900원 · 교사용 올인원 8,900원 | 십자가로세로", desc, PATH, ld, extra_css=CSS)
     html += "\n" + body + "\n" + br.tail(JS)
     os.makedirs(os.path.join(ROOT, "church-pack"), exist_ok=True)
     with open(os.path.join(ROOT, "church-pack", "index.html"), "w", encoding="utf-8") as f:

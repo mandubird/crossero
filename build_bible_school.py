@@ -261,7 +261,7 @@ def cert_sec():
 <label for="bsLogo">교회 로고 (선택)</label><input id="bsLogo" type="file" accept="image/*"> <button type="button" id="bsLogoDel" class="r-mini">로고 빼기</button>
 <label style="font-weight:400"><input type="checkbox" id="bsBrand"> 아래쪽 '십자가로세로' 표시 숨기기</label>
 </div>
-<div class="bs-lock" id="bsLock">🆓 수료증은 <b>한 장씩</b> 무료로 인쇄할 수 있어요(첫 번째 이름). 명단 전체를 한 번에 인쇄하고, 교회 로고를 넣고, 아래 표시를 지우려면 <a href="/church-pack/">이용권</a>이 필요해요. 성탄~설 절기팩에 겨울성경학교 수료증이 들어 있어요.</div>
+<div class="bs-lock" id="bsLock">🆓 수료증은 <b>한 장씩</b> 무료로 인쇄할 수 있어요(첫 번째 이름). 명단 전체를 한 번에 인쇄하고, 교회 로고를 넣고, 아래 표시를 지우려면 <a href="/church-pack/">이용권</a>이 필요해요. 새해~설 절기팩에 겨울성경학교 수료증이 들어 있어요.</div>
 </div>
 <div class="bs-tools"><button type="button" class="main" data-pr="cert" id="bsCertBtn">🖨️ 수료증 인쇄</button><span id="bsCount" style="align-self:center;font-size:14px;color:#556"></span></div>
 <div id="bsStage"><div id="bsPaper"></div></div>
@@ -381,7 +381,7 @@ def page():
            ("🎯", "성경 퀴즈 게임", "화면에 띄워 함께 푸는 퀴즈", "/quiz/"),
            ("🧠", "성경 암송 챌린지", "빈칸 가리기로 말씀 외우기", "/memorize/"),
            ("🐑", "어린양 칭찬 스티커", "출석·암송·참여 칭찬 스티커와 칭찬판", "/teachers/stickers/"),
-           ("⛪", "성탄~설 교회 절기팩", "겨울 절기 인쇄물을 우리 교회 이름으로", "/church-pack/")]
+           ("⛪", "새해~설 교회 절기팩", "겨울 절기 인쇄물을 우리 교회 이름으로", "/church-pack/")]
     relh = '<div class="r-grid">' + "".join(f'<a class="r-card" href="{u}" data-ga="bschool_related" data-ga-label="{esc(u)}"><i>{i}</i><b>{esc(n)}</b><span>{esc(d)}</span></a>' for i, n, d, u in rel) + "</div>"
     body = f"""<main class="r-wrap">
 <p style="margin:0" class="bs-hide-p"><a href="/teachers/">← 교사 허브</a></p>

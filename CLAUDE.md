@@ -132,7 +132,7 @@
 - 공유 이미지: `OG_FONT_DIR=<Pretendard 폴더> python3 gen_og_newyear.py` → images/og/newyear-guide·countdown·service.png (진행 가이드·카운트다운·/newyear/). 다음 해에는 YEAR만 바꿈.
 - 성경 지도 이미지 확대는 /map-zoom.js (img.zoomable). build_map_page.py, build_routes.py에서 불러옴.
 
-## 성탄~설 교회 절기팩 (/church-pack/) — 2026-12-12 공개, 2026-12-15 가격·상품 정책 개편
+## 새해~설 교회 절기팩 (/church-pack/, 2026-12-31 '성탄~설'에서 이름 바꿈) — 2026-12-12 공개, 2026-12-15 가격·상품 정책 개편
 - 생성: `python3 build_church_pack.py && python3 site_chrome.py`. 결제는 기존 흐름(계좌 입금 → 구글 신청서 → 이메일 코드). 계좌·신청서 주소·가격표는 support.html과 같게 유지.
 - 코드: auth.js LONG_PASS "CRS-S1-" { until } — 발급한 코드를 ISSUED_LONG_CODES에 적으면 until 날 자정까지 무제한. 다음 절기팩(예: 사순절~부활절)은 같은 방식으로 새 접두어와 until을 더한다.
 - 이전 정책(2026-12-12)은 절기팩 구매자에게 E1을 포함했으나 2026-12-15 만두 결정으로 종료. 현재 절기팩 5,900원에는 E1 미포함, 교사용 올인원 6,900원에만 E1 포함. 올인원 발급 때 S1+E1을 같이 보낸다.
