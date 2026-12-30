@@ -1,10 +1,20 @@
+## 🔴 2026-12-31 이용권 가격 개편과 카드 결제 (이용권 가격·종류는 이 항목이 가장 우선)
+- **개인 이용권: 1일 1,900원(10회) · 7일 3,900원(30회) · 1개월 4,900원(100회) · 3개월 8,900원(M3, 처음 넣은 때부터 90일·무제한).** 6개월·1년은 새로 팔지 않는다. 이미 보낸 H6·Y1 코드의 기간·기능은 그대로 지킨다. 절기팩·올인원·스티커팩·색칠북 가격은 그대로.
+- **3개월권에는 교회 전용 기능(부서·반·이름, 2027 출석판, 칭찬판 10·30칸, 반 명단)이 없다**(만두 결정). 칭찬판 맞춤 권한은 계속 S1·H6·Y1·ADM만.
+- 가격을 바꿀 때 함께 고칠 곳: 서버 상품표 `crossero_pay_products`(실제 결제 금액), supabase/crossero_payments.sql, support.html, build_church_pack.PASSES, '1일 1,900원부터' 문구(생성기와 html), 구글 신청서.
+- **카드 결제**(포트원 V2 + KG이니시스): 화면 `pay.js`(support.html의 #payBox), 모바일 복귀 `pay-return.html`(통계 코드 넣지 말 것), 서버 `supabase/functions/crossero-pay`(verify_jwt=false로 배포), 표·함수 `supabase/crossero_payments.sql`.
+- **켜고 끄기**: `update crossero_pay_settings set enabled = true;`(끄기는 false). 배포 없이 바로 바뀐다. 켜기 전에 PG 계약 확인, 웹훅 키(`PORTONE_WEBHOOK_SECRET`), 첫 화면 사업자 정보 표시, 1,900원 실결제·취소 시험을 끝낸다.
+- 주문 확인·코드 분실·환불 판단: SQL 편집기에서 `select crossero_pay_admin('주문번호');`. 환불은 포트원 콘솔에서 취소하면 웹훅이 이용권을 끈다. 일부 환불은 이용권을 끄지 않는다.
+- Vault의 `crossero_pay_code_key`를 지우거나 바꾸지 말 것(카드 구매자의 코드 복구에 쓴다). API Secret·웹훅 키·시험 열쇠는 저장소에 적지 않는다.
+- 환불 기준은 terms.html 제6조의2. 작업 기록과 시험 결과는 PAYMENT_INTEGRATION_2026-12-30.md.
+
 ## 🔴 2026-12-28 검색 실험 진행 중 (2027-02-23까지)
 - experiments_groups.csv의 92쪽(변경 46·유지 46)은 제목·본문·링크를 다른 일로 고치지 않는다. 오류라서 고쳐야 하면 고치고 seo_change_log.csv에 적은 뒤 그 짝을 비교에서 뺀다. 규칙·판정일은 experiments.md.
 - build_dictionary.py·build_guides.py는 seo_experiments.py를 읽어 실험 제목·링크를 넣는다. 그 파일을 지우거나 ON_* 값을 바꾸면 화면이 바뀐다.
 
 ## 🔴 2026-12-23 이용권 코드는 서버에서 확인 (auth.js에 코드 목록 없음 — 아래 옛 발급 방법보다 우선)
 - 코드 확인: Supabase crossero 프로젝트 `crossero_passes`(코드 sha256만 저장, anon 직접 접근 불가) + `crossero_pass_redeem(p_code)` 함수. 스키마 supabase/crossero_passes.sql(여러 번 돌려도 됨). 틀린 시도: 같은 곳 15분 10번·전체 300번 넘으면 잠시 막음.
-- **새 코드 발급(팔 때마다)**: SQL 편집기 또는 Claude(MCP)로 `select crossero_pass_issue('M1');` — 종류 D1(1일·10회)·W7(7일·30회)·M1(30일·100회)·H6·Y1(발급일부터)·S1(절기팩, `crossero_pass_issue('S1','2027-02-08')`). 돌려받은 코드는 그때 한 번만 보이므로 바로 메일로 보내고, 받은 사람은 비공개 mandu-plans/tools/passes/issued.txt 에만 적는다. **auth.js·저장소에 코드 원문을 적지 않는다.**
+- **새 코드 발급(팔 때마다)**: SQL 편집기 또는 Claude(MCP)로 `select crossero_pass_issue('M1');` — 종류 D1(1일·10회)·W7(7일·30회)·M1(30일·100회)·M3(90일·무제한)·H6·Y1(옛 상품, 새로 팔지 않음)·S1(절기팩, `crossero_pass_issue('S1','2027-02-08')`). 돌려받은 코드는 그때 한 번만 보이므로 바로 메일로 보내고, 받은 사람은 비공개 mandu-plans/tools/passes/issued.txt 에만 적는다. **auth.js·저장소에 코드 원문을 적지 않는다.**
 - 기간: D1·W7·M1은 서버가 '처음 넣은 때'부터 계산(기기가 달라도 같은 끝날). 2026-12-22 이전 발송 9개는 발송일부터로 옮김. 안 판 옛 코드(공개됐던 것)는 모두 폐기.
 - 기기 저장값 `crossero_donor`(code·kind·expiry·printCount)는 그대로 쓰고, 하루 한 번 서버에 다시 확인해 서버에 없는 코드면 지운다. 서버가 '기간 끝남'이어도 기기의 끝날까지는 둔다(옛 구매자 보호).
 - 관리자 테스트 코드(ADM, internal)는 이 기기를 통계에서 뺀다. 2026-12-23 새 관리자 코드(CRS-ADM-…, 원문은 저장소에 없음)로 바꾸고 옛 M1 형식 관리자 코드는 끔. 커밋 메시지에도 코드·구매자 이름을 적지 않는다(옛 커밋 메시지에 남은 코드 때문에 교체함). 칭찬판 맞춤 권한은 kind S1·H6·Y1·ADM.
@@ -80,7 +90,7 @@
 - 칭찬판·출석판은 페이지에서 이름·반·'다 모으면'을 넣어 인쇄(<template>의 SVG, .f-name/.f-class/.f-goal/.f-church/.f-brand). 무료 1장, 이용권이면 명단 전체·표시 숨기기. 이름은 localStorage crs_stk_v1.
 - 출석판 특별한 날(SPECIAL_2027): 새해 첫 주일 1/3, 설날 2/7(연휴 2/6~9), 부활절 3/28, 어린이주일 5/2, 추수감사 11/21(교회마다 다름), 한 해 마무리 12/26. 2028판은 sundays(2028)와 새 표시를 더한다.
 - 반응 버튼: 페이지에 RX 자리(teach 묶음, p:/teachers/stickers/)와 RXJS, rx.js(feat-react 브랜치와 같은 파일)를 넣었다. 서버 함수(supabase/crossero_rx.sql)가 없으면 버튼이 안 보인다. feat-react가 main에 합쳐지면 site_chrome이 RX 자리를 다시 만든다. '써 보신 선생님' 안내(#stRxHead)는 버튼이 보일 때만 나온다. 유료 방향은 디지털만(실물 시트는 만두가 접음, 2026-12-12): 부활절 스티커팩 2,900원 판매 중, 교사용 올인원 6,900원에 포함 — 계획은 mandu-plans plans/goods/2026-12-12-lamb-praise-stickers.md.
-- 무료/유료 나눔(2026-12-13 main 반영): 무료 = 스티커 12종 PDF·PNG + 칭찬판 20칸(빈 판 PDF, 만들기는 교회 이름만·아래 표시 있음, 만두 결정 '교회만'). 이용권(어떤 이용권이든, auth.js checkAuthStatus) = 부서·반·약속·아이 이름 넣기, 2027 출석판·칭찬판 10/30칸·반 명단 한 번에(최대 60장)·표시 숨기기. 잠긴 판도 고르고 미리보기는 되지만 '미리보기 · 이용권' 워터마크가 찍히고 인쇄 버튼이 안내 상자로 보낸다. 무료일 때 부서·반·약속·이름 칸은 비활성, 판에도 안 찍힌다. 구매 버튼: /support.html#pass(24시간 1,000원), /church-pack/(절기팩 5,900원 / 올인원 6,900원), /support.html#code-section.
+- 무료/유료 나눔(2026-12-13 main 반영): 무료 = 스티커 12종 PDF·PNG + 칭찬판 20칸(빈 판 PDF, 만들기는 교회 이름만·아래 표시 있음, 만두 결정 '교회만'). 이용권(어떤 이용권이든, auth.js checkAuthStatus) = 부서·반·약속·아이 이름 넣기, 2027 출석판·칭찬판 10/30칸·반 명단 한 번에(최대 60장)·표시 숨기기. 잠긴 판도 고르고 미리보기는 되지만 '미리보기 · 이용권' 워터마크가 찍히고 인쇄 버튼이 안내 상자로 보낸다. 무료일 때 부서·반·약속·이름 칸은 비활성, 판에도 안 찍힌다. 구매 버튼: /support.html#pass(1일 1,900원), /church-pack/(절기팩 5,900원 / 올인원 6,900원), /support.html#code-section.
 - 남은 구멍(알고 둔 것): auth.js에 이용권 코드가 그대로 있고, checkAuthStatus는 localStorage만 믿는다. 고치려면 코드 확인을 서버로(Supabase crossero 프로젝트에 해시 표 + 확인 함수) 옮겨야 하고 18개 페이지가 함께 바뀐다 — 만두 결정 대기.
 - 다음 후보(만두 결정 대기): 유료 Vol.1(50종) 여부·가격, 실물 시트(계획은 mandu-plans plans/goods/2026-12-12-lamb-praise-stickers.md).
 

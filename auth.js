@@ -85,7 +85,7 @@ window.addEventListener('DOMContentLoaded', updatePremiumUI);
 
 // 1. 이용권 코드 확인 — 서버(Supabase crossero 프로젝트)에서 한다 (2026-12-22)
 // 코드 목록은 이 공개 파일에 두지 않는다. 서버에는 코드의 sha256 해시만 있다(supabase/crossero_passes.sql).
-// 새 코드 발급: SQL 편집기에서 select crossero_pass_issue('M1');  (D1·W7·M1·H6·Y1·S1). 받은 사람 기록은 비공개 mandu-plans/tools/passes/issued.txt 에만.
+// 새 코드 발급: SQL 편집기에서 select crossero_pass_issue('M1');  (D1·W7·M1·M3·S1, 옛 상품 H6·Y1). 받은 사람 기록은 비공개 mandu-plans/tools/passes/issued.txt 에만.
 // 기기 저장값(crossero_donor)은 지금처럼 쓰되, 하루에 한 번 서버에 다시 확인해 없는 코드면 지운다(손으로 만든 가짜 값 정리).
 var CRS_PASS_API = { url: 'https://iorlddiciajmjczjrhxc.supabase.co', key: 'sb_publishable_YcU9bUP-k6yPsStKg403Tw_7KFU4P2s' };
 
@@ -135,6 +135,25 @@ window.addEventListener('storage', function (e) {
     if (e.key === 'crossero_donor') updatePremiumUI();
 });
 
+// 서버가 맞다고 한 코드를 이 기기에 저장한다('코드 적용' 버튼과 카드 결제 완료 화면 pay.js가 같이 쓴다).
+function crsPassStore(code, res) {
+    var now = Date.now();
+    localStorage.setItem('crossero_donor', JSON.stringify({
+        isPremium: true,
+        code: code,
+        kind: res.kind,              // D1·W7·M1·M3·H6·Y1·S1·ADM
+        expiry: res.until,
+        printCount: res.prints,      // -1 = 무제한 (play.html과 같은 이름)
+        typeName: res.name,
+        activatedAt: now,
+        checkedAt: now
+    }));
+    // 구매 흐름 마지막 단계(코드 적용). 운영자 테스트 코드는 이 기기를 통계에서 빼고 기록하지 않는다.
+    try { if (res.internal) localStorage.setItem('crs_internal', '1'); } catch (e) {}
+    try { if (window.crsTrack && !res.internal) window.crsTrack('entitlement_activated', { product: 'pass', plan: res.kind }); } catch (e) {}
+    updatePremiumUI();
+}
+
 /**
  * 이용권 코드 확인 및 저장 (support.html의 '코드 적용' 버튼)
  */
@@ -150,21 +169,7 @@ function checkDonationCode(inputCode) {
             else alert("유효하지 않은 코드입니다. 코드를 다시 확인해 주세요.");
             return;
         }
-        var now = Date.now();
-        var donorInfo = {
-            isPremium: true,
-            code: code,
-            kind: res.kind,              // D1·W7·M1·H6·Y1·S1·ADM
-            expiry: res.until,
-            printCount: res.prints,      // -1 = 무제한 (play.html과 같은 이름)
-            typeName: res.name,
-            activatedAt: now,
-            checkedAt: now
-        };
-        localStorage.setItem('crossero_donor', JSON.stringify(donorInfo));
-        // 구매 흐름 마지막 단계(코드 적용). 운영자 테스트 코드는 이 기기를 통계에서 빼고 기록하지 않는다.
-        try { if (res.internal) localStorage.setItem('crs_internal', '1'); } catch (e) {}
-        try { if (window.crsTrack && !res.internal) window.crsTrack('entitlement_activated', { product: 'pass', plan: res.kind }); } catch (e) {}
+        crsPassStore(code, res);
         var printMsg = res.prints === -1 ? "무제한" : res.prints + "회";
         var back = crsPassBack();
         alert("인증 성공! [" + res.name + "]\n인쇄 가능 횟수: " + printMsg + (back ? "\n\n보시던 화면으로 돌아갑니다." : ""));
