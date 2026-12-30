@@ -40,10 +40,10 @@ def seasons_json():
 
 
 def sample(seasons):
-    x = [z for z in seasons if z["k"] == "xmas"][0]
-    return {"n": "늘푸른교회 (견본)", "k": x["kick"], "m": x["msg"], "vr": x["vr"], "vt": x["vt"], "s": x["k"], "o": 0, "d": "xmas",
+    x = [z for z in seasons if z["k"] == "welcome"][0]   # 철과 관계없는 견본(2026-12-31 성탄 견본에서 바꿈)
+    return {"n": "늘푸른교회 (견본)", "k": x["kick"], "m": x["msg"], "vr": x["vr"], "vt": x["vt"], "s": x["k"], "o": 0, "d": x["d"],
             "t": "주일예배 오전 11시\n주일학교 오전 9시 30분\n수요예배 저녁 7시 30분",
-            "et": "성탄 축하의 밤", "ew": "12월 24일(목) 저녁 7시, 본당", "eb": "어린이 성탄 발표와 작은 음악회가 있어요.\n따뜻한 차와 선물을 준비했어요.",
+            "et": "새가족 초청의 날", "ew": "매달 첫째 주일 오전 11시, 본당", "eb": "예배 뒤에 교회를 안내해 드려요.\n따뜻한 차와 간식을 준비했어요.",
             "a": "○○시 ○○구 ○○로 12 (견본 주소)", "p": "02-000-0000"}
 
 
@@ -401,9 +401,9 @@ def page():
 </div>
 <div class="hx-uses">
 <div class="hx-use"><div class="hx-scene"><div class="mk-tis"><div class="lb"><div class="hx-qr" data-qr="sample"></div><i>늘푸른교회<small>QR로 예배 안내</small></i></div></div></div><b>전도 물티슈 라벨</b><span>QR 그림을 저장해 업체에 보내요</span></div>
-<div class="hx-use"><div class="hx-scene"><div class="mk-card"><div class="hx-qr" data-qr="sample"></div><i>Merry Christmas<b>늘푸른교회</b>찍으면 오시는 길</i></div></div><b>초대 카드</b><span>A4 한 장에 10장 바로 인쇄</span></div>
-<div class="hx-use"><div class="hx-scene"><div class="mk-fly"><div class="hd">성탄 축하의 밤에<br>초대합니다</div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln s"></div><div class="hx-qr" data-qr="sample"></div></div></div><b>전단지·주보 한 칸</b><span>종이에 다 못 넣는 안내를 QR로</span></div>
-<div class="hx-use"><div class="hx-scene"><div class="mk-ban"><i>늘푸른교회<small>성탄 축하의 밤 · 12월 24일</small></i><div class="hx-qr" data-qr="sample"></div></div></div><b>교회 앞 현수막·게시판</b><span>지나가는 분도 바로 확인</span></div>
+<div class="hx-use"><div class="hx-scene"><div class="mk-card"><div class="hx-qr" data-qr="sample"></div><i>처음 오셔도 괜찮아요<b>늘푸른교회</b>찍으면 오시는 길</i></div></div><b>초대 카드</b><span>A4 한 장에 10장 바로 인쇄</span></div>
+<div class="hx-use"><div class="hx-scene"><div class="mk-fly"><div class="hd">새가족 초청의 날에<br>초대합니다</div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln s"></div><div class="hx-qr" data-qr="sample"></div></div></div><b>전단지·주보 한 칸</b><span>종이에 다 못 넣는 안내를 QR로</span></div>
+<div class="hx-use"><div class="hx-scene"><div class="mk-ban"><i>늘푸른교회<small>새가족 초청 · 주일 11시</small></i><div class="hx-qr" data-qr="sample"></div></div></div><b>교회 앞 현수막·게시판</b><span>지나가는 분도 바로 확인</span></div>
 </div>
 <div class="hx-steps"><span>① 교회 정보</span><span>② 초대 문구</span><span>③ 디자인</span><span>④ 완성: QR·인쇄</span><span>✏️ 시간이 바뀌면 내용만 고치기, QR은 그대로</span></div>
 </section>
@@ -452,7 +452,7 @@ def page():
 {fld("vt", "말씀 본문", "", 2, 300)}
 </details>
 <details class="cb-more"><summary>이번 행사 알리기 (선택)</summary>
-{fld("et", "행사 이름", "예: 성탄 축하의 밤", mx=60)}
+{fld("et", "행사 이름", "예: 새가족 초청의 날", mx=60)}
 {fld("ew", "언제·어디서", "예: 12월 24일(목) 저녁 7시, 본당", mx=80)}
 {fld("eb", "한두 줄 설명", "", 2, 300)}
 </details>
@@ -528,7 +528,7 @@ def page():
 <div><b>주일학교 부모 안내</b>아이 손에 들려 보내는 안내문에 넣으면 부모님이 집에서 찍어 봐요.</div>
 <div><b>교회 앞 게시판·현수막</b>지나가는 분이 행사와 예배 시간을 바로 확인해요.</div>
 </div>
-<p class="r-p">절기 인쇄물은 <a href="/flyer/">교회 행사 전단지 만들기</a>, 말씀을 카드로 나누려면 <a href="/cards/make/">말씀카드 만들기</a>, 성탄부터 설까지 교회 자료를 한 번에 쓰려면 <a href="/church-pack/">교회 절기팩</a>을 함께 보세요.</p>
+<p class="r-p">절기 인쇄물은 <a href="/flyer/">교회 행사 전단지 만들기</a>, 말씀을 카드로 나누려면 <a href="/cards/make/">말씀카드 만들기</a>, 설까지 교회 자료를 한 번에 쓰려면 <a href="/church-pack/">교회 절기팩</a>을 함께 보세요.</p>
 <h2>자주 묻는 질문</h2>
 {br.faq_html(faq)}
 <p class="r-note">QR 그리기: qrcode-generator (Kazuhiko Arase, MIT). 말씀: 개역한글.</p>
