@@ -6,6 +6,7 @@
 - **켜고 끄기**: `update crossero_pay_settings set enabled = true;`(끄기는 false). 배포 없이 바로 바뀐다. 켜기 전에 PG 계약 확인, 웹훅 키(`PORTONE_WEBHOOK_SECRET`), 첫 화면 사업자 정보 표시, 1,900원 실결제·취소 시험을 끝낸다.
 - 주문 확인·코드 분실·환불 판단: SQL 편집기에서 `select crossero_pay_admin('주문번호');`. 환불은 포트원 콘솔에서 취소하면 웹훅이 이용권을 끈다. 일부 환불은 이용권을 끄지 않는다.
 - Vault의 `crossero_pay_code_key`를 지우거나 바꾸지 말 것(카드 구매자의 코드 복구에 쓴다). API Secret·웹훅 키·시험 열쇠는 저장소에 적지 않는다.
+- 사업자 정보는 site_chrome.biz_html()(홈·이용권·절기팩·색칠북·스티커팩 화면 맨 아래). 2026-12-12의 '표시하지 않음' 결정은 만두가 2026-12-31에 바꿈. 주소·전화는 BIZ_ADDR·BIZ_TEL에 넣는다.
 - 환불 기준은 terms.html 제6조의2. 작업 기록과 시험 결과는 PAYMENT_INTEGRATION_2026-12-30.md.
 
 ## 🔴 2026-12-28 검색 실험 진행 중 (2027-02-23까지)

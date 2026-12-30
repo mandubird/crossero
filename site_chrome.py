@@ -608,6 +608,21 @@ NO_ADS = {
 }
 
 
+# 판매자 정보(전자상거래법 제10조). 첫 화면과 상품을 파는 화면의 맨 아래에만 둔다. 만두가 준 값(2026-12-31).
+# 주소·전화는 아직 받지 못함: 받으면 BIZ_ADDR·BIZ_TEL에 넣고 python3 site_chrome.py
+BIZ_ADDR, BIZ_TEL = "", ""
+BIZ_PATHS = ("index.html", "support.html", "church-pack/index.html", "teachers/coloring/index.html", "teachers/stickers/easter/index.html")
+
+
+def biz_html():
+    more = (f"주소 {BIZ_ADDR} · " if BIZ_ADDR else "") + (f"전화 {BIZ_TEL} · " if BIZ_TEL else "")
+    return ('<!--BIZ--><p style="max-width:var(--w-read);margin:10px auto 0;padding:0 16px;font-size:12px;line-height:1.8;color:#667;text-align:center;word-break:keep-all">'
+            '운영: 블루루반 · 대표 조신혜 · 사업자등록번호 110-27-91182 · 통신판매업 신고 제2024-경기양평-0644호<br>'
+            f'{more}이메일 <a href="mailto:eunhaebleu@naver.com" style="color:inherit">eunhaebleu@naver.com</a> · 호스팅 Vercel Inc. · '
+            '<a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=1102791182" target="_blank" rel="noopener" style="color:inherit">사업자정보 확인</a> · '
+            '<a href="/terms.html#refund" style="color:inherit">환불 안내</a></p><!--/BIZ-->')
+
+
 def apply(path, s):
     key = active_key(path)
     # 파비콘(모든 페이지 동일하게: ico + png + 애플 터치 아이콘)
@@ -681,6 +696,9 @@ def apply(path, s):
         k = foot.find("<div class=\"footer-divider\"></div>")
         legacy = (k + len('<div class="footer-divider"></div>')) if k >= 0 else len("<footer>")
     foot = foot[:legacy] + block + foot[legacy:]
+    foot = _strip(foot, "BIZ")
+    if path in BIZ_PATHS:
+        foot = foot.rstrip() + "\n" + biz_html() + "\n"
     s = s[:f0] + foot + s[f1:]
     # 퍼즐 화면 정적 이용 안내(얇은 JS 화면 보강)
     s = _strip(s, "PLAYINFO")

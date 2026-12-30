@@ -10,6 +10,7 @@
 | Edge Function `crossero-pay` | 배포됨, 새 주문은 `closed`로 거부 |
 | 포트원 V2 실연동 웹훅 주소 | 등록됨 |
 | `PORTONE_WEBHOOK_SECRET` | **미등록** |
+| `PORTONE_API_SECRET` | 등록돼 있으나 포트원이 **401로 거부**(2026-12-31 00:21 확인). V2 API Secret을 새로 발급해 바꿔야 함 |
 | 사이트(가격표·구매 화면·약관) | 작업 브랜치 `feat/portone-payment`. main 반영은 아래 8번 |
 | 구글 신청서 | **미수정**. 사이트 배포와 함께 바꾼다 |
 | 실결제·취소 | **하지 않음** |
@@ -27,6 +28,7 @@
 - 가격·안내: `build_church_pack.py` `build_stickers.py` `build_stickers_easter.py` `build_coloring.py` `build_cards.py` `build_season.py` `build_newyear_guide.py` `build_verse.py` `church_samples.py`와 그 결과 html, `play.html` `play2.html` `sunday-school-materials.html` `support.html`
 - 결제 화면: `pay.js`(새 파일) `pay-return.html`(새 파일, 통계 코드 없음) `auth.js`(코드 저장 부분을 함수로 나눔)
 - 서버: `supabase/crossero_payments.sql`(새 파일) `supabase/functions/crossero-pay/index.ts`(새 파일) `supabase/crossero_passes.sql`(M3)
+- 사업자 정보: `site_chrome.py`(BIZ)와 홈·이용권·절기팩·색칠북·스티커팩 화면
 - 정책: `terms.html` `privacy.html`(시행 2027-01-07) `sitemap.xml`
 - 커밋: `git log feat/portone-payment`
 
@@ -73,8 +75,8 @@ FAQ(`faq.html`)에는 가격 표기가 없어 바꾸지 않음. 검색 실험 92
 ## 7. 카드 결제를 켜기 전에
 
 1. KG이니시스·포트원에서 기존 MID를 crossero.com과 이용권 판매에 써도 된다는 답변 받기
-2. `PORTONE_WEBHOOK_SECRET` 등록(포트원에서 발급 → Supabase Edge Functions Secrets)
-3. 첫 화면에 사업자 정보 표시(전자상거래법 제10조). 현재 사이트에는 없음
+2. `PORTONE_API_SECRET`을 올바른 V2 키로 바꾸고, `PORTONE_WEBHOOK_SECRET` 등록(포트원에서 발급 → Supabase Edge Functions Secrets)
+3. 사업자 정보의 **주소·전화** 채우기(전자상거래법 제10조). 상호·대표자·사업자등록번호·통신판매업 신고번호·이메일은 넣음
 4. 시험 열쇠로 1,900원 실결제 → 발급 → 포트원에서 취소 → 이용권 꺼짐 확인
 5. 개인정보처리방침 시행일(2027-01-07) 확인
 6. `update crossero_pay_settings set enabled = true;`
