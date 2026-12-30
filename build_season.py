@@ -177,7 +177,7 @@ def render(key, cfg, text):
 </div></details>
 </div>
 <div id="pgCtaSeason"></div>
-{('<div class="vchurch" id="church">''<b>⛪ 송구영신 예배에서 함께 뽑으세요</b>'f'<p>새해 말씀 {len(pool)}장을 A4에 모아 인쇄해 잘라서 말씀 상자에 담으면 준비 끝이에요. <b>인쇄는 무료</b>예요.</p>''<div class="vchurch-btns">'f'<button class="vbtn" type="button" onclick="var b=document.getElementById(\'vprintall\');if(b)(b.setAttribute(\'data-ga-label\',\'church_box\'),b.click(),b.removeAttribute(\'data-ga-label\'));">🖨️ 말씀카드 {len(pool)}장 무료 인쇄</button>''<a class="vbtn sub" href="/verse/#church-print" data-ga="ny_church_to_batch">🎨 사진 카드로 예쁘게 · 교회 이름 넣기</a>''</div>''<p class="vnote2">교회 이름을 넣거나 워터마크 없이 인쇄하려면 이용권이 필요해요(1일 1,000원부터) · <a href="/support.html#pass" data-ga="ny_church_to_pass">이용권 안내</a> · <a href="/verse/new-year/guide/" data-ga="ny_church_to_guide">진행 가이드: 인원별 카드 수·30분 순서</a></p>''</div>') if key == 'new-year' else ''}
+{('<div class="vchurch" id="church">''<b>⛪ 송구영신 예배에서 함께 뽑으세요</b>'f'<p>새해 말씀 {len(pool)}장을 A4에 모아 인쇄해 잘라서 말씀 상자에 담으면 준비 끝이에요. <b>인쇄는 무료</b>예요.</p>''<div class="vchurch-btns">'f'<button class="vbtn" type="button" onclick="var b=document.getElementById(\'vprintall\');if(b)(b.setAttribute(\'data-ga-label\',\'church_box\'),b.click(),b.removeAttribute(\'data-ga-label\'));">🖨️ 말씀카드 {len(pool)}장 무료 인쇄</button>''<a class="vbtn sub" href="/verse/#church-print" data-ga="ny_church_to_batch">🎨 사진 카드로 예쁘게 · 교회 이름 넣기</a>''</div>''<p class="vnote2">교회 이름을 넣거나 워터마크 없이 인쇄하려면 이용권이 필요해요(1일 1,900원부터) · <a href="/support.html#pass" data-ga="ny_church_to_pass">이용권 안내</a> · <a href="/verse/new-year/guide/" data-ga="ny_church_to_guide">진행 가이드: 인원별 카드 수·30분 순서</a></p>''</div>') if key == 'new-year' else ''}
 <div style="text-align:left;margin-top:34px">{''.join(f'<p style="font-size:16px;line-height:1.9;margin:0 0 14px">{esc(p)}</p>' for p in cfg['intro'])}</div>
 <h2 style="text-align:left;margin-top:30px">이렇게 해 보세요</h2>
 <ol class="steps">{''.join(f'<li>{esc(s)}</li>' for s in cfg['how'])}</ol>
@@ -187,7 +187,7 @@ def render(key, cfg, text):
 <p style="text-align:left;font-size:15.5px">이 페이지의 말씀 {len(pool)}장을 A4 용지에 한 번에 인쇄해 잘라서 쓸 수 있습니다. 예배 후 한 장씩 뽑는 말씀 상자, 주일학교 활동, 소그룹 나눔에 활용해 보세요.</p>
 <button class="vbtn sub" id="vprintall" data-ga="season_print_all_click">🖨️ 말씀카드 {len(pool)}장 전체 인쇄</button>
 {'<a class="vbtn sub" href="/cards/' + ('new-year' if key == 'new-year' else key) + '/" data-ga="season_to_cards" style="text-decoration:none">🖼️ 샘플 카드 갤러리 보기</a>' if key in ('new-year', 'christmas', 'thanksgiving') else ''}
-<p style="text-align:left;font-size:14.5px;color:#556;margin:10px 0 6px">🏷️ 이용권(1일 1,000원부터)이 있으면 카드 아래에 <b>우리 교회 이름</b>을 넣고 워터마크 없이 인쇄할 수 있어요(말씀카드 만들기 → 더보기 → 교회 이름 넣기). <a href="/support.html#pass">이용권 안내</a></p>
+<p style="text-align:left;font-size:14.5px;color:#556;margin:10px 0 6px">🏷️ 이용권(1일 1,900원부터)이 있으면 카드 아래에 <b>우리 교회 이름</b>을 넣고 워터마크 없이 인쇄할 수 있어요(말씀카드 만들기 → 더보기 → 교회 이름 넣기). <a href="/support.html#pass">이용권 안내</a></p>
 <a class="vbtn sub" href="/verse/#church-print" data-ga="season_to_batch" style="text-decoration:none">🎨 사진·글꼴 골라 예쁘게 인쇄 (A4 4~12장씩)</a>
 {church_sample_block() if key == 'new-year' else ''}
 <h2 style="text-align:left;margin-top:30px">자주 묻는 질문</h2>

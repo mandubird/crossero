@@ -3,7 +3,8 @@
 -- 표는 anon·authenticated가 직접 읽거나 쓸 수 없다(RLS 켜고 권한 회수). 브라우저는 crossero_pass_redeem 함수만 부른다.
 -- 새 코드 발급: SQL 편집기(또는 Claude가 MCP)에서  select crossero_pass_issue('M1');   → 돌려받은 코드를 메일로 보내고,
 --   받은 사람은 비공개 mandu-plans/tools/passes/issued.txt 에만 적는다.
---   종류: D1(1일·10회) W7(7일·30회) M1(30일·100회) H6(발급일부터 180일·무제한) Y1(발급일부터 365일·무제한)
+--   종류: D1(1일·10회) W7(7일·30회) M1(30일·100회) M3(90일·무제한, 2026-12-31) H6(발급일부터 180일·무제한) Y1(발급일부터 365일·무제한)
+--         H6·Y1은 2026-12-31부터 새로 팔지 않는다. 이미 보낸 코드는 기간과 기능을 그대로 지킨다.
 --         S1(절기팩: p_until 날짜 자정까지·무제한, 기본 2027-02-08)
 -- 코드 끄기:  update crossero_passes set active=false where code_hash = encode(extensions.digest(upper('CRS-..'),'sha256'),'hex');
 
@@ -11,14 +12,17 @@ create extension if not exists pgcrypto with schema extensions;
 
 create table if not exists public.crossero_passes (
   code_hash   text primary key,
-  kind        text not null check (kind in ('D1','W7','M1','H6','Y1','S1','ADM')),
+  kind        text not null check (kind in ('D1','W7','M1','M3','H6','Y1','S1','ADM')),
   issued_on   date not null default (now() at time zone 'Asia/Seoul')::date,
-  first_used  timestamptz,           -- D1·W7·M1: 처음 넣은 때부터 기간 계산(기기가 달라도 같은 끝날)
+  first_used  timestamptz,           -- D1·W7·M1·M3: 처음 넣은 때부터 기간 계산(기기가 달라도 같은 끝날)
   until_at    timestamptz,           -- S1·ADM: 정해진 끝 시각
   internal    boolean not null default false,  -- 운영자 테스트 코드(통계 제외)
   active      boolean not null default true,
   created_at  timestamptz not null default now()
 );
+-- 예전에 만든 표에도 M3을 더한다
+alter table public.crossero_passes drop constraint if exists crossero_passes_kind_check;
+alter table public.crossero_passes add constraint crossero_passes_kind_check check (kind in ('D1','W7','M1','M3','H6','Y1','S1','ADM'));
 alter table public.crossero_passes enable row level security;
 revoke all on public.crossero_passes from anon, authenticated;
 
@@ -68,19 +72,19 @@ begin
     return jsonb_build_object('ok', false, 'reason', 'invalid');
   end if;
 
-  if r.kind in ('D1','W7','M1') then
+  if r.kind in ('D1','W7','M1','M3') then
     if r.first_used is null then
       update crossero_passes set first_used = now() where code_hash = h;
       r.first_used := now();
     end if;
-    ends := r.first_used + case r.kind when 'D1' then interval '24 hours' when 'W7' then interval '7 days' else interval '30 days' end;
+    ends := r.first_used + case r.kind when 'D1' then interval '24 hours' when 'W7' then interval '7 days' when 'M3' then interval '90 days' else interval '30 days' end;
   elsif r.kind in ('H6','Y1') then
     ends := (r.issued_on::timestamp at time zone 'Asia/Seoul') + ((case r.kind when 'H6' then 180 else 365 end) + 1) * interval '1 day';
   else
     ends := r.until_at;
   end if;
 
-  nm := case r.kind when 'D1' then '1일 이용권' when 'W7' then '7일 이용권' when 'M1' then '1개월 이용권'
+  nm := case r.kind when 'D1' then '1일 이용권' when 'W7' then '7일 이용권' when 'M1' then '1개월 이용권' when 'M3' then '3개월 이용권'
                     when 'H6' then '6개월 이용권' when 'Y1' then '1년 이용권' when 'S1' then '성탄~설 교회 절기팩'
                     else '관리자 테스트' end;
   pr := case r.kind when 'D1' then 10 when 'W7' then 30 when 'M1' then 100 else -1 end;
@@ -107,7 +111,7 @@ declare
   code text;
   i int;
 begin
-  if p_kind not in ('D1','W7','M1','H6','Y1','S1','ADM') then raise exception 'kind?'; end if;
+  if p_kind not in ('D1','W7','M1','M3','H6','Y1','S1','ADM') then raise exception 'kind?'; end if;
   loop
     code := 'CRS-' || p_kind || '-';
     for i in 1..6 loop
