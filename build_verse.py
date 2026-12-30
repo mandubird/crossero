@@ -55,8 +55,8 @@ def season_banner():
     badge = {"new-year": "송구영신 · 교회 인쇄", "christmas": "성극 · 주일학교", "thanksgiving": "추수감사절"}
     grad = {"new-year": "linear-gradient(135deg,#0b5cad,#0073e6)", "christmas": "linear-gradient(135deg,#8f1d1d,#c0392b)",
             "thanksgiving": "linear-gradient(135deg,#a8530a,#d98a1c)"}
-    # 노출 기간(월일, 시작~끝). 성탄은 성극 준비(6~8주 전)부터, 새해는 송구영신 준비(4~6주 전)부터, 추수감사는 11월 셋째 주일 전후.
-    win = {"thanksgiving": (1020, 1122), "christmas": (1028, 106), "new-year": (1120, 131)}
+    # 노출 기간(월일, 시작~끝). 성탄은 성극 준비(6~8주 전)부터 성탄절 당일까지(2026-12-31 만두: 지난 절기는 뺀다), 새해는 송구영신 준비(4~6주 전)부터, 추수감사는 11월 셋째 주일 전후.
+    win = {"thanksgiving": (1020, 1122), "christmas": (1028, 1225), "new-year": (1120, 131)}
     cards = "".join(
         f'<a class="vsb-c" style="--g:{grad.get(k, "#0b5cad")}" href="/verse/{k}/" data-ga="verse_to_season" data-ga-label="{k}" data-s="{esc(c["label"].replace(" 뽑기", ""))}" data-f="{win[k][0]}" data-t="{win[k][1]}">'
         + ('<em>송구영신 인기</em>' if k == "new-year" else '')
@@ -67,18 +67,18 @@ def season_banner():
               '<em>새해 달력</em><i>🗓️</i><b>2027 교회 달력</b><span>사진·말씀·교회 이름 · A4 인쇄</span></a>')
     # 교회 행사 전단지: 성탄 초청부터 설 가정예배(2/7)까지
     cards += ('<a class="vsb-c" style="--g:linear-gradient(135deg,#4a2c6e,#b3202a)" href="/flyer/" data-ga="verse_to_season" data-ga-label="flyer" data-s="교회 행사 전단지" data-f="1115" data-t="207">'
-              '<em>교회 인쇄</em><i>🖨️</i><b>행사 전단지</b><span>성탄·송구영신·특새 · 글자만 바꿔 인쇄</span></a>')
+              '<em>교회 인쇄</em><i>🖨️</i><b>행사 전단지</b><span>교회 행사 안내문 · 글자만 바꿔 인쇄</span></a>')
     js =("<script>(function(){var K=new Date(Date.now()+((new Date().getTimezoneOffset()+540)*60000)),md=(K.getMonth()+1)*100+K.getDate();"
           "[].forEach.call(document.querySelectorAll('.vsb:not([data-d])'),function(b){b.setAttribute('data-d','1');var cs=[].slice.call(b.querySelectorAll('.vsb-c')),on=[],off=[];"
           "cs.forEach(function(c){var f=+c.dataset.f,t=+c.dataset.t,inn=f<=t?(md>=f&&md<=t):(md>=f||md<=t);(inn?on:off).push(c);});"
           "var row=b.querySelector('.vsb-row'),h=b.querySelector('.vsb-h');"
           "if(on.length){off.forEach(function(c){c.style.display='none';});row.style.gridTemplateColumns='repeat('+(on.length>3&&innerWidth<560?2:on.length)+',1fr)';row.style.maxWidth=on.length<3?(on.length*250)+'px':'';row.style.margin='0 auto';"
           "on.sort(function(a,b2){var d=function(c){var t=+c.dataset.t,m=md,e=(Math.floor(t/100)-1)*31+t%100,n=(Math.floor(m/100)-1)*31+m%100;return (e-n+372)%372;};return d(a)-d(b2);});on.forEach(function(c){row.appendChild(c);});"
-          "if(h)h.innerHTML='🎄 지금 쓰기 좋은 절기 말씀 뽑기 <span>교회 행사에 바로 쓰세요</span>';}"
+          "if(h)h.innerHTML='🎴 지금 쓰기 좋은 절기 말씀 뽑기 <span>교회 행사에 바로 쓰세요</span>';}"
           "else{row.style.display='none';if(h)h.style.display='none';}"
           "if(off.length||!on.length){var l=document.createElement('div');l.style.cssText='text-align:center;font-size:13.5px;color:#667;margin-top:10px';"
-          "l.innerHTML=(on.length?'다른 절기: ':'🎄 절기 말씀 뽑기: ')+(on.length?off:cs).map(function(c){return '<a href=\"'+c.getAttribute('href')+'\" data-ga=\"verse_to_season\" data-ga-label=\"'+c.dataset.s+'\" style=\"color:#0b5cad;font-weight:700\">'+c.dataset.s+'</a>';}).join(' · ');b.appendChild(l);}});})();</script>")
-    return '<div class="vsb"><div class="vsb-h">🎄 절기 말씀 뽑기 <span>교회 행사에 바로 쓰세요</span></div><div class="vsb-row">' + cards + '</div></div>' + js
+          "l.innerHTML=(on.length?'다른 절기: ':'🎴 절기 말씀 뽑기: ')+(on.length?off:cs).map(function(c){return '<a href=\"'+c.getAttribute('href')+'\" data-ga=\"verse_to_season\" data-ga-label=\"'+c.dataset.s+'\" style=\"color:#0b5cad;font-weight:700\">'+c.dataset.s+'</a>';}).join(' · ');b.appendChild(l);}});})();</script>")
+    return '<div class="vsb"><div class="vsb-h">🎴 절기 말씀 뽑기 <span>교회 행사에 바로 쓰세요</span></div><div class="vsb-row">' + cards + '</div></div>' + js
 
 
 def build_sets(data):
