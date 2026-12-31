@@ -1,0 +1,38 @@
+# 스레드·인스타그램 장기 토큰(60일)을 매주 월요일 갱신해 Secret 을 바꾼다. 규칙은 SNS_AUTOPOST.md 1-6.
+#
+# 필요한 저장소 Secret:
+#   THREADS_ACCESS_TOKEN, INSTAGRAM_ACCESS_TOKEN  지금 토큰(없는 쪽은 건너뜀)
+#   SNS_SECRET_WRITER  이 저장소 Secret 만 바꿀 수 있는 fine-grained 토큰(GitHub → Settings → Developer settings,
+#                      Repository access: crossero 하나, Permissions: Secrets = Read and write)
+# SNS_SECRET_WRITER 가 없으면 이 작업은 실패로 표시된다 → 60일 안에 손으로 새 토큰을 넣어야 한다.
+name: SNS token refresh
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"   # 매주 월 10:00 KST
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh and save
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.SNS_SECRET_WRITER }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::SNS_SECRET_WRITER 가 없어 토큰을 자동으로 바꿀 수 없음. SNS_AUTOPOST.md 1-6 참고."
+            exit 1
+          fi
+          for p in threads instagram; do
+            env_name="$(echo "$p" | tr a-z A-Z)_ACCESS_TOKEN"
+            [ "$p" = "threads" ] && cur="$THREADS_ACCESS_TOKEN" || cur="$INSTAGRAM_ACCESS_TOKEN"
+            if [ -z "$cur" ]; then echo "$env_name 없음: 건너뜀"; continue; fi
+            new="$(python3 sns/sns_refresh_token.py "$p")"
+            echo "::add-mask::$new"
+            gh secret set "$env_name" --repo "$GITHUB_REPOSITORY" --body "$new"
+            echo "$p 토큰 갱신 완료"
+          done

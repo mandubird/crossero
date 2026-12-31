@@ -1,3 +1,7 @@
+## 2026-12-31 스레드·인스타그램 자동 게시 (sns/, SNS_AUTOPOST.md)
+- 매일 19:00 KST에 sns/queue/<날짜>.json 의 쇼츠를 스레드·인스타 릴스에 올림(.github/workflows/sns-publish.yml). **approved=true 는 대표님이 문구를 확인한 글만**, 예약 실행은 저장소 변수 SNS_AUTOPOST=on 일 때만. 토큰은 Secret(THREADS_ACCESS_TOKEN·INSTAGRAM_ACCESS_TOKEN)에만.
+- 영상은 sns/make_media.py(유튜브 쇼츠 생성기, 끝 화면 '팔로우'), 초안은 sns/make_queue.py. 퍼즐 발행·PUBLISH_PAUSED와 따로 돈다.
+
 ## 🔴 2026-12-31 이용권 가격 개편과 카드 결제 (이용권 가격·종류는 이 항목이 가장 우선)
 - **가격·약관·신청서는 2026-12-31 공개 완료. 카드 결제만 남았다(꺼 둔 상태). 이어서 할 일은 HANDOFF_PAYMENT.md를 먼저 읽는다.**
 - **개인 이용권: 1일 1,900원(10회) · 7일 3,900원(30회) · 1개월 4,900원(100회) · 3개월 8,900원(M3, 처음 넣은 때부터 90일·무제한).** 6개월·1년은 새로 팔지 않는다. 이미 보낸 H6·Y1 코드의 기간·기능은 그대로 지킨다. 절기팩·올인원·스티커팩·색칠북 가격은 그대로.

@@ -19,7 +19,8 @@ LOGO_PATH = os.path.join(BASE_DIR, "images", "crossero-logo.png")
 CHARACTER_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "character.png")
 
 W, H = 1080, 1920
-FONT_PATH = "/System/Library/Fonts/AppleSDGothicNeo.ttc"
+# 맥에서는 애플 기본 글꼴, 다른 컴퓨터(리눅스·GitHub Actions)에서는 SHORTS_FONT 로 한글 글꼴 경로를 준다.
+FONT_PATH = os.environ.get("SHORTS_FONT") or "/System/Library/Fonts/AppleSDGothicNeo.ttc"
 
 BRAND_TEXT = "@십자가로세로"
 BRAND_URL = "crossero.com"
@@ -239,17 +240,20 @@ def frame_transition(text):
     return apply_brand_watermark(img)
 
 
-def frame_subscribe():
+def frame_subscribe(ending="youtube"):
     """구독 유도 화면. 퍼즐 이미지가 정지된 채로 너무 길게 이어진다는 피드백 반영해
-    영상 후반부에 장면 전환 + 구독 유도를 동시에 처리."""
+    영상 후반부에 장면 전환 + 구독 유도를 동시에 처리.
+    ending="sns" 이면 인스타그램·스레드용으로 '팔로우' 문구를 쓴다(유튜브 '구독' 대신)."""
     img = new_canvas()
     draw = ImageDraw.Draw(img)
 
+    word = "팔로우" if ending == "sns" else "구독"
+    badge_fill = BLUE if ending == "sns" else (230, 30, 30)
     y = 640
-    y = draw_centered_text(draw, "구독하고", y, get_font(72), fill="white")
+    y = draw_centered_text(draw, f"{word}하고", y, get_font(72), fill="white")
     y += 20
 
-    draw_badge(draw, "구독", y + 90, fill=(230, 30, 30), text_color="white", font_size=64)
+    draw_badge(draw, word, y + 90, fill=badge_fill, text_color="white", font_size=64)
     y += 190
 
     y2 = y + 40
@@ -307,7 +311,7 @@ def frame_puzzle_reveal(puzzle_img_path, title, recap_pairs=None):
     return apply_brand_watermark(img)
 
 
-def build_frame_sequence(quiz):
+def build_frame_sequence(quiz, ending="youtube"):
     """(PIL.Image, 노출초) 리스트 생성. 문제 최대 3개를 순서대로 반복 후 퍼즐 이미지로 마무리."""
     puzzle_img_path = find_puzzle_image(quiz["title"])
     if not puzzle_img_path:
@@ -339,16 +343,16 @@ def build_frame_sequence(quiz):
         frame_puzzle_reveal(puzzle_img_path, quiz["title"], recap_pairs=recap_pairs),
         3.0,
     ))
-    sequence.append((frame_subscribe(), 2.5))
+    sequence.append((frame_subscribe(ending), 2.5))
     return sequence
 
 
-def render_video(quiz_id, out_path, frames_dir):
+def render_video(quiz_id, out_path, frames_dir, ending="youtube"):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     os.makedirs(frames_dir, exist_ok=True)
 
     quiz = load_quiz(quiz_id)
-    sequence = build_frame_sequence(quiz)
+    sequence = build_frame_sequence(quiz, ending)
 
     concat_lines = []
     for i, (img, dur) in enumerate(sequence):

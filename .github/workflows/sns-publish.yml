@@ -1,0 +1,86 @@
+# 스레드·인스타그램(릴스) 예약 게시: 매일 19:00(KST)에 sns/queue/<오늘>.json 을 올린다. 규칙은 SNS_AUTOPOST.md.
+#
+# 두 겹으로 막아 둔다.
+#   1) "approved": true 인 글만 올린다(대표님이 문구를 확인한 글).
+#   2) 예약 실행은 저장소 변수 SNS_AUTOPOST 가 on 일 때만 돈다(GitHub → Settings → Secrets and variables → Actions → Variables).
+#      변수를 지우거나 off 로 바꾸면 바로 멈춘다.
+#
+# 필요한 저장소 Secret:
+#   THREADS_ACCESS_TOKEN    십자가로세로 스레드 장기 토큰(60일)
+#   INSTAGRAM_ACCESS_TOKEN  십자가로세로 인스타그램 장기 토큰(60일)
+# 한쪽 토큰만 있으면 그쪽에만 올린다.
+#
+# 손으로 실행: GitHub → Actions → SNS publish → Run workflow (dry_run 을 끄면 실제로 올라간다)
+name: SNS publish
+
+on:
+  schedule:
+    - cron: "0 10 * * *"   # 10:00 UTC = 19:00 KST
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "올릴 날짜(YYYY-MM-DD, 비우면 오늘 KST)"
+        required: false
+      dry_run:
+        description: "점검만 하기(올리지 않음)"
+        type: boolean
+        default: true
+  push:
+    paths:
+      - "sns/**"
+      - ".github/workflows/sns-publish.yml"
+
+concurrency:
+  group: sns-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    # 대기 글·영상을 고치거나 새로 올리면 글자 수·링크·영상 파일만 점검한다(올리지 않음).
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 sns/sns_publish.py --check-all --offline
+      - name: Connection check (posts nothing)
+        # 토큰이 들어 있으면 어느 계정으로 연결되는지만 확인한다. 글은 올리지 않는다.
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: python3 sns/sns_publish.py --dry-run --offline --date 2000-01-01
+
+  publish:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'schedule' && vars.SNS_AUTOPOST == 'on')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish today's post
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INPUT_DATE: ${{ inputs.date }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=()
+          [ -n "$INPUT_DATE" ] && args+=(--date "$INPUT_DATE")
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          python3 sns/sns_publish.py "${args[@]}"
+
+      - name: Save record
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain sns/queue SNS_LOG.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add sns/queue SNS_LOG.md
+            git commit -m "docs: SNS 게시 기록 $(TZ=Asia/Seoul date +%F) [skip ci]"
+            git pull --rebase
+            git push
+          fi
