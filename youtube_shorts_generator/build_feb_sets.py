@@ -35,7 +35,7 @@ def add(id, when, type, sty, theme, title, lead, body, link, path, base, tags, p
     t = base + tags
     assert len(t) == len(set(t)) and 15 <= len(t) <= 20, (id, len(t))
     assert len(title) <= 100 and title.count("#") == 2, (id, title)
-    d = f"{lead}\n\n{body}\n\n{link}\n{U}{path}\n\n🔎 유튜브·네이버 검색창에 '{kw}'를 검색해 보세요. 성경 퍼즐·말씀·교회 자료를 무료로 볼 수 있어요."
+    d = f"{lead}\n\n{body}\n\n{link}\n{U}{path}\n\n🔎 유튜브·네이버 검색창에 '{kw}' 검색해 보세요. 성경 퍼즐·말씀·교회 자료를 무료로 볼 수 있어요."
     d += ("\n성경 본문은 개역한글 기준입니다." if bible else "") + f"\n\n{hashtags} #십자가로세로"
     S.append({"id": id, "type": type, "theme": theme, "accent": ac, "pen": pen, "bg": bg, "end_path": path, **s,
               "yt": {"title": title, "description": d, "tags": t,
