@@ -29,11 +29,12 @@ import sys
 from PIL import Image, ImageDraw
 
 import generate_season as gs
-from shorts_lib import (W, H, BRAND_URL, apply_brand_watermark, draw_badge,
+from shorts_lib import (W, H, BRAND_TEXT, BRAND_URL, apply_brand_watermark, draw_badge,
                         draw_centered_text, get_font)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # SHORTS_SETS=more 이면 more_sets.json → output/more (하루 2편 추가분, 2026-12-12)
+# SHORTS_SETS=feb 이면 feb_sets.json → output/feb (2027-01-16~02-10, 한 장 정리 list·넌센스 reveal 형식 추가)
 # SHORTS_SETS=extra 이면 extra_sets.json → output/extra (낮 12시 따로 넣는 소개 쇼츠, 2026-12-12)
 _SET_NAME = os.environ.get("SHORTS_SETS", "daily")
 SETS_PATH = os.path.join(HERE, f"{_SET_NAME}_sets.json")
@@ -352,11 +353,11 @@ def _wrap(d, text, font, maxw):
 def _chat_base(s, n, total):
     img = _bg(s)
     d = ImageDraw.Draw(img)
-    _badge(d, s, f"{s['theme']} · 복사해서 보내요")
+    _badge(d, s, s.get("badge_full") or f"{s['theme']} · 복사해서 보내요")
     _lines(d, s["prompt"], 350, 66, gap=14)
     d.rounded_rectangle([70, CHAT_TOP, W - 70, CHAT_BOTTOM], radius=36, fill=CHAT_PANEL)
     d.text((W - 110, CHAT_TOP + 40), f"{n} / {total}", font=get_font(40), fill="#334155", anchor="rm")
-    draw_centered_text(d, "문구 복사: 검색창에 '십자가로세로 인사말'", 1290, get_font(46), fill=s["accent"])
+    draw_centered_text(d, s.get("copy_line", "문구 복사: 검색창에 '십자가로세로 인사말'"), 1290, get_font(46), fill=s["accent"])
     return img, d
 
 
@@ -410,6 +411,120 @@ def seq_chat(s):
     s.setdefault("result_title", "몇 번 보낼래요?")
     s.setdefault("result_sub", "댓글로 번호만 남겨 주세요")
     return seq, cues, _tail(seq, t, s)
+
+
+# ---------- list / reveal (한 장 정리, 캡처용. 2027-01-02 추가) ----------
+# list: 첫 화면부터 10줄이 다 보이고 한 줄씩 짚어 준다. reveal: 오른쪽 답이 '?'였다가 한 줄씩 열린다(넌센스).
+PAPER, INK = (255, 251, 240), "#1f2937"
+
+
+def _font_w(weight, size):
+    """CROSSERO_FONT가 Pretendard-ExtraBold.otf면 같은 폴더의 다른 굵기를 쓴다. 없으면 기본 글꼴."""
+    import shorts_lib
+    p = shorts_lib._font_path().replace("ExtraBold", weight)
+    from PIL import ImageFont
+    return ImageFont.truetype(p if os.path.exists(p) else shorts_lib._font_path(), size)
+
+
+def _balance(d, lines, font):
+    """두 줄로 나뉠 때 끝 낱말 하나만 남지 않게 두 줄 길이를 비슷하게 맞춘다."""
+    if len(lines) != 2:
+        return lines
+    ws = " ".join(lines).split(" ")
+    cuts = [(" ".join(ws[:i]), " ".join(ws[i:])) for i in range(1, len(ws))]
+    lim = max(d.textlength(l, font=font) for l in lines)
+    return list(min((c for c in cuts if max(d.textlength(x, font=font) for x in c) <= lim),
+                    key=lambda c: abs(d.textlength(c[0], font=font) - d.textlength(c[1], font=font)), default=lines))
+
+
+def _list_layout(d, s):
+    """줄마다 (칸 이름, 글)이 x 935 안, 표 높이 안에 들어가는 가장 큰 글자를 고른다."""
+    top, bottom, left, right = s["_top"], 1395, 100, 935
+    rows = s["rows"]
+    for size in range(s.get("max_size", 50), 29, -2):
+        fl, ft = _font_w("ExtraBold", size), _font_w("SemiBold", size)
+        lw = max(d.textlength(r[0], font=fl) for r in rows)
+        x1 = left + lw + 34
+        if s["type"] == "reveal":                       # 답은 문제 아래가 아니라 오른쪽에
+            aw = max(d.textlength(r[2], font=fl) for r in rows)
+            wraps = [_wrap(d, r[1], ft, right - aw - 40 - x1) for r in rows]
+        else:
+            wraps = [_wrap(d, r[1], ft, right - x1) for r in rows]
+        wraps = [_balance(d, w, ft) for w in wraps]
+        lh = size * 1.28
+        need = sum(len(w) * lh + 16 for w in wraps)
+        if need <= bottom - top and max(len(w) for w in wraps) <= 2:
+            break
+    pad = min(34, (bottom - top - need) / len(rows))
+    boxes, y = [], top
+    for w in wraps:
+        h = len(w) * lh + 16 + pad
+        boxes.append((y, y + h))
+        y += h
+    return fl, ft, x1, right, wraps, lh, boxes
+
+
+def frame_list(s, hi=None, shown=None, done=False):
+    img = _bg(s)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([50, 190, 1030, 1500], radius=34, fill=PAPER)
+    y = 236
+    d.text((W / 2, y), s["kicker"], font=_font_w("Bold", 42), fill=s["pen"], anchor="ma")
+    y += 62
+    for line in s["sheet_title"].split("\n"):
+        size = 84
+        while d.textlength(line, font=get_font(size)) > 880:
+            size -= 2
+        d.text((W / 2, y), line, font=get_font(size), fill=INK, anchor="ma")
+        y += int(size * 1.22)
+    d.line([(100, y + 18), (980, y + 18)], fill=s["pen"], width=6)
+    s["_top"] = y + 40
+    fl, ft, x1, right, wraps, lh, boxes = _list_layout(d, s)
+    for i, (r, lines, (a, b)) in enumerate(zip(s["rows"], wraps, boxes)):
+        if hi == i:
+            d.rounded_rectangle([76, a + 3, 1004, b - 3], radius=18, fill="#fde68a")
+        elif i:
+            d.line([(100, a), (980, a)], fill="#e7dfcd", width=2)
+        cy = (a + b) / 2
+        d.text((100, cy), r[0], font=fl, fill=s["pen"], anchor="lm")
+        yy = cy - (len(lines) - 1) * lh / 2
+        for l in lines:
+            d.text((x1, yy), l, font=ft, fill=INK, anchor="lm")
+            yy += lh
+        if s["type"] == "reveal":
+            if shown is not None and i >= shown:
+                d.text((right, cy), "?", font=fl, fill="#9ca3af", anchor="rm")
+            else:
+                d.text((right, cy), r[2], font=fl, fill=s["pen"], anchor="rm")
+    d.text((W / 2, 1452), s["foot_done"] if done else s["foot"], font=_font_w("Bold", 40), fill=s["pen"] if done else "#6b7280", anchor="mm")
+    d.text((W / 2, 1545), gs.end_line(s), font=get_font(38), fill=(226, 232, 240), anchor="mm")
+    d.text((W / 2, 150), BRAND_TEXT, font=get_font(36), fill=(226, 232, 240), anchor="mm")
+    return img
+
+
+def seq_list(s):
+    seq, cues, t = [], [], 0.0
+    n = len(s["rows"])
+    if s["type"] == "reveal":
+        for i in range(n):
+            cues.append((t, "tick"))
+            seq.append((frame_list(s, hi=i, shown=i), 1.5))
+            t += 1.5
+            cues.append((t, "ding"))
+            seq.append((frame_list(s, hi=i, shown=i + 1), 0.8))
+            t += 0.8
+        seq.append((frame_list(s, shown=n, done=True), 2.5))
+        return seq, cues, t + 2.5
+    seq.append((frame_list(s), 1.2))
+    t += 1.2
+    for i, r in enumerate(s["rows"]):
+        cues.append((t, "tick"))
+        dur = round(max(0.9, min(1.7, 0.55 + len(r[1]) / 22)), 2)
+        seq.append((frame_list(s, hi=i), dur))
+        t += dur
+    cues.append((t, "ding"))
+    seq.append((frame_list(s, done=True), 2.5))
+    return seq, cues, t + 2.5
 
 
 # ---------- images (새해 이미지 고르기, 2026-12-12 추가) ----------
@@ -535,7 +650,8 @@ def seq_stickers(s):
 
 
 BUILDERS = {"quiz3": seq_quiz3, "ox": seq_ox, "verse": seq_verse, "chooser": seq_chooser, "crossword": seq_crossword,
-            "chat": seq_chat, "images": seq_images, "stickers": seq_stickers}
+            "chat": seq_chat, "images": seq_images, "stickers": seq_stickers,
+            "list": seq_list, "reveal": seq_list}
 
 
 def render(s):
